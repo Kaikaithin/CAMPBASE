@@ -2231,7 +2231,7 @@ const TOPIC_ICONS = {
             </h4>
             <div class="ground-compare-grid">
               <div class="ground-card">
-                <img class="ground-card-img" src="image/step2/step2-11.jpg" alt="ハイスタイルのキャンプテーブル・チェアのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=High+Style'" />
+                <img class="ground-card-img" src="image/step2/step2-11.png" alt="ハイスタイルのキャンプテーブル・チェアのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=High+Style'" />
                 <div class="ground-card-body">
                   <div class="ground-card-head">
                     <h5 class="ground-card-title">ハイスタイル</h5>
@@ -2241,7 +2241,7 @@ const TOPIC_ICONS = {
                 </div>
               </div>
               <div class="ground-card">
-                <img class="ground-card-img" src="image/step2/step2-12.jpg" alt="ロースタイルでくつろぐキャンプのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Low+Style'" />
+                <img class="ground-card-img" src="image/step2/step2-12.png" alt="ロースタイルでくつろぐキャンプのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Low+Style'" />
                 <div class="ground-card-body">
                   <div class="ground-card-head">
                     <h5 class="ground-card-title">ロースタイル</h5>
@@ -2251,7 +2251,7 @@ const TOPIC_ICONS = {
                 </div>
               </div>
               <div class="ground-card">
-                <img class="ground-card-img" src="image/step2/step2-13.jpg" alt="ミドルスタイルのキャンプテーブル・チェアのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Middle+Style'" />
+                <img class="ground-card-img" src="image/step2/step2-13.png" alt="ミドルスタイルのキャンプテーブル・チェアのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Middle+Style'" />
                 <div class="ground-card-body">
                   <div class="ground-card-head">
                     <h5 class="ground-card-title">ミドルスタイル</h5>
