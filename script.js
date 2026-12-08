@@ -2241,7 +2241,7 @@ const TOPIC_ICONS = {
                 </div>
               </div>
               <div class="ground-card">
-                <img class="ground-card-img" src="himage/step2/step2-12.jpg" alt="ロースタイルでくつろぐキャンプのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Low+Style'" />
+                <img class="ground-card-img" src="image/step2/step2-12.jpg" alt="ロースタイルでくつろぐキャンプのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Low+Style'" />
                 <div class="ground-card-body">
                   <div class="ground-card-head">
                     <h5 class="ground-card-title">ロースタイル</h5>
