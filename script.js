@@ -129,32 +129,6 @@ const TOPIC_ICONS = {
             detail: "家族の人数や子どもの年齢に合わせてテーブルとチェアを選びましょう。"
           }
         ]
-        /* ===================================================================
-           【保留・後日追加用】家族向けおすすめキャンプ用品（EC・メーカー連携例）
-           復元する場合は、上の `]` の後ろに `,` を付けて以下を有効化してください。
-        ===================================================================
-        ,
-        ecProducts: [
-          {
-            tag: "ファミリー定番テント",
-            name: "ワイドツールームテント（4〜5人用）",
-            desc: "寝室とリビングが一体型。雨や虫を防ぎながら家族でゆったり食事ができます。",
-            image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=600&q=80"
-          },
-          {
-            tag: "親子で快眠寝具",
-            name: "連結ファミリー寝袋＆厚手マットセット",
-            desc: "大人と子供が一緒に眠れるワイド設計。地面からの冷えを遮断し朝までぐっすり。",
-            image: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=600&q=80"
-          },
-          {
-            tag: "安全LEDライト",
-            name: "メインLEDランタン＋キッズ用ライト",
-            desc: "熱くならず倒れても安全なLED仕様。夜のトイレ移動も子供が安心して歩けます。",
-            image: "https://images.unsplash.com/photo-1537225228614-56cc3556d7ed?auto=format&fit=crop&w=600&q=80"
-          }
-        ]
-        =================================================================== */
       },
       {
         id: "step-3",
@@ -1173,26 +1147,6 @@ const TOPIC_ICONS = {
 
     // --- Auto-Sliding Promo & News Banners Data ---
     const PROMO_BANNERS = [
-      /*{
-        badge: "SEASON SALE",
-        badgeClass: "promo-badge-sale",
-        date: "期間限定セール",
-        title: "ファミリーテント＆寝袋セット 最大25%OFF",
-        desc: "初めての家族キャンプ応援！4〜5人用ツールームテントと連結寝袋がお得に揃う週末限定フェア開催中。",
-        linkText: "対象アイテムを見る",
-        href: "#step-2",
-        image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=500&q=80"
-      },
-      {
-        badge: "LATEST NEWS",
-        badgeClass: "promo-badge-news",
-        date: "2026年 最新特集",
-        title: "子連れに優しい「高規格キャンプ場」全国ガイド公開",
-        desc: "お湯が出る炊事場・清潔な洋式トイレ・遊具完備の安心キャンプ場をエリア別に厳選してご紹介。",
-        linkText: "キャンプ場選びのコツへ",
-        href: "#step-1",
-        image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=500&q=80"
-      },*/
       {
         badge: "SPECIAL FEATURE",
         badgeClass: "promo-badge-feature",
@@ -2644,7 +2598,6 @@ const TOPIC_ICONS = {
       if (!root) return;
 
       root.innerHTML = FAMILY_STEPS.map((step) => {
-        /* 【保留・後日追加用】EC・メーカー連携カード表示処理（step.ecProducts を有効化すると自動表示されます） */
         const ecHtml = step.ecProducts
           ? `
             <div class="ec-showcase">
@@ -2704,7 +2657,7 @@ const TOPIC_ICONS = {
                 ${step.topics
                   .map(
                     (t, idx) => `
-                  <details class="topic-item" id="${step.id}-topic-${idx}" ${(step.id === "step-1" && idx === 0) || (step.id === "step-4" && idx === 0) || (step.id === "step-6" && idx === 0) || (step.id === "step-7" && idx === 0) ? "open" : ""}>
+                  <details class="topic-item" id="${step.id}-topic-${idx}">
                     <summary class="topic-summary">
                       <span class="topic-title-wrap">
                         <span class="topic-icon-box">${TOPIC_ICONS[t.icon] || TOPIC_ICONS.info}</span>
@@ -2823,8 +2776,8 @@ const TOPIC_ICONS = {
 
       if (phasesRoot) {
         phasesRoot.innerHTML = SAFETY_PHASES.map(
-          (p, idx) => `
-          <details class="safety-phase-card" ${idx === 0 ? "open" : ""}>
+          (p) => `
+          <details class="safety-phase-card">
             <summary class="safety-phase-summary">
               <span><span class="safety-phase-badge">${p.phase}</span>${p.title}</span>
               <span class="topic-arrow font-manrope">&#9660;</span>
