@@ -917,7 +917,7 @@
     .topic-item {
       background: var(--bg-base);
       border: 1px solid var(--border-line);
-      border-radius: 12px;
+      border-radius: 3px;
       overflow: hidden;
       transition: all 0.2s ease;
     }
@@ -2725,7 +2725,7 @@
     .safety-phase-card {
       background: var(--bg-base);
       border: 1px solid var(--border-line);
-      border-radius: 12px;
+      border-radius: 3px;
       overflow: hidden;
     }
 
