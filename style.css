@@ -1,5 +1,5 @@
 :root {
-      --bg-base: #f7f5f0;
+      --bg-base: #ffffff;
       --bg-card: #ffffff;
       --bg-soft: #eeebe3;
       --text-main: #1f1f1e;
@@ -809,7 +809,7 @@
 
     .family-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-line);
+      border: 2px solid var(--border-line);
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 20px;
@@ -916,7 +916,7 @@
 
     .topic-item {
       background: var(--bg-base);
-      border: 1px solid var(--border-line);
+      border: 2px solid var(--border-line);
       border-radius: 3px;
       overflow: hidden;
       transition: all 0.2s ease;
@@ -2724,7 +2724,7 @@
 
     .safety-phase-card {
       background: var(--bg-base);
-      border: 1px solid var(--border-line);
+      border: 2px solid var(--border-line);
       border-radius: 3px;
       overflow: hidden;
     }
