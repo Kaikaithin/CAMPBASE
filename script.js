@@ -34,12 +34,12 @@ const TOPIC_ICONS = {
         shortLabel: "① 家族キャンプの準備",
         title: "① 家族キャンプの準備",
         image: "image/step1/step1-3.jpg",
-        lead: "初めての家族キャンプを成功させる鍵は、無理のないスケジュールと子供の年齢に合った事前準備です。",
+        lead: "はじめてなら、近場・1泊・区画サイトで十分。予定は詰め込まないのがいちばんのコツです。",
         topics: [
           {
             icon: "calendar",
             title: "家族キャンプの計画の立て方",
-            summary: "日程・目的・サイト選びの3ステップを解説。初めて家族キャンプを計画するパパ・ママ向け。",
+            summary: "日程・目的・サイトの種類を決める",
             visualLayout: {
               intro: "まずは次の3つを決めよう！",
               cards: [
@@ -59,35 +59,35 @@ const TOPIC_ICONS = {
                   caption: "オートサイト・フリーサイトなど"
                 }
               ],
-              tipTitle: "CAMP BASEのポイント",
-              tipBody: "すぐ下の「キャンプ場の選び方」にキャンプサイトの詳しい選び方が書いてあるので、あわせてチェックしてみてください！"
+              tipTitle: "ポイント",
+              tipBody: "サイトの種類で迷ったら、すぐ下の「キャンプ場の選び方」を見てください。"
             }
           },
           {
             icon: "child",
             title: "子供の年齢に合わせた準備",
-            summary: "0歳〜小学生まで年齢別の注意点と専用持ち物チェックリスト。お子さまの年齢に合う備えを知りたい方向け。",
+            summary: "0歳〜小学生、年齢ごとの持ち物",
             isAgePrepWidget: true,
             detail: "大人の持ち物を小さくするだけでは不十分。年齢・発達段階・生活習慣に合わせて「衣類・寝具・食事・安全・遊び」を変えるのが成功のコツです。"
           },
           {
             icon: "tent",
             title: "キャンプ場の選び方",
-            summary: "子連れで外せないトイレ・安全・地面条件や施設タイプの比較表。予約するキャンプ場選びで迷っている方向け。",
+            summary: "トイレ・地面・管理人で選ぶ",
             isCampsiteGuide: true,
             detail: "景色や料金だけでなく「子どもが安全に過ごせるか」「親が無理なく見守れるか」を基準に選ぶのがファミリーキャンプ成功の鍵です。"
           },
           {
             icon: "clock",
-            title: "当日の段取り・タイミングのコツ（1泊2日をスムーズに進める方法）",
-            summary: "到着から撤収まで「いつ何を済ませるか」の早見表と7つの段取り術。当日のバタバタを防ぎたい家族向け。",
+            title: "当日の段取り",
+            summary: "到着から寝るまでの時間配分",
             isScheduleTipsGuide: true,
             detail: "子ども連れのキャンプは時間通りに進まないもの。単なる時刻表よりも「いつ・何を済ませておくか」の段取りを押さえることで、当日のバタバタを防げます。"
           },
           {
             icon: "checklist",
             title: "初心者向け持ち物チェックリスト",
-            summary: "「必須・あると便利・オプション」の優先度別に整理した持ち物一覧の使い方。出発前の忘れ物を防ぎたい方向け。",
+            summary: "ページ下のリストの使い方",
             detail: "ページ一番下の「家族キャンプ 持ち物チェックリスト」で『必須』『あると便利』『オプション』ごとにチェックしながら準備を進められます。"
           }
         ]
@@ -98,33 +98,33 @@ const TOPIC_ICONS = {
         shortLabel: "② 家族向けキャンプ用品",
         title: "② 家族向けキャンプ用品",
         image: "image/step2/rentalset-4.605f8863.jpg",
-        lead: "家族全員がゆったり眠れて安全に過ごせるサイズ選びが重要。人数＋1〜2人分のゆとりを目安に選びましょう。",
+        lead: "最初はレンタルで十分。買うなら、寝心地に直結する寝袋とマットからがおすすめです。",
         topics: [
           {
             icon: "tent",
             title: "ファミリー向けテントの種類",
-            summary: "ドーム・2ルーム・トンネル・ワンポールの4種類のメリットと向き不向きを比較。最初の1張を探している方向け。",
+            summary: "4つの形のちがい",
             isTentTypesGuide: true,
             detail: "ファミリーキャンプで使うテントには、いくつかの形状があります。家族の人数やキャンプの過ごし方に合わせて選びましょう。"
           },
           {
             icon: "checklist",
             title: "ファミリー向けテントの選び方",
-            summary: "家族人数別のサイズ目安や耐水圧・前室・素材の違いを解説。失敗しないスペック確認をしたい購入検討者向け。",
+            summary: "人数に合うサイズと、見るべき数字",
             isTentSelectionGuide: true,
             detail: "テントを選ぶときは、見た目や価格だけでなく、広さ・設営のしやすさ・雨への強さ・通気性なども確認する必要があります。"
           },
           {
             icon: "bed",
             title: "子供が快適に寝られる寝具",
-            summary: "封筒型・マミー型シュラフや3種類のマットの特徴と季節別のおすすめ構成。夜の底冷えや寝不足を防ぎたい方向け。",
+            summary: "寝袋とマットの組み合わせ",
             isKidsBeddingGuide: true,
             detail: "地面の硬さや冷え、日中との気温差に備えて、寝る場所の作り方や季節に合った寝具を準備しましょう。"
           },
           {
             icon: "chair",
             title: "ファミリー向けテーブル・チェア",
-            summary: "ハイ・ローの高さ相性や家族人数別のテーブル幅目安、キッズチェアの安全基準。食事しやすい環境を整えたい方向け。",
+            summary: "高さと幅の目安",
             isTableChairGuide: true,
             detail: "家族の人数や子どもの年齢に合わせてテーブルとチェアを選びましょう。"
           }
@@ -136,12 +136,12 @@ const TOPIC_ICONS = {
         shortLabel: "③ 家族で楽しむキャンプ飯",
         title: "③ 家族で楽しむキャンプ飯",
         image: "image/step3/キャンプ飯.jpg",
-        lead: "凝りすぎず「子供が自分で作れる工程」や「片付けが楽な工夫」を取り入れると、外で食べるご飯が最高のイベントになります。",
+        lead: "凝った料理より、すぐ食べられて子どもが手伝えるもの。下ごしらえは家で済ませておきます。",
         topics: [
           {
             icon: "pan",
             title: "子供と一緒に作れる料理",
-            summary: "挟む・のせる・混ぜるだけで作れるホットサンドやピザトーストなど4品。子どもに調理体験をさせたい家族向け。",
+            summary: "はさむ・のせるだけの4品",
             isMealCardsTopic: true,
             intro: "火から離れたテーブルで「挟む・のせる・包む・混ぜる」など、子どもが楽しく参加できるメニューをまとめました。",
             sourceNote: "※参考レシピサイト：DELISH KITCHEN、クラシル、おさらいキッチン",
@@ -191,7 +191,7 @@ const TOPIC_ICONS = {
           {
             icon: "meal",
             title: "簡単な朝食メニュー",
-            summary: "カートンドッグやスープ・残り物リゾットなど洗い物が少ない時短朝ごはん4品。撤収日の朝をスムーズにしたい方向け。",
+            summary: "洗い物が少ない4品",
             isMealCardsTopic: true,
             intro: "撤収の朝は「短時間・洗い物少なめ・前日仕込みOK」が鉄則。人気の定番朝ごはんをキャンプ向けにアレンジしました。",
             sourceNote: "※参考レシピサイト：DELISH KITCHEN、クラシル、Cookpad",
@@ -211,10 +211,10 @@ const TOPIC_ICONS = {
                 source: "DELISH KITCHEN参考",
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/curations/15856",
-                title: "【ホットサンド】サクッとおいしい！人気の定番＆アレンジ24選♪",
+                title: "ハムとチーズのホットサンド",
                 image: "image/step3/bew443rxj9.jpg",
-                desc: "早く作れてとっても簡単材料も生ものが少ないので衛生面もいい感じで作ることができます",
-                tip: "挟んで焼くだけなのでとても簡単です。こげないように気を付けて！"
+                desc: "ハムとチーズなど、生ものが少ない具なら朝でも安心。具を変えれば毎回ちがう味になります。",
+                tip: "焦げやすいので、ときどき開けて焼き色を確認しましょう。"
               },
               {
                 badge: "フライパンで簡単",
@@ -233,7 +233,7 @@ const TOPIC_ICONS = {
                 recipeUrl: "https://delishkitchen.tv/recipes/166857716650738156",
                 title: "ホクホクジューシー！ジャーマンチーズポテト",
                 image: "image/step3/6.jpg",
-                desc: " マスタードマヨで濃厚な味わいになってます！ 少ない材料で簡単にできちゃいます！",
+                desc: "じゃがいもとベーコンを炒めて、マスタードとマヨネーズで味つけ。前の晩の残りのじゃがいもでも作れます。",
                 tip: "黒こしょうやパセリを少し添えると、残り物でもぐっと華やかな味になります。"
               }
             ]
@@ -241,10 +241,10 @@ const TOPIC_ICONS = {
           {
             icon: "flame",
             title: "家族で楽しむ焚き火料理",
-            summary: "ホイル焼きやチーズフォンデュ・スキレット料理など、焚き火やコンロで盛り上がる4品。夕食をイベントにしたい家族向け。",
+            summary: "ホイルとスキレットで作る4品",
             isMealCardsTopic: true,
             intro: "焚き火やスキレット・ホイルで作りやすい家族向けメニューにまとめました。",
-            sourceNote: "※参考レシピサイト：クラシル、DELISH KITCHEN",
+            sourceNote: "※参考レシピサイト：hinata",
             cards: [
               {
                 badge: "ホイルで包むだけ",
@@ -291,7 +291,7 @@ const TOPIC_ICONS = {
           {
             icon: "globe",
             title: "世界のアウトドア料理",
-            summary: "パエリア・手巻きタコス・フラットブレッドなど、非日常感を味わえる4品。いつものBBQからステップアップしたい方向け。",
+            summary: "慣れてきたら挑戦したい4品",
             isMealCardsTopic: true,
             intro: "キャンプのフライパンやテーブルで作りやすい世界料理4品をピックアップしました。",
             sourceNote: "※参考レシピサイト：DELISH KITCHEN、クラシル",
@@ -346,29 +346,12 @@ const TOPIC_ICONS = {
         shortLabel: "④ 親子で楽しむ体験・遊び",
         title: "④ 親子で楽しむ体験・遊び",
         image: "image/step4/TOP.jpg",
-        lead: "キャンプの魅力は、普段の公園や家ではなかなかできない自然体験を親子で一緒に味わえること。時間帯や年齢に合わせて取り入れてみましょう。",
-        playPillars: [
-          {
-            num: "POINT 1",
-            title: "子どもが自然に触れられる遊び",
-            desc: "葉っぱ・石・生き物・水辺など、フィールドそのものを五感で楽しむ発見体験。"
-          },
-          {
-            num: "POINT 2",
-            title: "親子で協力して完成させる体験",
-            desc: "工作・料理・焚き火・設営など、一緒に作って達成感を分かち合う体験。"
-          },
-          {
-            num: "POINT 3",
-            title: "キャンプの1日の流れに組み込む",
-            desc: "準備・昼の広場・夕食・夜の暗闇・朝の散歩と時間帯に合わせて無理なく楽しむ。"
-          }
-        ],
+        lead: "特別な道具がなくても、葉っぱ探しや星空で子どもは十分楽しめます。",
         topics: [
           {
             icon: "leaf",
-            title: "1. 自然と触れ合う遊び（道具ほぼ不要〜手軽な観察道具）",
-            summary: "宝探し・虫取り・水遊びなどフィールドを活かした3つの自然体験。特別な道具なしで遊ばせたい家族向け。",
+            title: "自然と触れ合う遊び",
+            summary: "道具がほとんどいらない遊び",
             isPlayCategoryTopic: true,
             intro: "自然の中には、普段の生活ではなかなか出会えない発見がたくさんあります。周囲を散策しながら、植物や生き物を探してみましょう。",
             cards: [
@@ -400,8 +383,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "spark",
-            title: "2. 親子で作る・挑戦する体験（協力＆達成感）",
-            summary: "自然素材工作・焚き火マシュマロ・設営お手伝いなど4つの共同体験。子どもに達成感を味わわせたい方向け。",
+            title: "親子で作る・挑戦する",
+            summary: "一緒に作る・手伝う遊び",
             isPlayCategoryTopic: true,
             intro: "子どもにとって、何かを自分の手で作ったり、普段は大人がやっている作業に参加したりすることも特別な体験になります。",
             cards: [
@@ -441,8 +424,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "flag",
-            title: "3. 体を動かして遊ぶ（持参した遊び道具で広場タイム）",
-            summary: "モルック・バドミントン・シャボン玉など広場で楽しめる4つの外遊び。元気いっぱい体を動かしたい家族向け。",
+            title: "体を動かして遊ぶ",
+            summary: "広場で体を動かす遊び",
             isPlayCategoryTopic: true,
             intro: "広いキャンプ場では、普段より思い切り体を動かして遊ぶこともできます。ただし、周囲のキャンパーや車の通行の邪魔にならない場所を選びましょう。",
             cards: [
@@ -467,7 +450,7 @@ const TOPIC_ICONS = {
                 prep: "準備：シャボン玉セット",
                 age: "目安：幼児〜",
                 title: "シャボン玉",
-                image: "himage/step4/step4-2.jpg",
+                image: "image/step4/step4-2.jpg",
                 desc: "大きなシャボン玉を作ったり、風に乗ってどこまで飛ばせるか競争したり。設営の合間でも小さな子どもが参加しやすい遊びです。"
               },
               {
@@ -482,8 +465,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "stars",
-            title: "4. 夜のキャンプを楽しむ（日が暮れてからの特別体験）",
-            summary: "星空観察・ランタン探検・テント内カードゲームなど夜の過ごし方3選。日没後や雨の日も楽しく過ごしたい家族向け。",
+            title: "夜のキャンプを楽しむ",
+            summary: "星空・ライト・カードゲーム",
             isPlayCategoryTopic: true,
             intro: "日が暮れてからも、キャンプならではの楽しみがあります。暗くなった自然の中で、昼間とは違う雰囲気を親子で味わってみましょう。",
             cards: [
@@ -515,8 +498,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "child",
-            title: "5. 年齢に合わせて遊びを選ぶ（目安早見表）",
-            summary: "2歳〜小学校高学年まで年齢別にぴったりの遊びを一覧化。子どもの年齢に合う遊び道具を選びたい方向け。",
+            title: "年齢に合わせて遊びを選ぶ",
+            summary: "年齢ごとの遊びの早見表",
             isPlayAgeTableTopic: true,
             intro: "同じ遊びでも、子どもの年齢によって楽しみ方は変わります。まずは興味を持って参加できるものから選びましょう。",
             rows: [
@@ -529,8 +512,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "alert",
-            title: "6. 遊びを楽しむための準備と注意点",
-            summary: "設営中の待機遊び・水辺・火気・施設ルールの6つの注意ポイント。事故なく安全に遊ばせたい保護者向け。",
+            title: "遊ぶ前の準備と注意点",
+            summary: "遊ぶ前に決めておく6つのこと",
             isPlaySafetyTopic: true,
             rules: [
               { title: "遊び道具を事前に確認する", desc: "虫網、ボール、工作道具など、必要なものを出発前にチェックリストで確認しておく。" },
@@ -543,13 +526,12 @@ const TOPIC_ICONS = {
           },
           {
             icon: "spark",
-            title: "7. 親子キャンプ・チャレンジ（4つの達成ミッション）",
-            summary: "火起こし・キャンプ飯・自然工作・夜の探検の4大ミッションを紹介。思い出に残る体験テーマを作りたい家族向け。",
+            title: "親子でチャレンジ",
+            summary: "4つのチャレンジ",
             isChallengeTabTopic: true,
             intro: "キャンプ場で実際に挑戦して達成感を味わえる4つの体験ミッションです。"
           }
-        ],
-        hasExperienceBadge: true
+        ]
       },
       {
         id: "step-6",
@@ -557,12 +539,12 @@ const TOPIC_ICONS = {
         shortLabel: "⑤ 子供の安全・トラブル対策",
         title: "⑤ 子供の安全・トラブル対策",
         image: "image/step6/6-1.jpg",
-        lead: "自然の中では事前対策が安心につながります。出発前に親子でルールを決め、トラブルを未然に防ぎましょう。",
+        lead: "出発前に、親子でルールを決めておくだけで防げる事故がほとんどです。",
         topics: [
           {
             icon: "flame",
-            title: "1. 焚き火や刃物の安全な扱い方",
-            summary: "焚き火台の距離ルールや一酸化炭素中毒防止、包丁・ナイフの管理方法。火や調理器具の事故を防ぎたい保護者向け。",
+            title: "焚き火と刃物",
+            summary: "火と刃物のルール",
             isSafetyDetailTopic: true,
             intro: "キャンプでは焚き火や料理など、火や刃物を扱う機会があります。子どもが興味を持ちやすいものだからこそ、安全な使い方を教えておきましょう。",
             gridCols: "is-2col",
@@ -595,8 +577,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "firstaid",
-            title: "2. 虫刺され・ケガへの対策",
-            summary: "マダニ・ハチ対策の服装やペグのつまずき防止、万が一の応急処置手順。自然の中でのケガや虫に備えたい方向け。",
+            title: "虫刺されとケガ",
+            summary: "虫刺されとケガ",
             isSafetyDetailTopic: true,
             intro: "キャンプ場では蚊やブヨ、ハチ、マダニなどに遭遇することがあります。虫刺されや転倒などのケガを防ぐため、事前に準備しておきましょう。",
             gridCols: "is-3col",
@@ -638,8 +620,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "compass",
-            title: "3. 迷子にならないためのルール",
-            summary: "到着後に決める移動ルールと、はぐれたときの行動手順を解説。広いキャンプ場で迷子を防ぎたい家族向け。",
+            title: "迷子にならないために",
+            summary: "はぐれないための約束",
             isSafetyDetailTopic: true,
             intro: "キャンプ場は広く、似たようなテントが並んでいることもあります。子どもが一人で移動して迷子にならないよう、事前に親子でルールを決めておきましょう。",
             gridCols: "is-2col",
@@ -670,8 +652,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "thermo",
-            title: "4. 熱中症・寒さ対策",
-            summary: "日中の水分補給・休憩ルールと、朝晩の冷え込み・底冷えを防ぐ服装や寝具の工夫。寒暖差による体調不良を防ぎたい方向け。",
+            title: "熱中症と寒さ",
+            summary: "暑さと寒さ",
             isSafetyDetailTopic: true,
             intro: "キャンプでは屋外で長時間過ごすため、暑さや寒さへの対策が必要です。子どもは遊びに夢中になると、体調の変化に気づきにくいことがあります。",
             gridCols: "is-2col",
@@ -702,8 +684,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "umbrella",
-            title: "5. 雨の日の過ごし方",
-            summary: "雨天装備のリストと増水・落雷時の避難判断基準を解説。急な天候変化に落ち着いて対応したい方向け。",
+            title: "雨の日",
+            summary: "雨・雷・強風のとき",
             isSafetyDetailTopic: true,
             intro: "キャンプ中に雨が降ると、外遊びができなくなったり、テント内が濡れたりすることがあります。雨が降ったときの備えと安全判断を確認しておきましょう。",
             gridCols: "is-2col",
@@ -740,12 +722,12 @@ const TOPIC_ICONS = {
         shortLabel: "⑥ 撤収・帰宅",
         title: "⑥ 撤収・帰宅",
         image: "image/step5/5-1.jpg",
-        lead: "キャンプの最後は、使った道具を片付けて、忘れ物やゴミがないか確認して帰宅しましょう。ファミリーキャンプでは子どもの準備や体調にも気を配りながら、時間に余裕を持って撤収を進めることが大切です。",
+        lead: "撤収は思ったより時間がかかります。前の晩に半分片付けておくと、朝がかなり楽になります。",
         topics: [
           {
             icon: "clock",
-            title: "① 撤収前日の準備",
-            summary: "翌朝の作業を大幅に減らす前夜の片付け6項目と、子どもに任せられる年齢別お手伝い例。チェックアウト前に慌てたくない家族向け。",
+            title: "撤収の前の晩",
+            summary: "前の晩にやっておくこと",
             isSafetyDetailTopic: true,
             intro: "翌朝の撤収をスムーズにするため、前日の夜のうちにできる片付けと準備を済ませておきましょう。",
             gridCols: "is-2col",
@@ -778,8 +760,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "calendar",
-            title: "② 朝食・撤収スケジュール",
-            summary: "チェックアウト11:00から逆算した6:30〜11:00のタイムラインと余裕時間の目安。朝の時間配分を知りたい初心者ファミリー向け。",
+            title: "朝の時間割",
+            summary: "11時チェックアウトの場合の時間割",
             isScheduleOverviewTopic: true,
             intro: "チェックアウト時間から逆算したモデルスケジュールです。チェックアウトの15〜30分前には基本的な片付けを終えられるよう、時間に余裕を持たせましょう。",
             scheduleTitle: "⏱ チェックアウト11:00の場合のモデルスケジュール",
@@ -800,8 +782,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "tent",
-            title: "③ テント・キャンプ用品の片付け",
-            summary: "1〜8の番号付き撤収手順、5つの効率化ポイント、撤収作業中の子どもの安全ルール5ヶ条。現地で迷わず片付けたい方向け。",
+            title: "テントと道具の片付け",
+            summary: "片付ける順番",
             isTeardownStepsTopic: true,
             intro: "撤収の順番と効率化のコツ、さらに作業中に子どもを危険から守る安全ルールを確認しながら進めましょう。",
             steps: [
@@ -831,8 +813,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "umbrella",
-            title: "④ 雨の日の撤収方法",
-            summary: "タープ下での収納、濡れ物と乾き物の分離、帰宅後の乾燥や荒天時の安全判断。雨天撤収に備えたい方向け。",
+            title: "雨の日の撤収",
+            summary: "雨の日の撤収",
             isSafetyDetailTopic: true,
             intro: "雨の日は無理に現地ですべて乾かそうとせず、他の荷物へ水分を移さない工夫と帰宅後の乾燥を前提に手早く撤収します。",
             gridCols: "is-2col",
@@ -861,8 +843,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "check",
-            title: "⑤ ゴミ・忘れ物の最終確認",
-            summary: "ゴミ分別・炭処理からペグ抜き忘れ・子どものおもちゃや衣類の最終チェック6項目。出発前の見落としを防ぎたい家族向け。",
+            title: "ゴミと忘れ物の確認",
+            summary: "帰る前の最終チェック",
             isSafetyDetailTopic: true,
             intro: "キャンプ場を出る前に、サイト全体と共有施設にゴミや忘れ物がないか家族全員で確認しましょう。",
             gridCols: "is-2col",
@@ -892,8 +874,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "car",
-            title: "⑥ 車への積み込み・帰宅時の注意",
-            summary: "重さ・固定・後方視界を守る安全な積載方法と、出発前のトイレ・着替え・運転休憩のポイント。安全に帰宅したいドライバー・保護者向け。",
+            title: "車への積み込みと帰り道",
+            summary: "車の積み方と帰り道",
             isSafetyDetailTopic: true,
             intro: "荷物の安全な積み込み方と、出発前の子どもの身支度・帰宅中の体調管理を確認しましょう。",
             gridCols: "is-2col",
@@ -925,8 +907,8 @@ const TOPIC_ICONS = {
           },
           {
             icon: "sun",
-            title: "⑦ 帰宅後の片付け・メンテナンス",
-            summary: "テント・寝袋・マット・ペグ・バーナーなど全9アイテムの手入れ方法一覧表。道具を長持ちさせたい方向け。",
+            title: "帰ってからの手入れ",
+            summary: "帰ってからの手入れ",
             isMaintenanceTableTopic: true,
             intro: "帰宅後に使った道具をきれいにして保管しておくことで、カビやサビを防ぎ、次回も気持ちよくキャンプを始められます。",
             rows: [
@@ -946,13 +928,144 @@ const TOPIC_ICONS = {
       }
     ];
 
+
+    // --- 実際に行った人の声（公開されている体験談ブログ・記事を要約。出典リンク付き） ---
+    const STEP_VOICES = {
+      "step-1": [
+        {
+          text: "はじめての子連れキャンプで、テントの設営に3時間かかった。そのあいだ子どもはずっとぐずっていた。",
+          fix: "到着はチェックイン開始に合わせ、子どもの遊び道具とおやつを先に出しておく。",
+          src: "soto-camp.com（150回の家族キャンプの体験記）",
+          url: "https://soto-camp.com/camping/family-camping-complete-guide-2025/"
+        },
+        {
+          text: "サイトからトイレまで歩いて5分。子どもががまんできず、大騒ぎになった。",
+          fix: "予約するときに、サイトとトイレの位置を場内マップで確認する。",
+          src: "キャンプを楽しもう！（はてなブログ・友人談）",
+          url: "https://maributan.hatenadiary.jp/entry/2025/06/06/233842"
+        }
+      ],
+      "step-2": [
+        {
+          text: "11月末に4歳の子と初キャンプ。−5℃対応の寝袋を持っていったのに、寒くてほとんど眠れなかった。",
+          fix: "寝袋の表示温度だけに頼らず、マットを厚くする。湯たんぽや電気毛布も用意する。",
+          src: "あんころ（note）",
+          url: "https://note.com/ancoro_mochi_/n/n34720cc2e6d2"
+        },
+        {
+          text: "ワンタッチテントを買ったら、大きなタープが車に積めなくなった。",
+          fix: "買う前に、収納サイズと車の荷室の大きさを比べる。",
+          src: "ママキャンパーのブログ",
+          url: "https://gu-taraponnotubuyaki.com/i-do-not-need-goods/"
+        },
+        {
+          text: "脚付きの大きなBBQグリルや重いダッチオーブンは、思ったより出番がなかった。",
+          fix: "最初は家のフライパンで十分。足りない物は行ってみてから買う。",
+          src: "iittko.site（買って後悔したキャンプ道具）",
+          url: "https://iittko.site/camp-gear-regret-worst5/"
+        }
+      ],
+      "step-3": [
+        {
+          text: "手の込んだカレーの下ごしらえに2時間。18時の予定だった夕食が20時になり、子どもは空腹でぐずり続けた。",
+          fix: "下ごしらえは家で済ませる。初日はレトルトや市販品に頼ってもいい。",
+          src: "soto-camp.com",
+          url: "https://soto-camp.com/camping/family-camping-complete-guide-2025/"
+        },
+        {
+          text: "夕方から料理を始めたら、ランタンだけでは手元が暗くて危なかった。",
+          fix: "16時半には準備を始める。ヘッドライトがあると両手が使える。",
+          src: "koeda'sファミリーキャンプ（Yahoo!ニュース エキスパート）",
+          url: "https://news.yahoo.co.jp/expert/articles/5bc633836bc81ac66348929984fcd54ab90c0df9"
+        },
+        {
+          text: "大人の好みで辛い・かたい・見た目が地味なメニューにしたら、子どもがほとんど食べなかった。",
+          fix: "味はシンプルに、取り分けやすく、すぐ食べられるものを。",
+          src: "キャンパパささき・4児の父（note）",
+          url: "https://note.com/sasa_webwriter/n/n2e47a426cc60"
+        }
+      ],
+      "step-4": [
+        {
+          text: "大人が設営に追われているあいだ、子どもは暇でぐずぐず。遊び道具が足りなかった。",
+          fix: "シャボン玉やお絵かき帳を、車のいちばん取り出しやすい所に積む。",
+          src: "キャンプを楽しもう！（はてなブログ・友人談）",
+          url: "https://maributan.hatenadiary.jp/entry/2025/06/06/233842"
+        },
+        {
+          text: "はじめてのキャンプの夜、聞き慣れない音が気になって家族がなかなか眠れなかった。",
+          fix: "寝る前に「夜はいろんな音がするよ」と話しておく。夜のおさんぽで音の正体を探すのも楽しい。",
+          src: "子育てキャンプブログ",
+          url: "https://kosodatecamp.blog/%E5%88%9D%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E3%81%A7%E7%9C%A0%E3%82%8C%E3%81%AA%E3%81%84%EF%BC%9F%E5%88%9D%E5%BF%83%E8%80%85%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%81%8C%E9%A9%9A%E3%81%84/"
+        }
+      ],
+      "step-6": [
+        {
+          text: "夏キャンプの撤収中、まだ朝なのに息子がぐったりしてしまった。",
+          fix: "撤収中も子どもは日陰で休ませ、こまめに水を飲ませる。",
+          src: "いわもととしたつ（Yahoo!ニュース エキスパート）",
+          url: "https://news.yahoo.co.jp/expert/articles/6420c84d73b0f388aa91dc988c5e94773ab5f14a"
+        },
+        {
+          text: "ハイハイを始めたばかりの子が、設営中にレジャーシートの外へ出て、土を食べそうになった。",
+          fix: "設営中は、子どもを見る大人を1人決めておく。",
+          src: "babyco（キャンプ歴6年のママキャンパー）",
+          url: "https://babyco.co.jp/akachan-camp/"
+        },
+        {
+          text: "母子だけのキャンプで、夜の暗いトイレに子どもを連れて行くのが不安だった。テントで使える簡易トイレで解決した。",
+          fix: "夜のトイレが心配なら、簡易トイレも選択肢に。",
+          src: "nooooonblog",
+          url: "https://nooooonblog.com/kannitore-sutu-retep-ssaizu-rebyu/"
+        }
+      ],
+      "step-7": [
+        {
+          text: "最終日、お隣はもう片付いているのに自分たちは終わらない。車への積み方を忘れて手が止まった。",
+          fix: "行きに荷物を積んだら、積んだ状態をスマホで撮っておく。",
+          src: "ゆったりファミキャン（note）",
+          url: "https://note.com/relax_famicamp/n/nd8a5373a9f37"
+        },
+        {
+          text: "雨の後、撤収のときは晴れたので水滴をふいてしまっただけ。1か月後、インナーテントが黒カビだらけになっていた。",
+          fix: "乾いて見えても、帰ったら一度広げて干す。縫い目と折り目は特に乾きにくい。",
+          src: "famicam-joho.com",
+          url: "https://famicam-joho.com/tent-mold-kabiwhite/"
+        }
+      ]
+    };
+
+    function renderVoicesHtml(stepId) {
+      const voices = STEP_VOICES[stepId];
+      if (!voices || !voices.length) return "";
+      return `
+        <div class="voice-box">
+          <p class="voice-box-title">実際に行った人の声</p>
+          <ul class="voice-items">
+            ${voices
+              .map(
+                (v) => `
+              <li class="voice-item">
+                <p class="voice-text">${v.text}</p>
+                <p class="voice-fix"><strong>対策</strong>${v.fix}</p>
+                <a class="voice-src" href="${v.url}" target="_blank" rel="noopener noreferrer">${v.src} ↗</a>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+          <p class="voice-note">公開されている体験談を、CAMP BASEが短くまとめて紹介しています。</p>
+        </div>
+      `;
+    }
+
     // --- 家族キャンプ 持ち物チェックリスト ---
     const CHECKLIST_DATA = [
       {
         priority: "必須",
         badgeClass: "badge-must",
         items: [
-          { id: "fc1", label: "ファミリーテント（4〜5人用）＋グランドシート" },
+          { id: "fc1", label: "テント（家族の人数＋1〜2人用）＋グランドシート" },
           { id: "fc2", label: "寝袋・厚手インフレーターマット（人数分）" },
           { id: "fc3", label: "LEDランタン（メイン用＋子供用ライト）" },
           { id: "fc4", label: "子供の着替え（1〜2セット多め）・防寒着" }
@@ -1319,10 +1432,10 @@ const TOPIC_ICONS = {
         ${stepLinks}
         <div class="toc-divider"></div>
         <a href="#checklist" class="toc-link" data-toc-target="checklist">
-          <span>📋 持ち物チェックリスト</span>
+          <span>持ち物チェックリスト</span>
         </a>
         <a href="#safety-guidelines" class="toc-link" data-toc-target="safety-guidelines">
-          <span>⚠️ 子どもと安全ルール</span>
+          <span>子どもの安全</span>
         </a>
       `;
 
@@ -1489,38 +1602,6 @@ const TOPIC_ICONS = {
             </div>
           </div>
 
-          <div class="visual-tip-callout">
-            <p class="visual-tip-label">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.8"/></svg>
-              <span>体験談からわかった「子連れキャンプ準備」3つの教訓</span>
-            </p>
-            <div class="exp-lessons-grid">
-              <div class="exp-lesson-card">
-                <span class="exp-lesson-badge">教訓 1｜設営・撤収</span>
-                <p class="exp-lesson-title">親の作業中に子どもが退屈・危険に近づく</p>
-                <ul class="exp-lesson-list">
-                  <li>到着直後にすぐ遊べる「シャボン玉・お絵描き・おやつ」を一番取り出しやすい場所に積む。</li>
-                  <li>ペグ打ち中は安全な待機シート（レジャーシート）を最初に敷いて居場所を作る。</li>
-                </ul>
-              </div>
-              <div class="exp-lesson-card is-highlight">
-                <span class="exp-lesson-badge is-red">教訓 2｜気温・服装</span>
-                <p class="exp-lesson-title">昼は半袖でも、夕方から急に冷え込む</p>
-                <ul class="exp-lesson-list">
-                  <li>キャンプ場は平地より気温が低く、川遊びや汗で服が濡れると一気に体温が下がる。</li>
-                  <li>「着替えは普段の旅行＋2セット」「夕方16時前には長袖・防寒着を着せる」が鉄則。</li>
-                </ul>
-              </div>
-              <div class="exp-lesson-card">
-                <span class="exp-lesson-badge is-amber">教訓 3｜食事・睡眠</span>
-                <p class="exp-lesson-title">慣れない環境で寝つけない・食べない</p>
-                <ul class="exp-lesson-list">
-                  <li>初日の夕食は凝りすぎず、子どもが確実に食べられる定番メニューを1品用意する。</li>
-                  <li>自宅で使っている枕・タオルケット・ぬいぐるみを1つ持参すると安心して眠りやすい。</li>
-                </ul>
-              </div>
-            </div>
-          </div>
         </div>
       `;
     }
@@ -1594,15 +1675,9 @@ const TOPIC_ICONS = {
       return `
         <div class="topic-detail">
           <p class="visual-intro">
-            ファミリーキャンプ成功の8割は「キャンプ場選び」で決まります。<strong>まずは「絶対に外せない3大ポイント」から順に確認</strong>しましょう。
+            子連れで大事なのは、景色より<strong>「トイレ」と「車からの近さ」</strong>です。
           </p>
 
-          <div class="site-step-nav">
-            <a href="#site-guide-step1" class="site-step-jump">STEP 1｜サイトの種類</a>
-            <a href="#site-guide-step2" class="site-step-jump">STEP 2｜最優先3大チェック</a>
-            <a href="#site-guide-step3" class="site-step-jump">STEP 3｜あわせて確認4項目</a>
-            <a href="#site-guide-step4" class="site-step-jump">STEP 4｜施設タイプ比較</a>
-          </div>
 
           <div class="site-step-block" id="site-guide-step1">
             <div class="site-step-header">
@@ -1610,7 +1685,7 @@ const TOPIC_ICONS = {
               <h4 class="site-step-title">まずは「サイトの種類」を決める</h4>
             </div>
             <p class="site-step-role">
-              小さな子ども連れなら、車を横付けできて境界がはっきりしている<strong>区画オートサイト</strong>が圧倒的に安心です。
+              小さな子ども連れなら、車を横付けできて境界がはっきりしている<strong>区画オートサイト</strong>がいちばん安心です。
             </p>
             <div class="site-type-grid">
               <div class="site-type-card is-recommended">
@@ -1736,6 +1811,8 @@ const TOPIC_ICONS = {
             </div>
           </div>
 
+          <details class="more-fold">
+            <summary>もっと詳しく：お風呂・遊び場・予約条件／キャンプ場のタイプ比較</summary>
           <div class="site-step-block" id="site-guide-step3">
             <div class="site-step-header">
               <span class="site-step-pill font-manrope">STEP 3</span>
@@ -1800,14 +1877,15 @@ const TOPIC_ICONS = {
               </table>
             </div>
           </div>
+          </details>
 
           <div class="visual-tip-callout">
             <p class="visual-tip-label">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.8"/></svg>
-              <span>CAMP BASE 迷ったときの結論</span>
+              <span>迷ったら</span>
             </p>
             <p class="visual-tip-text">
-              初めてのファミリーキャンプなら<strong>「自宅から1.5時間以内」×「区画オートサイト」×「水洗トイレ＆お湯が出る高規格キャンプ場」</strong>を選べば大きな失敗はありません！
+              初めてのファミリーキャンプなら<strong>「自宅から1.5時間以内」×「区画オートサイト」×「水洗トイレ＆お湯が出る高規格キャンプ場」</strong>がそろっていれば、大きな失敗はしにくいです。
             </p>
           </div>
         </div>
@@ -1818,11 +1896,11 @@ const TOPIC_ICONS = {
       return `
         <div class="topic-detail">
           <p class="visual-intro">
-            子ども連れのキャンプは、スケジュール通りに進まないことも珍しくありません。<strong>「いつ・何を済ませておくか」という段取りのタイミング</strong>を押さえることが大切です。
+            子ども連れだと、時間どおりには進みません。<strong>「暗くなる前に何を終わらせるか」</strong>だけ決めておけば大丈夫です。
           </p>
 
           <div class="timing-table-box">
-            <p class="timing-table-title">⏱ 失敗しない「段取りの目安タイミング」早見表</p>
+            <p class="timing-table-title">段取りの目安</p>
             <table class="timing-quick-table">
               <thead>
                 <tr>
@@ -1925,8 +2003,10 @@ const TOPIC_ICONS = {
             </div>
           </div>
 
+          <details class="more-fold">
+            <summary>もっと詳しく：さらに楽になる4つの工夫</summary>
           <div class="extra4-box">
-            <p class="extra4-heading">✨ さらにスムーズに進めるための4つの工夫</p>
+            <p class="extra4-heading">さらに楽になる4つの工夫</p>
             <div class="extra4-grid">
               <div class="extra4-item">
                 <p class="extra4-title">① 予定を詰め込みすぎない</p>
@@ -1946,6 +2026,7 @@ const TOPIC_ICONS = {
               </div>
             </div>
           </div>
+          </details>
         </div>
       `;
     }
@@ -2651,7 +2732,7 @@ const TOPIC_ICONS = {
             <div class="family-card-body">
               <h2 class="family-card-title">${step.title}</h2>
               <p class="family-card-lead">${step.lead}</p>
-              ${pillarsHtml}
+              ${renderVoicesHtml(step.id)}
 
               <div class="topic-list">
                 ${step.topics
@@ -2761,8 +2842,7 @@ const TOPIC_ICONS = {
       const sourcesRoot = document.getElementById("safetySourcesRoot");
 
       if (top10Root) {
-        top10Root.innerHTML = SAFETY_TOP10.map(
-          (item) => `
+        const top10Item = (item) => `
           <div class="safety-top10-item">
             <div class="safety-rank-wrap">
               <span class="safety-rank-num font-manrope ${item.rank <= 3 ? "is-top3" : ""}">${item.rank}</span>
@@ -2770,8 +2850,13 @@ const TOPIC_ICONS = {
             </div>
             <span class="safety-reason-tag">${item.reason}</span>
           </div>
-        `
-        ).join("");
+        `;
+        top10Root.innerHTML =
+          SAFETY_TOP10.slice(0, 5).map(top10Item).join("") +
+          `<details class="more-fold top10-more">
+            <summary>残りの5つを見る</summary>
+            <div class="safety-top10-grid">${SAFETY_TOP10.slice(5).map(top10Item).join("")}</div>
+          </details>`;
       }
 
       if (phasesRoot) {
@@ -2961,11 +3046,6 @@ const TOPIC_ICONS = {
         }
       }
 
-      // ページを開いた最初の3秒間、黄色の縁で点滅させる
-      openBtn.classList.add("is-intro-blink");
-      setTimeout(() => {
-        openBtn.classList.remove("is-intro-blink");
-      }, 3000);
 
       openBtn.addEventListener("click", () => setDrawerOpen(true));
       closeBtn.addEventListener("click", () => setDrawerOpen(false));

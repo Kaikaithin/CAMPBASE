@@ -2871,3 +2871,52 @@
       padding: 32px 0;
       text-align: center;
     }
+
+/* ===== 2026-12 見やすさ改善 ===== */
+.voice-box {
+  margin: 4px 0 18px;
+  padding: 14px 16px;
+  background: #fdf6e9;
+  border-left: 4px solid var(--accent-amber);
+  border-radius: 0 10px 10px 0;
+}
+.voice-box-title { margin: 0 0 8px; font-weight: 700; font-size: 0.95rem; color: #92510a; }
+.voice-items { list-style: none; margin: 0; padding: 0; }
+.voice-item { padding: 10px 0; border-top: 1px dashed #ecd9b5; }
+.voice-item:first-child { border-top: none; padding-top: 0; }
+.voice-text { margin: 0 0 4px; font-weight: 700; font-size: 0.95rem; line-height: 1.7; }
+.voice-fix { margin: 0 0 4px; font-size: 0.88rem; line-height: 1.7; color: var(--text-main); }
+.voice-fix strong {
+  display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px;
+  font-size: 0.75rem; background: var(--accent-green); color: #fff;
+}
+.voice-src { font-size: 0.78rem; color: var(--text-sub); }
+.voice-note { margin: 8px 0 0; font-size: 0.75rem; color: var(--text-sub); }
+
+details.more-fold { margin: 14px 0; border: 1px solid var(--border-line); border-radius: 10px; background: #fff; }
+details.more-fold > summary {
+  cursor: pointer; list-style: none; padding: 10px 40px 10px 14px; font-weight: 700; font-size: 0.92rem;
+  color: var(--accent-green); position: relative;
+}
+details.more-fold > summary::-webkit-details-marker { display: none; }
+details.more-fold > summary::after { content: "+"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; }
+details.more-fold[open] > summary::after { content: "−"; }
+details.more-fold > :not(summary) { margin-left: 12px; margin-right: 12px; }
+details.more-fold[open] { padding-bottom: 8px; }
+.top10-more .safety-top10-grid { margin-top: 4px; }
+
+/* 見出しの下の説明を1行に */
+.topic-sub-summary { font-size: 0.85rem; }
+.top10-more { grid-column: 1 / -1; margin: 4px 0 0; }
+
+@media (max-width: 767px) {
+  .header-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .header-nav::-webkit-scrollbar { display: none; }
+  .header-nav a { white-space: nowrap; flex-shrink: 0; }
+}
