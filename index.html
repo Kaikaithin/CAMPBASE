@@ -3,168 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>何をどのように準備したらいいの？　ファミリーキャンプ 完全ガイド｜CAMP BASE</title>
-  <!-- Google Fonts: Manrope & Noto Sans JP -->
-  <link rel="icon" type="image/png" href="image/icon-512.png">
-  <meta name="description"
-        content="CAMP BASEはキャンプ初心者から経験者まで楽しめるアウトドア情報サイト。キャンプ道具の選び方、ファミリーキャンプの準備、遊び方などをわかりやすく紹介します。">
+  <title>CAMP BASE｜はじめての家族キャンプを、迷わず準備する</title>
+  <meta name="description" content="子連れキャンプの予約・道具選び・当日の流れ・撤収まで。キャンプ経験者の失敗談と一緒に、はじめての家族キャンプに必要なことを順番にまとめています。年齢と季節に合わせた持ち物リストも使えます。" />
+  <link rel="icon" type="image/png" href="image/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <meta name="google-site-verification" content="njNVWmVRUUxR9ia9QrOYqUxxwsRtyOToR_xqTauT8l8" />
 </head>
-
 <body>
-  <!-- Sticky Header -->
   <header class="site-header">
-    <div class="header-container header-inner">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <a href="#top" class="brand-logo font-manrope">CAMP BASE <span class="brand-sub">FAMILY</span></a>
-      </div>
-      <nav class="header-nav" aria-label="クイックナビゲーション">
-        <a href="#step-1">①準備</a>
-        <a href="#step-2">②用品</a>
-        <a href="#step-3">③ご飯</a>
-        <a href="#step-4">④遊び</a>
-        <a href="#step-6">⑤安全</a>
-        <a href="#step-7/">⑥撤収</a>
-        <a href="#safety-guidelines" style="color:var(--brand-red);">⚠️注意点</a>
-        <a href="#checklist" class="nav-pill">持ち物リスト</a>
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand-logo">CAMP BASE</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">メニュー</button>
+      <nav class="header-nav" id="siteNav" aria-label="サイト内メニュー">
+        <a href="first-camp.html">はじめての家族キャンプ</a>
+        <a href="gear.html">道具の選び方</a>
+        <a href="enjoy.html">ごはんと遊び</a>
+        <a href="safety.html">子どもの安全</a>
+        <a href="checklist.html" class="nav-pill">持ち物リスト</a>
       </nav>
     </div>
   </header>
 
-  <!-- Right-Edge Vertical Tab Button -->
-  <button type="button" class="side-toc-tab" id="openStepDrawerBtn" aria-controls="stepDrawer" aria-expanded="false" aria-label="ステップ目次を開く">
-    <span class="side-toc-tab-circle" aria-hidden="true">&#8250;</span>
-    <span class="side-toc-tab-text">ステップ目次</span>
-  </button>
-
-  <!-- Tap-to-Open Step & Topic Drawer Sidebar -->
-  <div class="drawer-backdrop" id="stepDrawerBackdrop" aria-hidden="true"></div>
-  <aside class="step-drawer" id="stepDrawer" aria-label="Stepごとのタイトルと中の項目一覧" aria-hidden="true">
-    <div class="step-drawer-header">
-      <div>
-        <span class="toc-en font-manrope">STEP &amp; TOPICS</span>
-        <p class="step-drawer-title">ステップ・項目一覧</p>
-      </div>
-      <button type="button" class="step-drawer-close" id="closeStepDrawerBtn" aria-label="サイドバーを閉じる">&times;</button>
-    </div>
-    <div class="step-drawer-body" id="stepDrawerBody"></div>
-  </aside>
-
-  <main id="top">
-    <!-- Hero Banner -->
+  <main>
     <section class="hero">
-      <img
-        class="hero-bg"
-        src="image/hero/familycamp.jpg"
-        alt="家族でキャンプを楽しむ様子"
-        onerror="this.src='https://placehold.co/1400x500/252523/ffffff?text=CAMP+BASE+FAMILY'"
-      />
-      <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <span class="hero-badge font-manrope">FAMILY CAMP GUIDE</span>
-        <h1 class="hero-title">家族とキャンプを、<br />もっと楽しく、もっと安心に。</h1>
-        <p class="hero-sub">計画の立て方・道具選び・キャンプ飯・親子で楽しむ遊び・安全対策・撤収まで。<br />初めてのファミリーキャンプを①〜⑥のステップでまるごと解説。</p>
+      <img class="hero-bg" src="image/hero/familycamp.jpg" alt="テーブルを囲んで食事をする家族キャンプの様子" />
+      <div class="wrap hero-content">
+        <h1 class="hero-title">はじめての家族キャンプを、<br />迷わず準備する。</h1>
+        <p class="hero-sub">予約から撤収まで、子連れで行く人がつまずきやすい所を、実際に行った人たちの失敗談と一緒にまとめています。</p>
       </div>
     </section>
 
-    <!-- Auto-Sliding Sale & News Banner Carousel -->
-    <section class="promo-carousel-section" id="promoCarouselSection" aria-label="セール・最新情報バナー">
-      <div class="header-container">
-        <div class="promo-carousel-header">
-          <p class="promo-section-label">
-            <span class="promo-live-dot"></span>
-            <span class="font-manrope" style="color:var(--brand-red);letter-spacing:0.06em;">SALE &amp; LATEST NEWS</span>
-            <span>セール・最新キャンペーン情報</span>
-          </p>
-          <div class="promo-controls">
-            <button type="button" class="promo-arrow-btn" id="promoPrevBtn" aria-label="前のバナーへ">&#8592;</button>
-            <button type="button" class="promo-arrow-btn" id="promoNextBtn" aria-label="次のバナーへ">&#8594;</button>
-          </div>
+    <div class="wrap">
+      <section class="trip-box" id="tripBox" aria-labelledby="tripTitle">
+        <h2 id="tripTitle">次のキャンプはいつですか？</h2>
+        <div class="trip-form">
+          <label for="tripDate" class="note" style="margin:0">出発日</label>
+          <input type="date" id="tripDate" />
+          <button type="button" class="btn is-ghost is-small" id="tripClear" hidden>日付を消す</button>
         </div>
-
-        <div class="promo-viewport" id="promoViewport">
-          <div class="promo-track" id="promoTrack"></div>
-        </div>
-
-        <div class="promo-dots" id="promoDots" role="tablist" aria-label="バナースライド切り替え"></div>
-      </div>
-    </section>
-
-    <!-- 2-Column Layout: Left Sticky TOC + Main Column -->
-    <div class="page-layout">
-      <aside class="left-sidebar" aria-label="ステップ目次">
-        <div class="toc-card">
-          <span class="toc-en font-manrope">CONTENTS</span>
-          <p class="toc-title">家族キャンプの進め方</p>
-          <nav class="toc-list" id="sideTocList"></nav>
-        </div>
-      </aside>
-
-      <div class="main-column">
-        <section class="main-sections" id="familySectionsRoot"></section>
-
-        <section class="checklist-section" id="checklist">
-          <div class="checklist-card">
-            <div class="checklist-header-row">
-              <div>
-                <span class="section-en font-manrope">FAMILY CHECKLIST</span>
-                <h2 class="section-title">家族キャンプ 持ち物チェックリスト</h2>
-              </div>
-              <div class="progress-pill font-manrope" id="checklistProgress">0 / 11 完了</div>
-            </div>
-            <p class="section-desc">チェックした状態はブラウザに自動保存されます。出発前の最終確認に使ってください。</p>
-            <div id="checklistRoot"></div>
-          </div>
-        </section>
-
-        <!-- Child Camp Safety & Public Guidelines Section -->
-        <section class="safety-guide-section" id="safety-guidelines">
-          <div class="safety-card">
-            <span class="section-en font-manrope">SAFETY &amp; PUBLIC GUIDELINES</span>
-            <h2 class="section-title">子どもとキャンプするときに気を付けること</h2>
-            <p class="section-desc">
-              こども家庭庁・消費者庁・農林水産省・東京都などの公的機関の安全情報をもとに、準備から遊び・食事・就寝・片付けまでの流れに沿ってまとめました。
-            </p>
-
-            <!-- Priority TOP 10 -->
-            <div class="safety-top10-box">
-              <div class="safety-top10-head">
-                <h3 class="safety-top10-title">🚨 特に重要な注意事項 TOP 10（事故防止の優先順位）</h3>
-                <span style="font-size:0.84rem;font-weight:700;color:var(--brand-red-dark);">まずはこの10項目を家族で共有！</span>
-              </div>
-              <div class="safety-top10-grid" id="safetyTop10Root"></div>
-            </div>
-
-            <!-- 6-Stage Flow -->
-            <h3 style="margin:0 0 12px;font-size:1.14rem;font-weight:700;">キャンプの流れに沿った安全チェック（1. 事前準備 〜 6. 朝・片付け）</h3>
-            <div class="safety-timeline-wrap" id="safetyPhasesRoot"></div>
-
-            <!-- Reference Sources -->
-            <div class="safety-sources-box">
-              <p class="safety-sources-title">📚 参考にした公的機関・専門資料</p>
-              <div class="safety-sources-grid" id="safetySourcesRoot"></div>
-            </div>
-          </div>
-        </section>
-      </div>
+        <div class="trip-status" id="tripStatus"></div>
+      </section>
     </div>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title">どこから読みますか？</h2>
+        <p class="section-lead">はじめての人は左から順番に。道具がそろっている人は、気になる所だけで大丈夫です。</p>
+        <div class="entry-grid">
+          <a class="entry-card" href="first-camp.html">
+            <img src="image/step1/step1-6.jpg" alt="芝生のオートキャンプ場" loading="lazy" />
+            <div class="entry-body">
+              <p class="entry-who">はじめて行く</p>
+              <h3 class="entry-title">はじめての家族キャンプ</h3>
+              <p class="entry-desc">キャンプ場の選び方と予約、1泊2日の流れ、撤収と帰ってからの片付けまで。</p>
+              <span class="entry-more">読む →</span>
+            </div>
+          </a>
+          <a class="entry-card" href="gear.html">
+            <img src="image/step2/rentalset-4.605f8863.jpg" alt="テントとキャンプ用品一式" loading="lazy" />
+            <div class="entry-body">
+              <p class="entry-who">道具をそろえる</p>
+              <h3 class="entry-title">道具の選び方</h3>
+              <p class="entry-desc">1〜2回目はレンタルで十分。買うなら寝袋とマットから。テントのサイズ早見表もあります。</p>
+              <span class="entry-more">読む →</span>
+            </div>
+          </a>
+          <a class="entry-card" href="enjoy.html">
+            <img src="image/step1/step1-10.jpg" alt="焚き火でマシュマロを焼く様子" loading="lazy" />
+            <div class="entry-body">
+              <p class="entry-who">もっと楽しむ</p>
+              <h3 class="entry-title">ごはんと遊び</h3>
+              <p class="entry-desc">子どもと作れるごはん、年齢に合った遊び、夜と雨の日の過ごし方。</p>
+              <span class="entry-more">読む →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-soft">
+      <div class="wrap">
+        <h2 class="section-title">行った人がよく言う、最初のキャンプの失敗</h2>
+        <p class="section-lead">キャンプ経験者の体験談や口コミで、特によく見かける声を集めました。どれも準備で防げます。</p>
+        <div class="voice-list is-2col">
+          <div class="voice">
+            <p class="voice-label">設営</p>
+            <p class="voice-quote">「設営中に子どもがぐずって、テントが立つまで1時間以上かかった」</p>
+            <p class="voice-fix"><strong>対策：</strong>着いたら先にレジャーシートとおやつを出す。設営は大人1人、もう1人は子ども担当と決めておく。</p>
+          </div>
+          <div class="voice">
+            <p class="voice-label">夜の寒さ</p>
+            <p class="voice-quote">「昼は暑いくらいだったのに、夜中に子どもの手足が冷えきっていた」</p>
+            <p class="voice-fix"><strong>対策：</strong>16時に長袖を1枚。寝袋の下はマット2枚重ね。電源サイトなら電気毛布が使えます。</p>
+          </div>
+          <div class="voice">
+            <p class="voice-label">トイレ</p>
+            <p class="voice-quote">「トイレが和式で遠くて暗い。夜、子どもが怖がって行けなかった」</p>
+            <p class="voice-fix"><strong>対策：</strong>予約前にキャンプ場の写真でトイレを確認。夜は大人が必ず付き添い、寝る前に一度行く。</p>
+          </div>
+          <div class="voice">
+            <p class="voice-label">食材</p>
+            <p class="voice-quote">「ちょっと目を離したすきに、出しっぱなしの食材をカラスに持っていかれた」</p>
+            <p class="voice-fix"><strong>対策：</strong>使っていない食材とゴミは、クーラーボックスか車の中へ。夜も同じです。</p>
+          </div>
+          <div class="voice">
+            <p class="voice-label">道具</p>
+            <p class="voice-quote">「勢いで道具を一式買ったのに、結局2回しか行かなかった」</p>
+            <p class="voice-fix"><strong>対策：</strong>最初の1〜2回はレンタルで。続けられそうなら、寝袋とマットから買う。</p>
+          </div>
+          <div class="voice">
+            <p class="voice-label">撤収</p>
+            <p class="voice-quote">「子どもが朝5時に起きて、寝不足のまま撤収。チェックアウトに間に合わなかった」</p>
+            <p class="voice-fix"><strong>対策：</strong>使わない道具は前の晩に片付ける。朝ごはんはパンなど、洗い物が出ないものに。</p>
+          </div>
+        </div>
+        <p style="margin:20px 0 0"><a href="first-camp.html">はじめての家族キャンプを順番に読む →</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title">いまの季節に行くなら</h2>
+        <div id="seasonRoot"></div>
+      </div>
+    </section>
+
+    <section class="section is-soft">
+      <div class="wrap">
+        <div class="two-col" style="align-items:center">
+          <div>
+            <h2 class="section-title">わが家用の持ち物リストをつくる</h2>
+            <p>子どもの年齢・季節・泊数を選ぶだけで、必要な物だけのリストになります。足りなかった物は自分で追加でき、チェックはこのブラウザに保存されるので、次のキャンプでもそのまま使えます。LINEで家族に送ることもできます。</p>
+            <a class="btn" href="checklist.html">持ち物リストを開く</a>
+          </div>
+          <img src="image/step5/5-1.jpg" alt="車に積み込む前のキャンプ道具" loading="lazy" style="border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%" />
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Toast Message Box -->
-  <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
-
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <p class="font-manrope" style="font-weight:800;font-size:1rem;margin:0 0 6px;">CAMP BASE — FAMILY CAMP EDITION</p>
-      <p style="margin:0;font-size:0.9rem;opacity:0.85;">家族の思い出をつくる、初心者向けファミリーキャンプ専門ガイド</p>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">CAMP BASE</p>
+          <p style="margin:0">子連れキャンプの準備を、順番に確認できる情報サイトです。安全に関する内容は公的機関の資料を、失敗談はキャンプ経験者の体験談や口コミでよく挙がる声を参考にまとめています。</p>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="first-camp.html">はじめての家族キャンプ</a></li>
+          <li><a href="gear.html">道具の選び方</a></li>
+          <li><a href="enjoy.html">ごはんと遊び</a></li>
+          <li><a href="safety.html">子どもの安全</a></li>
+          <li><a href="checklist.html">持ち物リスト</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">掲載内容は一般的な目安です。実際にはキャンプ場のルールと、製品の取扱説明書を優先してください。</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="common.js"></script>
 </body>
 </html>

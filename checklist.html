@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>持ち物リスト｜年齢・季節・泊数で変わるわが家用チェックリスト｜CAMP BASE</title>
+  <meta name="description" content="子どもの年齢・季節・泊数を選ぶと必要な持ち物だけのリストに。チェックは自動保存、LINEで家族に共有できます。" />
+  <link rel="icon" type="image/png" href="image/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand-logo">CAMP BASE</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">メニュー</button>
+      <nav class="header-nav" id="siteNav" aria-label="サイト内メニュー">
+        <a href="first-camp.html">はじめての家族キャンプ</a>
+        <a href="gear.html">道具の選び方</a>
+        <a href="enjoy.html">ごはんと遊び</a>
+        <a href="safety.html">子どもの安全</a>
+        <a href="checklist.html" class="nav-pill" aria-current="page">持ち物リスト</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="index.html">トップ</a> ／ 持ち物リスト</p>
+        <h1 class="page-title">わが家の持ち物リスト</h1>
+        <p class="page-lead">子どもの年齢・季節・泊数を選ぶと、必要な物だけのリストになります。チェックと追加した項目はこのブラウザに保存されるので、次のキャンプでもそのまま使えます。</p>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top:28px">
+      <div class="wrap prose">
+        <div class="cl-settings" id="clSettings">
+          <div class="cl-field">
+            <p class="cl-label">一緒に行く子どもの年齢（いくつでも）</p>
+            <div class="chip-row" data-setting="ages" data-multi="true">
+              <button type="button" class="chip" data-value="baby">0〜2歳</button>
+              <button type="button" class="chip" data-value="kid">3〜5歳</button>
+              <button type="button" class="chip" data-value="school">小学生</button>
+            </div>
+          </div>
+          <div class="cl-field">
+            <p class="cl-label">季節</p>
+            <div class="chip-row" data-setting="season">
+              <button type="button" class="chip" data-value="mild">春・秋</button>
+              <button type="button" class="chip" data-value="summer">夏</button>
+              <button type="button" class="chip" data-value="winter">冬</button>
+            </div>
+          </div>
+          <div class="cl-field">
+            <p class="cl-label">泊数</p>
+            <div class="chip-row" data-setting="stay">
+              <button type="button" class="chip" data-value="day">日帰り</button>
+              <button type="button" class="chip" data-value="one">1泊</button>
+              <button type="button" class="chip" data-value="multi">2泊以上</button>
+            </div>
+          </div>
+          <div class="cl-field">
+            <p class="cl-label">テントや寝袋などの大きな道具</p>
+            <div class="chip-row" data-setting="gear">
+              <button type="button" class="chip" data-value="own">自分で用意する</button>
+              <button type="button" class="chip" data-value="rent">レンタルする</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cl-bar">
+          <p class="cl-progress" style="margin:0" id="clProgress"></p>
+          <div class="cl-actions">
+            <button type="button" class="btn is-small" id="clLine">LINEで送る</button>
+            <button type="button" class="btn is-ghost is-small" id="clCopy">コピー</button>
+            <button type="button" class="btn is-ghost is-small" id="clPrint">印刷</button>
+            <button type="button" class="btn is-ghost is-small" id="clReset">チェックを全部外す</button>
+          </div>
+        </div>
+
+        <div id="clRoot"></div>
+
+        <div class="box" style="margin-top:28px">
+          <p class="box-title">リストにない物を追加する</p>
+          <p class="note" style="margin:0">前回足りなかった物、わが家だけの必需品を入れておくと、次から自動で並びます。</p>
+          <form class="cl-add" id="clAddForm">
+            <input type="text" id="clAddInput" maxlength="60" placeholder="例：子どものお気に入りのぬいぐるみ" aria-label="追加する持ち物" />
+            <button type="submit" class="btn is-small">追加</button>
+          </form>
+        </div>
+        <p class="note" id="clHiddenNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">CAMP BASE</p>
+          <p style="margin:0">子連れキャンプの準備を、順番に確認できる情報サイトです。安全に関する内容は公的機関の資料を、失敗談はキャンプ経験者の体験談や口コミでよく挙がる声を参考にまとめています。</p>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="first-camp.html">はじめての家族キャンプ</a></li>
+          <li><a href="gear.html">道具の選び方</a></li>
+          <li><a href="enjoy.html">ごはんと遊び</a></li>
+          <li><a href="safety.html">子どもの安全</a></li>
+          <li><a href="checklist.html">持ち物リスト</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">掲載内容は一般的な目安です。実際にはキャンプ場のルールと、製品の取扱説明書を優先してください。</p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="checklist.js"></script>
+</body>
+</html>
