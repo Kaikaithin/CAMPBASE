@@ -554,7 +554,7 @@
            ページ上部の広告表記も自動で出る。スクリプトを使うタイプのコードは動かない
        ・文章の中を ==強調したい文== のように囲むと、マーカーが引かれる（説明・声・確認欄）
        ・photo … 自分で用意した実物写真のパス。affiliate が優先
-       ・どちらも空なら、商品名の下に寸法の図を表示
+       ・どちらも空なら、商品名の下に寸法の図を表示。寸法も不明なら、形のイメージ図を表示
     ========================================================= */
     const TENTS = [
       {
@@ -1209,6 +1209,27 @@
       </svg>`;
     }
 
+    /* 写真も寸法もない商品用：ロッジ型の形のイメージ図 */
+    function shapeSvg(t) {
+      return `<svg viewBox="30 0 820 560" width="100%" role="img" aria-label="ロッジ型テントの形のイメージ図。壁が垂直に近く、骨組みだけで立つ">
+        <style>.pl-b{font:700 26px "Noto Sans JP",sans-serif;fill:#2d5a3f}@media(max-width:640px){.pl-b{font-size:34px}}</style>
+        <rect x="30" y="0" width="820" height="560" fill="#f5f5f4"/>
+        <ellipse cx="440" cy="468" rx="340" ry="26" fill="#e3dfd5"/>
+        <path d="M400 236 700 212V440L400 470Z" fill="#c9ddd0"/>
+        <path d="M285 122 610 106 700 212 400 236Z" fill="#a9c8b5"/>
+        <path d="M170 236 285 122 400 236V470H170Z" fill="#dbe9e0"/>
+        <path d="M232 470V262Q285 226 338 262V470Z" fill="#fff"/>
+        <path d="M285 246V470" stroke="#2d5a3f" stroke-width="2" stroke-dasharray="7 6"/>
+        <path d="M462 268 636 253V346L462 362Z" fill="#fff"/>
+        <path d="M549 260V354M462 315 636 300" stroke="#c9ddd0" stroke-width="3"/>
+        <path d="M170 470V236L285 122 400 236V470M400 236 700 212V440M285 122 610 106 700 212" fill="none" stroke="#2d5a3f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M146 250V456M136 262l10-12 10 12M136 444l10 12 10-12" fill="none" stroke="#d93829" stroke-width="3.5"/>
+        <text x="60" y="58" class="pl-b">骨組みだけで立つ</text>
+        <path d="M178 72 226 166" stroke="#57544e" stroke-width="2"/>
+        <text x="440" y="532" text-anchor="middle" class="pl-b">壁が垂直に近く、端まで使いやすい</text>
+      </svg>`;
+    }
+
     const perPerson = (t) => t.inner ? Math.round(t.inner[0] / 4) : null;
 
     function specHtml(t) {
@@ -1236,7 +1257,7 @@
         </header>
         <p class="tagline">${t.tagline}</p>
         <p class="bestfor"><b>向いている人</b>${t.bestFor}</p>
-        ${photo || planFig}
+        ${photo || planFig || `<figure class="visual">${shapeSvg(t)}<figcaption>ロッジ型テントの形を示したイメージ図です。実際の商品の色や細部とは異なります。</figcaption></figure>`}
         <section class="part"><h4>どんなテント？</h4>
         <p>${mk(t.about)}</p>
         <dl class="feat">${t.features.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
