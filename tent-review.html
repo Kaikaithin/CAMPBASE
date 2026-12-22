@@ -117,6 +117,16 @@
     .part-name { font-size: 1.125rem; font-weight: 800; margin-bottom: 6px; }
     .cap-result { padding: 18px 0 4px; }
     .cap-result b { display: block; font-size: 1.125rem; line-height: 1.6; margin-bottom: 4px; }
+    .points { margin-bottom: 32px; }
+    .points button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: right; cursor: zoom-in; }
+    .points img { width: 100%; height: auto; }
+    .points button span { display: inline-flex; align-items: center; min-height: 40px; font-size: .875rem; font-weight: 700; color: var(--accent-green); text-decoration: underline; text-underline-offset: 4px; }
+    .points figcaption { font-size: .875rem; color: var(--text-sub); }
+    .zoom { width: min(1240px, 100vw - 16px); max-width: none; max-height: calc(100dvh - 16px); padding: 0 12px 12px; border: 0; border-radius: 12px; }
+    .zoom::backdrop { background: rgba(20,20,18,.7); }
+    .zoom > button { display: block; margin-left: auto; min-height: 48px; padding: 0 8px; border: 0; background: none; font-weight: 700; }
+    .zoom > div { overflow: auto; max-height: calc(100dvh - 80px); }
+    .zoom img { width: 100%; min-width: 960px; max-width: none; height: auto; }
     .criteria { display: grid; gap: 32px; margin-top: 40px; }
     .criteria h3 { margin: 0 0 4px; }
     .criteria .pt { font-weight: 700; color: var(--accent-green); margin-bottom: 6px; }
@@ -428,7 +438,11 @@
             <details class="topic" id="sec-select">
               <summary><span class="no">4</span><span><span class="t">失敗しない選び方、9つの基準</span><span class="s">いちばん大事なのは人数。「実際の人数＋1〜2人用」を選ぶ</span></span></summary>
               <div class="topic-body">
-                <h3>1. 使用人数</h3>
+                <figure class="points">
+                  <button type="button" id="zoomOpen" aria-label="選び方の図を拡大する"><img src="image/tent-guide/select-points.jpg" width="1536" height="1024" alt="ファミリーテント選びのポイント図。1 サイズは床幅270cm以上、2 重量は8〜12kg前後、3 設営のしやすさ、4 耐水圧は1,500〜2,000mm以上、5 通気性、6 前室は奥行き100cm以上、7 使用する季節、8 収納サイズは長さ65〜75cm前後" loading="lazy" /><span>図を拡大する</span></button>
+                  <figcaption>いちばん大事な「使用人数」に、図の8つを合わせた9つが基準です。</figcaption>
+                </figure>
+                <h3>まず確認：使用人数</h3>
                 <p>メーカーが書いている人数は、大人1人あたり幅55〜60cmで、すき間なく並んだときの最大値です。荷物や寝返りの余裕を考えて、実際の人数より1〜2人多いモデルを選びましょう。</p>
                 <div class="tabs" id="capTabs" role="group" aria-label="寝る人数を選ぶ" style="margin-top:12px;"></div>
                 <div class="cap-result" aria-live="polite"><b id="capLabel"></b><p id="capDesc"></p></div>
@@ -521,6 +535,11 @@
       </main>
     </div>
   </div>
+
+  <dialog class="zoom" id="zoom" aria-label="選び方の図">
+    <button type="button" id="zoomClose">閉じる</button>
+    <div tabindex="0" role="region" aria-label="拡大した図"><img src="image/tent-guide/select-points.jpg" alt="" loading="lazy" /></div>
+  </dialog>
 
   <footer class="site-footer"><div class="wrap"><b>CAMP BASE</b>ファミリーキャンプの道具選び・設営ガイド</div></footer>
 
@@ -1046,42 +1065,42 @@
     ];
     const CRITERIA = [
       {
-        title: "2. テントのサイズ（床面積・天井高）",
+        title: "1. テントのサイズ（床面積・天井高）",
         summary: "4人家族なら床幅270cm以上、天井高170cm前後あると着替えも快適。",
         detail: "インナーテント（寝室）の広さに加え「天井の高さ」も重要です。高さ170〜180cmほどあると大人が中腰でも着替えやすく快適です。あわせてキャンプ場の区画サイズ（8m×8mなど）に収まる外寸かも確認しましょう。"
       },
       {
-        title: "3. 重量（持ち運びやすさ）",
+        title: "2. 重量（持ち運びやすさ）",
         summary: "オートキャンプなら8〜12kg前後が標準。駐車場から運ぶなら軽量モデルが安心。",
         detail: "車をサイトに横付けできるオートキャンプなら10kg前後でも問題ありません。駐車場から荷物を運ぶ場合や徒歩・ツーリングでは、アルミ合金ポール採用の軽量モデル（ソロで2〜3kg、ファミリーで8kg台）が負担を減らせます。2ルームは20kg前後になるものが多いので、荷物用のカートがあると安心です。"
       },
       {
-        title: "4. 設営のしやすさ（アシスト機能）",
+        title: "3. 設営のしやすさ（アシスト機能）",
         summary: "ポールと差し込み口の色分け仕様や、1人でも抜けにくいクリップ付きが初心者向け。",
         detail: "初めての設営では「どのポールをどこに差すか」で迷いがちです。ポールとスリーブ（差し込み口）が同じ色で色分けされているモデルや、ポール端が抜けにくいアシストクリップ付きモデルを選ぶとスムーズに建てられます。"
       },
       {
-        title: "5. 耐水圧（雨への強さ）",
+        title: "4. 耐水圧（雨への強さ）",
         summary: "一般的な強い雨に耐えられる目安は耐水圧1,500mm〜2,000mm以上。",
         detail: "数値が高すぎると通気性が下がり結露しやすくなるため、フライシートで1,500〜3,000mm程度が防水性と快適性のバランスに優れています。床面（フロア）も1,500mm以上あると地面からの浸水を防げます。"
       },
       {
-        title: "6. 通気性（メッシュパネル・換気口）",
+        title: "5. 通気性（メッシュパネル・換気口）",
         summary: "前後の出入り口をメッシュにでき、天井付近に換気窓（ベンチレーター）があるモデルを。",
         detail: "夏場の熱気や朝晩の結露を防ぐには空気の通り道が不可欠です。前後のドアがメッシュに切り替えられ、上部に換気口があるモデルなら虫を防ぎながら効率よく換気できます。"
       },
       {
-        title: "7. 前室の広さ（荷物置き・日よけスペース）",
+        title: "6. 前室の広さ（荷物置き・日よけスペース）",
         summary: "奥行き100cm以上あると家族分の靴やクーラーボックスを雨・夜露から守れる。",
         detail: "寝室の前に屋根付きの「前室」があると、夜間に外へ出しっぱなしにしたくない荷物を収納できます。入口パネルを別売りポールで跳ね上げ（キャノピー化）できるモデルなら、ちょっとした日よけスペースにもなります。"
       },
       {
-        title: "8. 使用する季節（3シーズンか冬対応か）",
+        title: "7. 使用する季節（3シーズンか冬対応か）",
         summary: "春〜秋中心なら3シーズンモデルでOK。夏重視なら遮光モデルが快適。",
         detail: "多くのドーム型テントは春・夏・秋の3シーズン向けです。夏場の日差しや朝日の眩しさを抑えたいなら遮光コーティングモデル、肌寒い時期も使うならインナーテントをフルクローズできるモデルが適しています。"
       },
       {
-        title: "9. 収納サイズ（車のトランク・自宅保管）",
+        title: "8. 収納サイズ（車のトランク・自宅保管）",
         summary: "ファミリー用でも長さ65〜75cm前後とコンパクト。車載スペースを事前確認。",
         detail: "ドーム型テントは2ルームテントに比べて収納サイズがコンパクトなのが魅力です。それでも長さ70cm前後になるため、車のトランクの横幅や自宅の収納棚に無理なく収まるか事前にサイズを測っておくと安心です。"
       }
@@ -1290,6 +1309,11 @@
         g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(g.dataset.part); } });
       });
       show("fly");
+
+      const zoom = $("#zoom");
+      $("#zoomOpen").addEventListener("click", () => zoom.showModal());
+      $("#zoomClose").addEventListener("click", () => zoom.close());
+      zoom.addEventListener("click", (e) => e.target === zoom && zoom.close());
 
       const cap = $("#capTabs");
       cap.innerHTML = CAPACITY.map((c, i) => `<button type="button" data-i="${i}">${c.tab}</button>`).join("");
