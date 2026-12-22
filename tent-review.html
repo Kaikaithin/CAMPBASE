@@ -162,8 +162,14 @@
     .break { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; margin-bottom: 32px; }
     .visual .photo { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
     .visual figcaption { font-size: .8125rem; color: var(--text-sub); margin-top: 8px; line-height: 1.7; }
-    .tent h4 { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; margin: 36px 0 10px; padding-left: 12px; position: relative; }
-    .tent h4::before { content: ""; position: absolute; left: 0; top: .28em; bottom: .28em; width: 4px; background: var(--brand-red); }
+    /* 商品内の区切り：背景色の切り替わりで「どこからどこまで」を示す */
+    .part { padding: 28px 16px 32px; margin: 0 -16px; }
+    .part.tint { background: var(--bg-soft); }
+    .visual + .part, .bestfor + .part { margin-top: 32px; }
+    .tent h4 { font-size: 1.1875rem; font-weight: 800; line-height: 1.5; margin: 0 0 18px; padding: 0 0 10px 14px; border-bottom: 1px solid #cfcac0; position: relative; }
+    .tent h4::before { content: ""; position: absolute; left: 0; top: .22em; height: 1.1em; width: 5px; background: var(--brand-red); }
+    .aff a { display: block; }
+    .aff img { width: 100%; height: auto; max-height: 440px; object-fit: contain; }
     .feat { display: grid; gap: 18px; margin-top: 20px; }
     .feat dt { font-weight: 700; line-height: 1.6; }
     .feat dd { font-size: .9375rem; color: var(--text-sub); }
@@ -173,9 +179,9 @@
     .spec .big { font-family: var(--en); font-weight: 800; font-size: 1.125rem; line-height: 1.45; }
     .spec small { display: block; font-size: .75rem; color: var(--text-sub); line-height: 1.6; }
     .cols { display: grid; gap: 24px; }
-    .cols h5 { margin: 0 0 8px; font-size: .9375rem; font-weight: 700; }
-    .good h5 { color: var(--accent-green); }
-    .bad h5 { color: #a34f04; }
+    .cols h5 { display: inline-block; margin: 0 0 12px; padding: 4px 14px; border-radius: 999px; font-size: .875rem; font-weight: 700; color: #fff; }
+    .good h5 { background: var(--accent-green); }
+    .bad h5 { background: #a34f04; }
     .cols li { position: relative; padding-left: 22px; font-size: .9375rem; line-height: 1.75; }
     .cols li + li { margin-top: 10px; }
     .cols li::before { position: absolute; left: 0; top: 0; font-family: var(--en); font-weight: 800; }
@@ -210,7 +216,9 @@
       .rank { font-size: 4.25rem; }
       .tent h3 { font-size: 1.75rem; }
       .tagline { font-size: 1.25rem; }
-      .tent h4 { font-size: 1.125rem; margin-top: 44px; }
+      .part { padding: 32px 32px 36px; margin: 0; }
+      .part.tint { border-radius: 12px; }
+      .tent h4 { font-size: 1.25rem; }
       .feat { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
       .spec { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .size { grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
@@ -264,6 +272,7 @@
 
   <div class="wrap">
     <nav class="breadcrumb" aria-label="現在の位置"><a href="index.html">CAMP BASE</a><span>›</span>家族向けテント</nav>
+    <p class="note" id="adNote" hidden>このページはアフィリエイト広告を利用しています。</p>
     <div class="page">
       <aside class="side" aria-label="目次"><nav class="toc" data-toc></nav></aside>
       <main>
@@ -520,7 +529,12 @@
        商品データ
        ・about / features … メーカー公式ページの内容を要約したもの
        ・outer … 設営サイズ [長さ, 幅, 高さ] cm、inner … 寝室 [幅, 奥行, 高さ] cm。不明なら null
-       ・photo … 実物写真のパス。空なら、寸法から描いた図だけを表示
+       ・affiliate … 楽天アフィリエイトなどで発行した「画像リンクのHTML」をそのまま貼る欄。
+           例：affiliate: `<a href="発行されたURL"><img src="発行された画像URL" alt=""></a>`
+           貼ると商品名の下に大きく表示され、寸法の図は「広さと重さ」に移る。
+           ページ上部の広告表記も自動で出る。スクリプトを使うタイプのコードは動かない
+       ・photo … 自分で用意した実物写真のパス。affiliate が優先
+       ・どちらも空なら、商品名の下に寸法の図を表示
     ========================================================= */
     const TENTS = [
       {
@@ -530,6 +544,7 @@
         type: "トンネル型2ルーム",
         seasons: ["winter", "rain"],
         peopleTags: ["mid", "large"],
+        affiliate: "",
         photo: "",
         photoNote: "",
         bestFor: "予算を抑えて、広い2ルームを選びたい家族",
@@ -576,6 +591,7 @@
         peopleTags: [
           "large"
         ],
+        affiliate: "",
         photo: "image/tent-guide/shape-tunnel.jpg",
         photoNote: "写真はDODのトンネル型テントです。サイズや年式が3Mと異なる場合があります。",
         bestFor: "季節を問わず行きたい4〜5人家族",
@@ -622,6 +638,7 @@
         peopleTags: [
           "mid"
         ],
+        affiliate: "",
         photo: "image/tent-guide/coleman-toughscreen.jpg",
         photoNote: "写真は同じシリーズの「エアー／MDX+」です。",
         bestFor: "小さな子どもと、夏に出かける家族",
@@ -670,6 +687,7 @@
         peopleTags: [
           "mid"
         ],
+        affiliate: "",
         photo: "",
         photoNote: "",
         bestFor: "雨の日も出かけたい3〜4人家族",
@@ -716,6 +734,7 @@
         peopleTags: [
           "large"
         ],
+        affiliate: "",
         photo: "",
         photoNote: "",
         bestFor: "冬も行く、長く使いたい4〜5人家族",
@@ -756,6 +775,7 @@
         type: "トンネル型（寝室中心）",
         seasons: [],
         peopleTags: ["small", "mid"],
+        affiliate: "",
         photo: "image/tent-guide/snowpeak-tent.jpg",
         photoNote: "",
         bestFor: "大人2人と小さな子どもの、最初の1張り",
@@ -798,6 +818,7 @@
         peopleTags: [
           "large"
         ],
+        affiliate: "",
         photo: "",
         photoNote: "",
         bestFor: "タープまで一度にそろえたい4〜5人家族",
@@ -836,6 +857,7 @@
           "winter"
         ],
         peopleTags: ["small", "mid"],
+        affiliate: "",
         photo: "",
         photoNote: "",
         bestFor: "1人で設営することが多い家庭",
@@ -878,6 +900,7 @@
           "rain"
         ],
         peopleTags: ["mid", "large"],
+        affiliate: "",
         photo: "",
         photoNote: "",
         bestFor: "設営の力仕事を減らしたい家族",
@@ -928,6 +951,7 @@
         peopleTags: [
           "large"
         ],
+        affiliate: "",
         photo: "",
         photoNote: "",
         bestFor: "広さを最優先する4〜5人家族",
@@ -1182,7 +1206,7 @@
     function tentHtml(t, i) {
       const plan = planSvg(t);
       const planFig = plan ? `<figure class="visual">${plan}<figcaption>公式の寸法をもとに描いた、上から見た広さの図です。${t.inner ? "寝室には大人4人を並べました。寝室の位置は目安です。" : "寝室の寸法は確認できていません。"}</figcaption></figure>` : "";
-      const photo = t.photo ? `<figure class="visual"><img class="photo" src="${t.photo}" alt="${t.maker} ${t.photoNote ? "のテント" : t.name}" loading="lazy" />${t.photoNote ? `<figcaption>${t.photoNote}</figcaption>` : ""}</figure>` : "";
+      const photo = t.affiliate ? `<div class="visual aff">${t.affiliate}</div>` : t.photo ? `<figure class="visual"><img class="photo" src="${t.photo}" alt="${t.maker} ${t.photoNote ? "のテント" : t.name}" loading="lazy" />${t.photoNote ? `<figcaption>${t.photoNote}</figcaption>` : ""}</figure>` : "";
       return `<article class="tent ${i < 3 ? "top3" : ""}" id="tent-${t.id}">
         <header class="tent-head">
           <span class="rank">${i + 1}<small>位</small></span>
@@ -1191,17 +1215,20 @@
         <p class="tagline">${t.tagline}</p>
         <p class="bestfor"><b>向いている人</b>${t.bestFor}</p>
         ${photo || planFig}
-        <h4>どんなテント？</h4>
+        <section class="part tint"><h4>どんなテント？</h4>
         <p>${t.about}</p>
         <dl class="feat">${t.features.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
         <p class="src">参考：<a href="${t.officialUrl}" target="_blank" rel="noopener noreferrer">${t.maker.replace(/（.*/, "")} 公式の商品ページ</a>${t.officialNote ? `（${t.officialNote}）` : ""}</p>
-        <h4>広さと重さ</h4>
+        </section>
+        <section class="part"><h4>広さと重さ</h4>
         ${photo && planFig ? `<div class="size">${planFig}${specHtml(t)}</div>` : specHtml(t)}
-        <h4>使った人の声</h4>
+        </section>
+        <section class="part tint"><h4>使った人の声</h4>
         <div class="cols">
           <div class="good"><h5>よかったところ</h5><ul>${t.pros.map((s) => `<li>${voice(s)}</li>`).join("")}</ul></div>
           <div class="bad"><h5>気になったところ</h5><ul>${t.cons.map((s) => `<li>${voice(s)}</li>`).join("")}</ul></div>
         </div>
+        </section>
         <p class="caution"><b>買う前に確認</b>${t.caution}</p>
         <div class="cta">
           <a class="btn main" href="${t.officialUrl}" target="_blank" rel="noopener noreferrer">公式ページで写真と在庫を見る</a>
@@ -1213,6 +1240,9 @@
 
     function initTents() {
       $("#tents").innerHTML = TENTS.map(tentHtml).join("");
+      $("#adNote").hidden = !TENTS.some((t) => t.affiliate);
+      $$(".aff a").forEach((a) => { a.target = "_blank"; a.rel = "sponsored noopener"; });
+      $$(".aff img").forEach((i) => { if (!i.alt) i.alt = i.closest(".tent").querySelector("h3").textContent; });
       $("#cmpBody").innerHTML = TENTS.map((t, i) => `<tr>
         <th scope="row"><a href="#tent-${t.id}"><span class="rk">${i + 1}</span><span><span class="nm">${t.name}</span><small>${t.maker.replace(/（.*/, "")}</small></span></a></th>
         <td>${t.bestFor}</td><td>${yen(t.price)}</td>
