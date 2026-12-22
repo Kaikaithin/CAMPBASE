@@ -5,253 +5,252 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ファミリー向けテントの選び方とおすすめ10張り｜ドーム型テントの基本も解説｜CAMP BASE</title>
   <meta name="description" content="家族で使うテントを、人数と使い方から絞り込めます。口コミを調べて選んだ10張りの良い声・不満点、失敗しない選び方9つ、ドーム型と2ルーム・トンネル・ワンポールの違い、7つのパーツの役割をまとめました。" />
-  <meta name="theme-color" content="#23483a" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/png" href="image/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f5f0;          /* 既存サイトと共通 */
-      --surface: #ffffff;
-      --line: #dcd7ca;
-      --line-strong: #8b8678; /* 操作できる部品の輪郭（白地で3:1以上） */
-      --text: #1f1f1e;
-      --text-sub: #57544e;
-      --green: #2d5a3f;       /* 操作できるもの・選択中 */
-      --green-deep: #23483a;
-      --green-soft: #eaf2ec;
-      --red: #c93022;         /* ロゴだけに使う */
-      --amber: #8a4b00;       /* 注意・不満点 */
-      --r-s: 6px;
-      --r-l: 12px;
+      color-scheme: light;
+      --ink: #101a22;         /* 文字・夜空の濃紺 */
+      --night: #0d1a26;       /* 暗い帯 */
+      --sub: #55606a;
+      --line: #cfd5d9;
+      --pale: #eef1f2;
+      --red: #c62c1f;         /* 買うボタンとロゴだけに使う */
+      --bad: #8a3d00;
       --head: 60px;
+      --gut: max(16px, env(safe-area-inset-left, 0px));
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head) + 16px); -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.8 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; }
-    h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
-    h1, h2, h3 { line-height: 1.4; font-weight: 700; word-break: auto-phrase; text-wrap: balance; }
+    * { box-sizing: border-box; border-radius: 0; min-width: 0; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 500 16px/1.85 "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; overflow-x: clip; }
+    h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+    ul, ol { list-style: none; }
+    h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; word-break: auto-phrase; text-wrap: balance; }
+    h2 { font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.9rem); }
     button, select { font: inherit; color: inherit; }
-    a { color: var(--green); text-underline-offset: 3px; }
-    :focus-visible { outline: 3px solid #1d6fd1; outline-offset: 2px; border-radius: 4px; }
-    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    a { color: inherit; text-underline-offset: 4px; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    :focus-visible { outline: 3px solid #2f8cff; outline-offset: 2px; }
+    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gut); }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .skip { position: absolute; left: 16px; top: -60px; z-index: 60; background: #fff; padding: 10px 16px; }
     .skip:focus { top: 8px; }
+    .lead { margin-top: 12px; max-width: 38em; color: var(--sub); }
 
-    /* ヘッダー */
-    .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+    .site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: #fff; }
     .site-header .wrap { height: var(--head); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 800 1.15rem/1 Manrope, sans-serif; color: var(--text); text-decoration: none; white-space: nowrap; }
-    .brand span { background: var(--red); color: #fff; font-size: .75rem; padding: 4px 8px; border-radius: 99px; }
-    .nav { display: none; }
-    .nav a { display: inline-flex; align-items: center; height: var(--head); padding: 0 12px; font-size: .92rem; font-weight: 500; color: var(--text-sub); text-decoration: none; border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
-    .nav a:hover { color: var(--green); }
-    .nav a[aria-current] { color: var(--green); font-weight: 700; border-bottom-color: var(--green); }
-    .menu-btn { min-height: 44px; padding: 0 16px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-s); font-size: .92rem; font-weight: 700; cursor: pointer; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 800 1.15rem/1 Manrope, sans-serif; text-decoration: none; white-space: nowrap; }
+    .brand span { color: var(--red); }
+    .nav { display: none; gap: 28px; }
+    .nav a { display: inline-flex; align-items: center; height: var(--head); font-size: .95rem; text-decoration: none; box-shadow: inset 0 0 0 var(--ink); }
+    .nav a:hover, .nav a[aria-current] { box-shadow: inset 0 -4px 0 var(--ink); }
+    .menu-btn { min-height: 44px; padding: 0 0 0 16px; background: none; border: 0; font-weight: 700; cursor: pointer; }
     @media (min-width: 860px) { .nav { display: flex; } .menu-btn { display: none; } }
-
-    dialog.toc { width: 100%; max-width: none; margin: auto 0 0; padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: var(--r-l) var(--r-l) 0 0; color: var(--text); }
-    dialog.toc::backdrop { background: rgb(20 30 25 / .55); }
+    dialog.toc { width: 100%; max-width: none; margin: auto 0 0; padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px)); border: 0; color: var(--ink); }
+    dialog.toc::backdrop { background: rgb(13 26 38 / .7); }
     .toc-top { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
-    .toc a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; }
-    .toc a[aria-current] { color: var(--green); font-weight: 700; }
-    .toc a[aria-current]::after { content: "表示中"; font-size: .8rem; }
+    .toc a { display: flex; align-items: center; justify-content: space-between; min-height: 56px; border-top: 1px solid var(--line); text-decoration: none; font-size: 1.05rem; }
+    .toc a[aria-current] { font-weight: 900; }
+    .toc a[aria-current]::after { content: "表示中"; font-size: .85rem; }
+    .text-btn { min-height: 44px; padding: 0; background: none; border: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
-    /* ページ見出し */
-    .hero { background: var(--green-deep); color: #fff; }
-    .hero-in { display: grid; }
-    .hero-text { padding: 14px 0 28px; }
-    .crumb { font-size: .85rem; margin-bottom: 8px; color: #d5e3da; }
-    .crumb a { color: inherit; display: inline-block; padding: 10px 0; }
-    .hero h1 { font-size: clamp(1.65rem, 1.1rem + 2.4vw, 2.5rem); line-height: 1.35; }
-    .hero-lead { margin-top: 12px; max-width: 34em; color: #eef4f0; }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; margin-top: 20px; }
-    .hero-links a { display: inline-flex; align-items: center; min-height: 48px; color: #fff; }
-    .hero-links .main-link { background: #fff; color: var(--green-deep); font-weight: 700; text-decoration: none; padding: 0 24px; border-radius: var(--r-s); }
-    .hero-links .main-link:hover { background: var(--green-soft); }
-    .hero-photo { display: none; }
-    @media (min-width: 860px) {
-      .hero-in { grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: stretch; }
-      .hero-text { padding: 36px 0 44px; }
-      .hero-photo { display: block; position: relative; }
-      .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 50%; }
-    }
+    /* 1画面目：夜空の写真 */
+    .hero { position: relative; height: min(calc(100svh - var(--head)), 780px); min-height: 540px; background: var(--night); color: #fff; overflow: hidden; }
+    .hero img { position: absolute; inset: 0; object-position: 50% 100%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(8 17 26 / .78), rgb(8 17 26 / .5) 32%, transparent 62%); }
+    .hero .wrap { position: relative; z-index: 1; padding-top: clamp(28px, 7vh, 80px); }
+    .hero h1 { font-size: clamp(2.3rem, 1.3rem + 4.6vw, 5rem); line-height: 1.2; letter-spacing: -.01em; }
+    .hero p { margin-top: 18px; max-width: 30em; font-size: clamp(1rem, .95rem + .25vw, 1.15rem); }
+    .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+    .hero-links a { display: inline-flex; align-items: center; min-height: 52px; font-weight: 700; }
+    .hero-links .main-link { background: #fff; color: var(--ink); padding: 0 28px; text-decoration: none; }
+    .hero-links .main-link:hover { background: #dfe6ea; }
 
-    section.block { padding: 44px 0 12px; }
-    @media (min-width: 860px) { section.block { padding: 64px 0 16px; } }
-    .block h2 { font-size: clamp(1.35rem, 1.15rem + .9vw, 1.75rem); }
-    .lead { margin-top: 8px; color: var(--text-sub); max-width: 44em; }
-
-    /* 絞り込み */
-    .finder { margin-top: 20px; display: grid; gap: 16px 40px; }
-    .finder legend { padding: 0; font-weight: 700; font-size: .95rem; margin-bottom: 8px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chips label { position: relative; cursor: pointer; }
-    .chips input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-    .chips span { display: flex; align-items: center; min-height: 44px; padding: 0 16px; background: #fff; border: 1px solid var(--line-strong); border-radius: 99px; font-size: .92rem; font-weight: 500; }
-    .chips label:hover span { border-color: var(--green); background: var(--green-soft); }
-    .chips input:checked + span { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
-    .chips input:focus-visible + span { outline: 3px solid #1d6fd1; outline-offset: 2px; }
-    @media (min-width: 960px) { .finder { grid-template-columns: auto 1fr; } }
-    .result-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 20px 0 10px; }
-    .count { font-weight: 700; }
-    .sort { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
-    .sort select { min-height: 44px; padding: 0 10px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-s); font-size: 16px; }
-    .text-btn { min-height: 44px; padding: 0 4px; margin-left: 12px; background: none; border: 0; color: var(--green); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-
-    /* 一覧（スマホは2段、PCは列のそろった表） */
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
-    .cols { display: none; }
-    .tent + .tent { border-top: 1px solid var(--line); }
-    .tent[hidden] { display: none; }
+    /* 解説（アコーディオン） */
+    .learn { padding-top: clamp(48px, 7vw, 96px); }
+    .guides { margin-top: clamp(24px, 4vw, 44px); border-bottom: 1px solid var(--ink); }
     summary { cursor: pointer; list-style: none; }
     summary::-webkit-details-marker { display: none; }
     summary:focus-visible { outline-offset: -3px; }
-    .tent > summary { display: grid; grid-template-columns: 64px minmax(0, 1fr) 20px; gap: 0 12px; padding: 16px; align-items: start; }
-    .tent > summary:hover, .fold > summary:hover { background: var(--green-soft); }
-    .t-mark { text-align: center; }
-    .rank { display: block; font: 800 1.05rem/1.4 Manrope, "Noto Sans JP", sans-serif; }
-    .shape { display: block; width: 64px; height: auto; margin: 2px auto 0; }
-    .t-name h3 { font-size: 1.08rem; }
-    .t-maker { font-size: .85rem; color: var(--text-sub); line-height: 1.5; }
-    .t-one, .t-why, .fold .short { word-break: auto-phrase; text-wrap: pretty; }
-    .t-one { margin-top: 4px; font-size: .95rem; line-height: 1.6; }
-    .t-why { margin-top: 6px; padding-left: 10px; border-left: 3px solid var(--green); font-size: .9rem; line-height: 1.6; color: var(--green); font-weight: 500; }
-    .t-facts { grid-column: 1 / -1; display: grid; grid-template-columns: 4fr 5fr 5fr; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
-    .t-facts div { font-weight: 700; font-size: .92rem; line-height: 1.45; }
-    .t-facts small { display: block; font-size: .8rem; font-weight: 400; color: var(--text-sub); }
-    .t-facts .unknown { font-weight: 400; color: var(--text-sub); }
-    .chev { width: 20px; height: 20px; margin-top: 4px; fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-    details[open] > summary .chev { transform: rotate(180deg); }
+    .guide { border-top: 1px solid var(--ink); }
+    .guide > summary { display: grid; grid-template-columns: 36vw minmax(0, 1fr) 22px; gap: 0 16px; align-items: center; min-height: 132px; padding-right: var(--gut); }
+    .guide > summary .ph { align-self: stretch; overflow: hidden; position: relative; }
+    .guide > summary .ph img { position: absolute; inset: 0; transition: transform .5s; }
+    .guide > summary:hover .ph img { transform: scale(1.04); }
+    .guide > summary h3 { font-size: clamp(1.1rem, .8rem + 1.5vw, 1.9rem); padding-top: 14px; }
+    .guide > summary p { padding: 4px 0 14px; font-size: .92rem; line-height: 1.6; color: var(--sub); }
+    .plus { position: relative; width: 22px; height: 22px; flex: none; }
+    .plus::before, .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: currentColor; transition: transform .2s; }
+    .plus::after { transform: rotate(90deg); }
+    details[open] > summary .plus::after { transform: none; }
+    .guide-body { padding: 28px 0 44px; }
     @media (min-width: 860px) {
-      .cols, .tent > summary { display: grid; grid-template-columns: 76px minmax(0, 1fr) 96px 128px 120px 20px; gap: 0 20px; padding: 16px 24px; align-items: center; }
-      .cols { padding-block: 10px; background: #efece4; font-size: .85rem; color: var(--text-sub); }
-      .t-facts { display: contents; }
-      .t-facts small { display: none; }
-      .chev { grid-column: 6; grid-row: 1; margin: 0; }
+      .guide > summary { grid-template-columns: 42vw minmax(0, 1fr) 22px; gap: 0 48px; min-height: 236px; padding-right: max(var(--gut), calc((100vw - 1240px) / 2 + var(--gut))); }
+      .guide > summary p { font-size: 1.02rem; padding-top: 8px; }
+      .guide-body { padding: 48px 0 72px; }
     }
+    .guide-body h4 { font-size: 1.3rem; margin: 40px 0 12px; }
+    .guide-body h4:first-child { margin-top: 0; }
+    .guide-body .txt { max-width: 42em; }
+    .close-row { margin-top: 28px; }
 
-    .t-body { padding: 4px 16px 20px; }
-    .fit { padding: 12px 16px; background: var(--green-soft); border-radius: var(--r-s); }
-    .fit b, .buy b { display: block; }
-    .voices { display: grid; gap: 20px 40px; margin-top: 20px; }
-    .voices h4 { margin: 0 0 6px; font-size: 1rem; }
-    .voices .good h4 { color: var(--green); }
-    .voices .bad h4 { color: var(--amber); }
-    .voices ul { padding-left: 1.2em; font-size: .95rem; line-height: 1.75; }
-    .voices li + li { margin-top: 8px; }
-    .good li::marker { color: var(--green); }
-    .bad li::marker { color: var(--amber); }
-    .src { color: var(--text-sub); font-size: .82rem; }
-    .buy { margin-top: 20px; padding-left: 14px; border-left: 4px solid #d9962b; }
-    .spec { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 20px; font-size: .92rem; line-height: 1.65; }
-    .spec dt { color: var(--text-sub); }
-    .shops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
-    .btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 14px; text-align: center; line-height: 1.4; background: #fff; border: 1px solid var(--green); border-radius: var(--r-s); color: var(--green); font-weight: 700; font-size: .92rem; text-decoration: none; cursor: pointer; }
-    .btn:hover { background: var(--green-soft); }
-    .btn.solid { background: var(--green); color: #fff; }
-    .btn.solid:hover { background: var(--green-deep); }
-    .shops .official { grid-column: 1 / -1; }
-    .close-row { text-align: right; margin-top: 8px; }
-    @media (min-width: 860px) {
-      .t-body { padding: 4px 64px 28px 120px; }
-      .voices { grid-template-columns: 1fr 1fr; }
-      .shops { grid-template-columns: repeat(3, auto); justify-content: start; }
-      .shops .official { grid-column: auto; order: 3; }
-      .btn { padding: 6px 24px; }
-    }
-    .empty { padding: 32px 16px; text-align: center; }
-    .empty .btn { display: inline-flex; margin-top: 12px; }
-    .notes { margin-top: 12px; font-size: .88rem; color: var(--text-sub); line-height: 1.75; max-width: 60em; }
+    .steps { display: grid; gap: 24px; }
+    .steps svg { display: block; width: 100%; background: var(--pale); }
+    .steps b { display: block; margin-top: 10px; font-size: 1.1rem; font-weight: 900; }
+    .steps span { color: var(--sub); }
+    @media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); } }
 
-    /* 人数と床幅 */
-    .sub { margin-top: 32px; font-size: 1.15rem; }
-    .sub + p { margin-top: 6px; max-width: 44em; }
-    .size-list { margin: 16px 0 0; padding: 4px 16px; list-style: none; }
-    .size-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 0; }
-    .size-list li + li { border-top: 1px solid var(--line); }
-    .size-list b { font-size: 1rem; }
-    .bar { grid-column: 1 / -1; position: relative; height: 12px; margin: 6px 0; background: #ece8de; border-radius: 3px; }
-    .bar i { position: absolute; inset: 0 auto 0 0; background: var(--green); border-radius: 3px; }
-    .bar i.max { background: #9dbda8; }
-    .size-list small { grid-column: 1 / -1; font-size: .9rem; color: var(--text-sub); }
-    @media (min-width: 860px) {
-      .size-list { padding: 4px 24px; }
-      .size-list li { grid-template-columns: 200px 170px 1fr 140px; align-items: center; gap: 0 20px; }
-      .size-list .bar { grid-column: 3; grid-row: 1; margin: 0; }
-      .size-list .w { grid-column: 4; }
-      .size-list small { grid-column: 3 / -1; }
-    }
-
-    /* 開閉リスト */
-    .folds { margin-top: 16px; }
-    .fold + .fold { border-top: 1px solid var(--line); }
-    .fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 2px 16px; padding: 14px 16px; }
-    .fold h3, .fold h4 { margin: 0; font-size: 1.02rem; line-height: 1.5; }
-    .fold .short { grid-column: 1; font-size: .94rem; line-height: 1.65; color: var(--text-sub); }
-    .fold .chev { grid-column: 2; grid-row: 1; }
-    .fold > p { padding: 0 52px 16px 16px; font-size: .95rem; }
-    @media (min-width: 860px) { .fold > summary { padding: 16px 24px; } .fold > p { padding: 0 24px 20px; max-width: 48em; } }
-
-    /* 形の比較 */
-    .shape-table { width: 100%; margin-top: 16px; border-collapse: collapse; background: #fff; font-size: .95rem; line-height: 1.6; }
-    .shape-table th, .shape-table td { text-align: left; font-weight: 400; vertical-align: middle; padding: 14px 16px; }
-    .shape-table thead th { background: #efece4; font-size: .85rem; color: var(--text-sub); padding-block: 10px; }
-    .shape-table tbody tr { border-top: 1px solid var(--line); }
-    .shape-table tbody th { font-weight: 700; }
-    .shape-table tbody th .shape { margin: 0 0 4px; }
-    .shape-table small { display: block; color: var(--text-sub); font-size: .85rem; }
-    @media (max-width: 859px) {
-      .shape-table, .shape-table tbody { display: block; }
-      .shape-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      .shape-table tbody tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; padding: 16px; }
-      .shape-table tbody th, .shape-table td { padding: 0; }
-      .shape-table tbody th { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font-size: 1.05rem; }
-      .shape-table td::before { content: attr(data-label); display: block; font-size: .8rem; color: var(--text-sub); }
-      .shape-table td:last-child { grid-column: 1 / -1; }
-      .shape-table td:last-child::before { content: none; }
-    }
-    @media (min-width: 860px) { .shape-table :is(th, td):first-child { padding-left: 24px; } }
-    .two { display: grid; gap: 24px 48px; margin-top: 28px; }
-    .two h3 { font-size: 1.05rem; margin-bottom: 8px; }
-    .two ul { padding-left: 1.2em; }
-    .two li + li { margin-top: 8px; }
-    .two li b { display: block; }
-    @media (min-width: 860px) { .two { grid-template-columns: 1fr 1fr; } }
-
-    /* 仕組み */
-    .steps { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
-    .steps li { display: grid; grid-template-columns: 116px 1fr; gap: 14px; align-items: center; }
-    .steps svg { width: 100%; background: var(--green-soft); border-radius: var(--r-s); }
-    .steps b { display: block; line-height: 1.5; }
-    .steps span { font-size: .92rem; color: var(--text-sub); display: block; line-height: 1.6; }
-    @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; } .steps li { grid-template-columns: 1fr; align-items: start; gap: 10px; } }
-    .parts { display: grid; gap: 16px 32px; margin-top: 16px; align-items: start; }
-    .parts figure { background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); padding: 12px; }
-    .parts figure svg { display: block; width: 100%; height: auto; }
-    .parts .folds { margin: 0; }
+    .parts { display: grid; gap: 24px 48px; align-items: start; }
+    .parts > svg { display: block; width: 100%; height: auto; background: var(--pale); }
     .hot { cursor: pointer; }
-    .hot .dot { fill: #fff; stroke: var(--green-deep); stroke-width: 2.5; }
-    .hot text { font: 800 15px Manrope, sans-serif; fill: var(--green-deep); text-anchor: middle; }
-    .hot:hover .dot { fill: var(--green-soft); }
-    .hot.on .dot { fill: var(--green-deep); }
+    .hot .dot { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+    .hot text { font: 800 15px Manrope, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .hot.on .dot { fill: var(--ink); }
     .hot.on text { fill: #fff; }
     .hot:focus-visible { outline: none; }
-    .hot:focus-visible .dot { stroke: #1d6fd1; stroke-width: 5; }
-    .pn { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border: 2px solid var(--green-deep); border-radius: 50%; font: 800 .8rem/1 Manrope, sans-serif; }
-    .fold[open] .pn { background: var(--green-deep); color: #fff; }
-    .parts .fold .short { padding-left: 34px; }
-    @media (min-width: 860px) { .parts { grid-template-columns: 1fr 1fr; } .parts figure { position: sticky; top: calc(var(--head) + 16px); } }
+    .hot:focus-visible .dot { stroke: #2f8cff; stroke-width: 5; }
+    @media (min-width: 860px) { .parts { grid-template-columns: 1fr 1fr; } .parts > svg { position: sticky; top: calc(var(--head) + 16px); } }
+    .fold { border-top: 1px solid var(--line); }
+    .fold:last-child { border-bottom: 1px solid var(--line); }
+    .fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) 22px; gap: 0 20px; padding: 16px 0; }
+    .fold h3, .fold h5 { margin: 0; font-weight: 900; font-size: 1.08rem; line-height: 1.5; }
+    .fold .short { grid-column: 1; line-height: 1.65; color: var(--sub); word-break: auto-phrase; }
+    .fold .plus { grid-column: 2; grid-row: 1; margin-top: 2px; }
+    .fold > p { padding: 0 42px 20px 0; max-width: 46em; }
+    .pn { display: inline-block; min-width: 1.6em; font: 800 1.1rem/1 Manrope, sans-serif; }
 
-    .next { margin-top: 56px; padding: 36px 0; background: #e9efe6; }
-    .next h2 { font-size: 1.25rem; }
-    .next-links { display: grid; gap: 10px; margin-top: 14px; }
-    .soon { margin-top: 20px; font-size: .92rem; color: var(--text-sub); }
-    @media (min-width: 700px) { .next-links { grid-template-columns: repeat(2, minmax(0, 340px)); } }
-    footer { background: var(--text); color: #e5e2dc; padding: 28px 0; font-size: .9rem; }
-    footer a { color: #fff; font: 800 1.05rem Manrope, sans-serif; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    .shapes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+    .shapes .ph { aspect-ratio: 4/3; background: #fff; border-bottom: 2px solid var(--ink); }
+    .shapes .ph img { object-fit: contain; }
+    .shapes .ph img.full { object-fit: cover; }
+    .shapes h4 { margin: 12px 0 6px; font-size: 1.12rem; }
+    .shapes .key { font-weight: 700; line-height: 1.6; }
+    .shapes dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin-top: 8px; font-size: .93rem; line-height: 1.6; }
+    .shapes dt { color: var(--sub); }
+    @media (min-width: 860px) { .shapes { grid-template-columns: repeat(4, 1fr); gap: 32px; } }
+    .two { display: grid; gap: 40px 64px; margin-top: 56px; }
+    .guide-body .two h4 { margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    .two li { padding: 12px 0; border-top: 1px solid var(--line); }
+    .two li b { display: block; font-weight: 900; }
+    @media (min-width: 860px) { .two { grid-template-columns: 1fr 1fr; } }
+
+    .size-list { margin-top: 16px; }
+    .size-list li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .size-list b { font-weight: 900; }
+    .bar { grid-column: 1 / -1; position: relative; height: 14px; margin: 6px 0; background: var(--pale); }
+    .bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+    .bar i.max { background: #8fa1ae; }
+    .size-list small { grid-column: 1 / -1; font-size: .93rem; color: var(--sub); }
+    @media (min-width: 860px) {
+      .size-list li { grid-template-columns: 200px 180px 1fr 150px; align-items: center; gap: 0 20px; }
+      .size-list .bar { grid-column: 3; grid-row: 1; margin: 0; } .size-list .w { grid-column: 4; } .size-list small { grid-column: 3 / -1; }
+    }
+    .crit { display: grid; gap: 28px 32px; }
+    .crit .ph { aspect-ratio: 3/2; margin-bottom: 12px; }
+    .crit h5 { margin: 0; font-size: 1.1rem; font-weight: 900; line-height: 1.5; }
+    .crit b { display: block; margin: 4px 0; line-height: 1.65; }
+    .crit p { font-size: .97rem; color: var(--sub); }
+    .crit.rest { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+    @media (min-width: 700px) { .crit { grid-template-columns: repeat(3, 1fr); } .crit.rest { grid-template-columns: 1fr 1fr; gap: 28px 64px; } }
+
+    /* 選んだ理由 */
+    .why { margin-top: clamp(56px, 8vw, 120px); display: grid; }
+    .why .ph { aspect-ratio: 3/2; }
+    .why-text { padding: 32px var(--gut) 0; }
+    .why li { padding: 16px 0; border-top: 1px solid var(--line); }
+    .why ul { margin-top: 20px; }
+    .why li b { display: block; font-size: 1.12rem; font-weight: 900; line-height: 1.55; }
+    @media (min-width: 860px) {
+      .why { grid-template-columns: 1.1fr 1fr; align-items: stretch; }
+      .why .ph { aspect-ratio: auto; position: relative; } .why .ph img { position: absolute; inset: 0; }
+      .why-text { padding: 40px max(var(--gut), calc((100vw - 1240px) / 2 + var(--gut))) 40px 64px; }
+    }
+
+    /* 絞り込み */
+    .picks { margin-top: clamp(56px, 8vw, 120px); }
+    .find { background: var(--night); color: #fff; padding: clamp(36px, 5vw, 64px) 0 28px; }
+    .find .lead { color: #c5d0d8; }
+    .finder { display: grid; gap: 22px 56px; margin-top: 28px; }
+    .finder legend { padding: 0; margin-bottom: 10px; font-weight: 700; }
+    .chips { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 1px; background: #5d6d7a; border: 1px solid #5d6d7a; }
+    .chips label { position: relative; }
+    .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .chips span { display: grid; place-items: center; min-height: 52px; padding: 4px 6px; background: var(--night); font-weight: 700; text-align: center; line-height: 1.4; }
+    .chips label:hover span { background: #22333f; }
+    .chips input:checked + span { background: #fff; color: var(--ink); }
+    .chips input:focus-visible + span { outline: 3px solid #2f8cff; outline-offset: -3px; }
+    @media (max-width: 599px) { #fNeed { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 960px) { .finder { grid-template-columns: 2fr 3fr; } }
+    .result-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 24px; }
+    .count { font-size: 1.25rem; font-weight: 900; margin-right: 18px; }
+    .sort select { min-height: 44px; margin-left: 8px; padding: 0 8px; background: var(--night); color: #fff; border: 1px solid #8fa1ae; font-size: 16px; }
+
+    /* テント */
+    .tent { display: grid; border-bottom: 1px solid var(--ink); }
+    .tent .ph { position: relative; aspect-ratio: 4/3; background: #fff; overflow: hidden; }
+    .tent .ph img { position: absolute; inset: 0; }
+    .tent .ph.product img { object-fit: contain; padding: 5%; }
+    .cap { position: absolute; left: 0; bottom: 0; padding: 3px 10px; background: rgb(13 26 38 / .82); color: #fff; font-size: .82rem; line-height: 1.6; }
+    .t-main { padding: 22px var(--gut) 28px; }
+    .t-top { display: flex; align-items: flex-end; justify-content: space-between; }
+    .rank { font: 900 1.3rem/1 "Zen Kaku Gothic New", sans-serif; }
+    .rank b { font: 800 4rem/.85 Manrope, sans-serif; letter-spacing: -.04em; margin-right: 4px; }
+    .shape { width: 84px; }
+    .t-main h3 { margin-top: 16px; font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem); }
+    .maker { color: var(--sub); }
+    .one { margin-top: 10px; font-size: 1.1rem; font-weight: 700; line-height: 1.65; word-break: auto-phrase; }
+    .t-why { margin-top: 12px; padding: 10px 14px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.6; }
+    .facts { display: grid; grid-template-columns: 4fr 5fr 5fr; gap: 10px; margin-top: 18px; padding: 12px 0; border-block: 1px solid var(--line); }
+    .facts dt { font-size: .85rem; color: var(--sub); }
+    .facts dd { font-weight: 900; line-height: 1.5; }
+    .facts .unknown { font-weight: 500; color: var(--sub); }
+    .shops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+    .btn { display: grid; place-items: center; min-height: 54px; padding: 6px 16px; background: var(--red); color: #fff; font-weight: 900; text-align: center; text-decoration: none; line-height: 1.4; border: 0; cursor: pointer; }
+    .btn:hover { background: #9f1f14; }
+    .btn.dark { background: var(--ink); } .btn.dark:hover { background: #2a3b47; }
+    .more { grid-column: 1 / -1; }
+    .more > summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 var(--gut); background: var(--pale); font-weight: 700; }
+    .more > summary:hover { background: #e0e6e9; }
+    .m-body { padding: 28px var(--gut) 40px; }
+    .m-body h4 { font-size: 1.1rem; margin-bottom: 8px; }
+    .fit { font-size: 1.1rem; font-weight: 700; max-width: 40em; }
+    .voices { display: grid; gap: 28px 64px; margin-top: 28px; }
+    .voices li { padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.75; }
+    .bad h4 { color: var(--bad); }
+    .src { color: var(--sub); font-size: .85rem; }
+    .buy { margin-top: 28px; padding: 18px 20px; background: #fdf0e3; }
+    .buy b { display: block; font-weight: 900; }
+    .spec { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin-top: 28px; line-height: 1.7; }
+    .spec dt { color: var(--sub); }
+    .m-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 20px; }
+    .m-foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+    @media (min-width: 860px) {
+      .tent { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+      .tent .ph { aspect-ratio: auto; min-height: 500px; }
+      .t-main { padding: 36px max(var(--gut), calc((100vw - 1240px) / 2 + var(--gut))) 36px 48px; align-self: center; }
+      .more > summary, .m-body { padding-inline: max(var(--gut), calc((100vw - 1240px) / 2 + var(--gut))); }
+      .voices { grid-template-columns: 1fr 1fr; }
+    }
+    .empty { padding: 48px 16px; text-align: center; } .empty .btn { display: inline-grid; margin-top: 16px; }
+    .notes { margin-top: 20px; font-size: .9rem; color: var(--sub); line-height: 1.75; max-width: 62em; }
+
+    .faq { padding: clamp(56px, 8vw, 110px) 0; }
+    .faq .wrap { display: grid; gap: 24px 64px; }
+    @media (min-width: 860px) { .faq .wrap { grid-template-columns: 1fr 2fr; } }
+    .next { position: relative; min-height: 520px; background: #2f6fa8; color: #fff; }
+    .next img { position: absolute; inset: 0; object-position: 60% 100%; }
+    .next { display: flex; align-items: flex-start; }
+    .next-box { position: relative; width: min(100%, 560px); padding: 36px 32px 36px max(var(--gut), calc((100vw - 1240px) / 2 + var(--gut))); background: var(--night); }
+    @media (min-width: 860px) { .next-box { width: auto; padding-right: 48px; } }
+        .next-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .next-links .btn { background: #fff; color: var(--ink); padding: 6px 24px; } .next-links .btn:hover { background: #dfe6ea; }
+    footer { background: var(--night); color: #c5d0d8; padding: 32px 0; font-size: .93rem; }
+    footer a { color: #fff; font: 800 1.1rem Manrope, sans-serif; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
@@ -272,134 +271,138 @@
   <!-- テントの形のイラスト（一覧と比較で共用） -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <g id="s-dome" fill="#dbe8df" stroke="#2d5a3f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 50C22 20 36 10 48 10s26 10 34 40z"/><path d="M26 50C32 24 42 11 48 10c6 1 16 14 22 40" fill="none"/><path d="M40 50l8-20 8 20z" fill="#fff"/></g>
-      <g id="s-room2" fill="#dbe8df" stroke="#2d5a3f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 50c4-22 12-29 24-29s16 9 20 29z"/><path d="M34 50C38 18 48 8 60 8s26 12 32 42z"/><path d="M50 50V29q12-8 23 0v21z" fill="#fff"/><path d="M12 50l4-16h11v16z" fill="#fff"/></g>
-      <g id="s-tunnel" fill="#dbe8df" stroke="#2d5a3f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 50L16 20q3-7 9-7h46q6 0 9 7l13 30z"/><path d="M18 50q-1-32 7-37M38 50q-1-32 5-37M58 50q-1-32 5-37M78 50q1-30-7-37" fill="none"/><path d="M43 50V28h11v22z" fill="#fff"/></g>
-      <g id="s-pole" fill="#dbe8df" stroke="#2d5a3f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 42L48 5l38 37v8H10z"/><path d="M36 50L48 17l12 33z" fill="#fff"/><path d="M48 5v45" fill="none"/></g>
-      <g id="s-lodge" fill="#dbe8df" stroke="#2d5a3f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 50l6-26h60l6 26z"/><path d="M12 25L30 8h36l18 17z"/><path d="M38 50V32h20v18z" fill="#fff"/></g>
-      <g id="s-air" stroke-linejoin="round" stroke-linecap="round"><path d="M10 50Q12 13 28 13h40q16 0 18 37z" fill="#dbe8df" stroke="#2d5a3f" stroke-width="2"/><path d="M13 48q1-32 17-33M83 48q-1-32-17-33M48 14v14" fill="none" stroke="#2d5a3f" stroke-width="7"/><path d="M13 48q1-32 17-33M83 48q-1-32-17-33M48 14v14" fill="none" stroke="#fff" stroke-width="3"/><path d="M38 50V32h20v18z" fill="#fff" stroke="#2d5a3f" stroke-width="2"/></g>
+      <g id="s-dome" fill="#e3e9ec" stroke="#101a22" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 50C22 20 36 10 48 10s26 10 34 40z"/><path d="M26 50C32 24 42 11 48 10c6 1 16 14 22 40" fill="none"/><path d="M40 50l8-20 8 20z" fill="#fff"/></g>
+      <g id="s-room2" fill="#e3e9ec" stroke="#101a22" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 50c4-22 12-29 24-29s16 9 20 29z"/><path d="M34 50C38 18 48 8 60 8s26 12 32 42z"/><path d="M50 50V29q12-8 23 0v21z" fill="#fff"/><path d="M12 50l4-16h11v16z" fill="#fff"/></g>
+      <g id="s-tunnel" fill="#e3e9ec" stroke="#101a22" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 50L16 20q3-7 9-7h46q6 0 9 7l13 30z"/><path d="M18 50q-1-32 7-37M38 50q-1-32 5-37M58 50q-1-32 5-37M78 50q1-30-7-37" fill="none"/><path d="M43 50V28h11v22z" fill="#fff"/></g>
+      <g id="s-pole" fill="#e3e9ec" stroke="#101a22" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 42L48 5l38 37v8H10z"/><path d="M36 50L48 17l12 33z" fill="#fff"/><path d="M48 5v45" fill="none"/></g>
+      <g id="s-lodge" fill="#e3e9ec" stroke="#101a22" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 50l6-26h60l6 26z"/><path d="M12 25L30 8h36l18 17z"/><path d="M38 50V32h20v18z" fill="#fff"/></g>
+      <g id="s-air" stroke-linejoin="round" stroke-linecap="round"><path d="M10 50Q12 13 28 13h40q16 0 18 37z" fill="#e3e9ec" stroke="#101a22" stroke-width="2"/><path d="M13 48q1-32 17-33M83 48q-1-32-17-33M48 14v14" fill="none" stroke="#101a22" stroke-width="7"/><path d="M13 48q1-32 17-33M83 48q-1-32-17-33M48 14v14" fill="none" stroke="#fff" stroke-width="3"/><path d="M38 50V32h20v18z" fill="#fff" stroke="#101a22" stroke-width="2"/></g>
     </defs>
   </svg>
 
   <main id="main">
     <div class="hero">
-      <div class="wrap hero-in">
-        <div class="hero-text">
-          <p class="crumb"><a href="index.html">CAMP BASE トップ</a> &rsaquo; テントの選び方</p>
-          <h1>家族で使うテントの選び方と、おすすめ10張り</h1>
-          <p class="hero-lead">28張りの口コミを調べ、「初めての1張りとして失敗しにくいか」で順位をつけました。良い声だけでなく、不満の声も載せています。</p>
-          <p class="hero-links"><a class="main-link" href="#picks">10張りから絞り込む</a><a href="#choose">先に選び方を読む</a></p>
-        </div>
-        <div class="hero-photo"><img src="image/hero/familycamp.jpg" alt="タープの下で食卓を囲む4人家族" width="640" height="427" /></div>
+      <img src="image/tent-guide/hero-night.jpg" alt="星空の森で、明かりのともるテント" width="2000" height="1333" fetchpriority="high" />
+      <div class="wrap">
+        <h1>家族の最初のテントを、<br />後悔なく選ぶ。</h1>
+        <p>先に仕組みと選び方を知っておくと、<br />おすすめの理由がわかります。</p>
+        <p class="hero-links"><a class="main-link" href="#learn">選び方から読む</a><a href="#picks">おすすめ10張りへ</a></p>
       </div>
     </div>
 
-    <section class="block" id="picks">
-      <div class="wrap">
-        <h2>おすすめ10張りを、人数と使い方で絞り込む</h2>
-        <p class="lead">テント名を押すと、使った人の声と買う前の注意点が開きます。</p>
-        <form class="finder" id="finder">
-          <fieldset><legend>寝る人数</legend><div class="chips" id="fPeople"></div></fieldset>
-          <fieldset><legend>いちばん重視すること</legend><div class="chips" id="fNeed"></div></fieldset>
-        </form>
-        <div class="result-bar">
-          <p><span class="count" id="count" role="status"></span><button type="button" class="text-btn" data-reset id="resetTop" hidden>条件を解除</button></p>
-          <label class="sort">並べ替え
-            <select id="sort"><option value="rank">おすすめ順</option><option value="price">価格が安い順</option><option value="weight">軽い順</option></select>
-          </label>
-        </div>
-        <div class="panel">
-          <div class="cols" aria-hidden="true"><span>順位・形</span><span>テント</span><span>人数</span><span>参考価格</span><span>重さ</span><span></span></div>
-          <div id="tents"></div>
-          <div class="empty" id="empty" hidden><p>この条件に合うテントは、10張りの中にありません。</p><button type="button" class="btn" data-reset>条件を解除して10張りを見る</button></div>
-          <noscript><p class="empty">テントの一覧を表示するには、ブラウザの JavaScript を有効にしてください。</p></noscript>
-        </div>
-        <p class="notes">価格と仕様は2026年12月の調査時点の参考値です。「未確認」は調査で確かめられなかった項目で、並べ替えでは最後に表示します。イラストはテントの形のちがいを示すもので、実際の商品の外観ではありません。</p>
-      </div>
-    </section>
-
-    <section class="block" id="choose">
-      <div class="wrap">
-        <h2>失敗しない選び方 9つのポイント</h2>
-        <h3 class="sub">1. まず人数。実際より1〜2人多い定員を選ぶ</h3>
-        <p>メーカーの「使用人数」は、大人1人あたり幅55〜60cmで隙間なく横になったときの最大値です。荷物と寝返りの分を足して選びます。</p>
-        <ul class="size-list panel" id="sizes"></ul>
-        <h3 class="sub">2〜9. 残りの8つを確認する</h3>
-        <div class="folds panel" id="criteria"></div>
-      </div>
-    </section>
-
-    <section class="block" id="shapes">
-      <div class="wrap">
-        <h2>テントの形のちがい</h2>
-        <p class="lead">形によって、建てやすさと広さが変わります。</p>
-        <div class="panel" style="margin-top:16px"><table class="shape-table" style="margin:0">
-          <thead><tr><th>形</th><th>設営</th><th>広さ</th><th>風への強さ</th><th>選ぶときの決め手</th></tr></thead>
-          <tbody id="shapeRows"></tbody>
-        </table></div>
-        <div class="two">
-          <div><h3>ドーム型が向いている家庭</h3><ul>
-            <li><b>設営・撤収を短くしたい</b>2ルームやトンネル型より構造がシンプルで、少人数でも短時間で建てられます。</li>
-            <li><b>天気や季節で組み合わせを変えたい</b>晴れた日はタープの下で開放的に、身軽に泊まる日はテントだけ、と使い分けられます。</li>
-            <li><b>車の荷室や予算を抑えたい</b>収納がコンパクトで、2〜5万円台の選択肢が豊富です。</li></ul></div>
-          <div><h3>2ルームなども検討したい家庭</h3><ul>
-            <li><b>テント1つでリビングまで済ませたい</b>ドーム型は寝る場所が中心です。日よけ・雨よけにはタープの併用が一般的です。</li>
-            <li><b>5〜6人用の大型を選ぶ</b>大型ドームはポールが長く重いため、2人以上での設営が安心です。</li></ul></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="dome">
-      <div class="wrap">
-        <h2>ドーム型テントの仕組みと7つのパーツ</h2>
-        <p class="lead">2本以上のポールを交差させ、しなる力で自立するテントです。</p>
-        <ol class="steps">
-          <li><svg viewBox="0 0 220 110" aria-hidden="true"><ellipse cx="110" cy="62" rx="86" ry="26" fill="#c9dfd1" stroke="#2d5a3f" stroke-width="2"/><path d="M42 48l136 28" stroke="#c93022" stroke-width="5" stroke-linecap="round"/><path d="M178 48L42 76" stroke="#d9962b" stroke-width="5" stroke-linecap="round"/></svg><div><b>1. ポールを交差させる</b><span>2本を対角線上に通します。</span></div></li>
-          <li><svg viewBox="0 0 220 110" aria-hidden="true"><ellipse cx="110" cy="90" rx="80" ry="11" fill="#c9dfd1"/><path d="M36 90C52 6 168 6 184 90" fill="#2d5a3f22" stroke="#c93022" stroke-width="5" stroke-linecap="round"/><path d="M62 98C76 8 144 8 158 82" fill="none" stroke="#d9962b" stroke-width="5" stroke-linecap="round"/></svg><div><b>2. 端を固定して立ち上げる</b><span>しなる力でドーム型に自立します。</span></div></li>
-          <li><svg viewBox="0 0 220 110" aria-hidden="true"><ellipse cx="110" cy="92" rx="94" ry="11" fill="#c9dfd1"/><path d="M36 92C52 6 168 6 184 92z" fill="#2d5a3f"/><path d="M58 48L16 94M162 48l42 46" stroke="#b26a00" stroke-width="3" stroke-dasharray="6 4"/><path d="M16 86v16M204 86v16" stroke="#1f1f1e" stroke-width="5" stroke-linecap="round"/></svg><div><b>3. 外幕をかぶせて固定する</b><span>ペグとロープで張ります。</span></div></li>
-        </ol>
-        <h3 class="sub">7つのパーツの役割</h3>
-        <p>図の番号かパーツ名を押すと、選び方や扱いのコツが開きます。</p>
-        <div class="parts">
-          <figure>
+    <section class="learn" id="learn">
+      <div class="wrap"><h2>買う前に知っておきたい4つのこと</h2><p class="lead">気になるものだけ開いて読めます。</p></div>
+      <div class="guides">
+      <details class="guide" id="g-basic">
+        <summary><span class="ph"><img src="image/tent-guide/dusk-camp.jpg" alt="夕暮れのキャンプ場に並ぶテント" style="object-position:35% 60%" loading="lazy" /></span><div><h3>ドーム型テントの基本</h3><p>いちばん定番の形。どうやって建つのかを3つの図で。</p></div><span class="plus" aria-hidden="true"></span></summary>
+        <div class="guide-body"><div class="wrap">
+          <p class="txt">2本以上のポールを交差させ、しなる力で自立するテントです。</p>
+          <ol class="steps" style="margin-top:24px">
+            <li><svg viewBox="0 0 220 110" aria-hidden="true"><ellipse cx="110" cy="62" rx="86" ry="26" fill="#cbd5db" stroke="#24465c" stroke-width="2"/><path d="M42 48l136 28" stroke="#c62c1f" stroke-width="5" stroke-linecap="round"/><path d="M178 48L42 76" stroke="#d9962b" stroke-width="5" stroke-linecap="round"/></svg><b>1. ポールを交差させる</b><span>2本を対角線上に通します。</span></li>
+            <li><svg viewBox="0 0 220 110" aria-hidden="true"><ellipse cx="110" cy="90" rx="80" ry="11" fill="#cbd5db"/><path d="M36 90C52 6 168 6 184 90" fill="#24465c22" stroke="#c62c1f" stroke-width="5" stroke-linecap="round"/><path d="M62 98C76 8 144 8 158 82" fill="none" stroke="#d9962b" stroke-width="5" stroke-linecap="round"/></svg><b>2. 端を固定して立ち上げる</b><span>しなる力でドーム型に自立します。</span></li>
+            <li><svg viewBox="0 0 220 110" aria-hidden="true"><ellipse cx="110" cy="92" rx="94" ry="11" fill="#cbd5db"/><path d="M36 92C52 6 168 6 184 92z" fill="#24465c"/><path d="M58 48L16 94M162 48l42 46" stroke="#b26a00" stroke-width="3" stroke-dasharray="6 4"/><path d="M16 86v16M204 86v16" stroke="#1f1f1e" stroke-width="5" stroke-linecap="round"/></svg><b>3. 外幕をかぶせて固定する</b><span>ペグとロープで張ります。</span></li>
+          </ol>
+          <p class="close-row"><button type="button" class="text-btn" data-close>この解説を閉じる</button></p>
+        </div></div>
+      </details>
+      <details class="guide" id="g-parts">
+        <summary><span class="ph"><img src="image/tent-guide/inner-tent.jpg" alt="外幕の内側に吊られたインナーテント" style="object-position:50% 60%" loading="lazy" /></span><div><h3>テントを作る7つのパーツ</h3><p>商品説明に出てくる言葉がわかるようになります。</p></div><span class="plus" aria-hidden="true"></span></summary>
+        <div class="guide-body"><div class="wrap">
+          <p class="txt" style="margin-bottom:20px">図の番号かパーツ名を押すと、役割と扱いのコツが開きます。</p>
+          <div class="parts">
             <svg viewBox="0 0 460 284" role="group" aria-label="ドーム型テントの断面図">
-              <rect y="232" width="460" height="52" fill="#e9e4d6"/><path d="M0 232h460" stroke="#2d5a3f" stroke-width="2.5"/>
+              <rect y="232" width="460" height="52" fill="#dcd9cf"/><path d="M0 232h460" stroke="#24465c" stroke-width="2.5"/>
               <path d="M110 142L34 232M322 118l104 114" stroke="#b26a00" stroke-width="2.6" stroke-dasharray="6 4"/>
               <path d="M34 224l-4 22M426 224l4 22" stroke="#1f1f1e" stroke-width="5" stroke-linecap="round"/>
-              <path d="M66 232C100 20 310 20 402 232z" fill="#c9dfd1" stroke="#2d5a3f" stroke-width="3"/>
+              <path d="M66 232C100 20 310 20 402 232z" fill="#cbd5db" stroke="#24465c" stroke-width="3"/>
               <path d="M92 232C120 48 288 48 326 232z" fill="#fff" stroke="#57544e" stroke-width="2"/>
-              <path d="M80 232C112 32 300 32 338 232" fill="none" stroke="#c93022" stroke-width="4"/>
+              <path d="M80 232C112 32 300 32 338 232" fill="none" stroke="#c62c1f" stroke-width="4"/>
               <path d="M92 230h234" stroke="#334155" stroke-width="7"/>
               <g id="hots"></g>
             </svg>
-          </figure>
-          <div class="folds panel" id="parts"></div>
+            <div id="parts"></div>
+          </div>
+          <p class="close-row"><button type="button" class="text-btn" data-close>この解説を閉じる</button></p>
+        </div></div>
+      </details>
+      <details class="guide" id="g-shapes">
+        <summary><span class="ph"><img src="image/tent-guide/forest-tents.jpg" alt="新緑の林に張られたテント" style="object-position:10% 90%" loading="lazy" /></span><div><h3>形で変わる、広さと建てやすさ</h3><p>ドーム・2ルーム・トンネル・ワンポールの4つを比較。</p></div><span class="plus" aria-hidden="true"></span></summary>
+        <div class="guide-body"><div class="wrap">
+          <div class="shapes" id="shapes"></div>
+          <div class="two">
+            <div><h4>ドーム型が向いている家庭</h4><ul>
+              <li><b>設営・撤収を短くしたい</b>2ルームやトンネル型より構造がシンプルで、少人数でも短時間で建てられます。</li>
+              <li><b>天気や季節で組み合わせを変えたい</b>晴れた日はタープの下で開放的に、身軽に泊まる日はテントだけ、と使い分けられます。</li>
+              <li><b>車の荷室や予算を抑えたい</b>収納がコンパクトで、2〜5万円台の選択肢が豊富です。</li></ul></div>
+            <div><h4>2ルームなども検討したい家庭</h4><ul>
+              <li><b>テント1つでリビングまで済ませたい</b>ドーム型は寝る場所が中心です。日よけ・雨よけにはタープの併用が一般的です。</li>
+              <li><b>5〜6人用の大型を選ぶ</b>大型ドームはポールが長く重いため、2人以上での設営が安心です。</li></ul></div>
+          </div>
+          <p class="close-row"><button type="button" class="text-btn" data-close>この解説を閉じる</button></p>
+        </div></div>
+      </details>
+      <details class="guide" id="g-choose">
+        <summary><span class="ph"><img src="image/tent-guide/low-style.jpg" alt="ランタンのともるテントの中" style="object-position:50% 60%" loading="lazy" /></span><div><h3>失敗しない選び方、9つのポイント</h3><p>人数、雨への強さ、前室の広さなど、比べるときの基準。</p></div><span class="plus" aria-hidden="true"></span></summary>
+        <div class="guide-body"><div class="wrap">
+          <h4>まず人数。実際より1〜2人多い定員を選ぶ</h4>
+          <p class="txt">メーカーの「使用人数」は、大人1人あたり幅55〜60cmで隙間なく横になったときの最大値です。荷物と寝返りの分を足して選びます。</p>
+          <ul class="size-list" id="sizes"></ul>
+          <h4>あわせて確認したい8つ</h4>
+          <div class="crit" id="critPhoto"></div>
+          <div class="crit rest" id="critRest"></div>
+          <p class="close-row"><button type="button" class="text-btn" data-close>この解説を閉じる</button></p>
+        </div></div>
+      </details>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <div class="ph"><img src="image/tent-guide/family-table.jpg" alt="テントの前で食卓を囲む家族" loading="lazy" /></div>
+      <div class="why-text">
+        <h2>この10張りをすすめる理由</h2>
+        <ul>
+          <li><b>28張りから10張りに絞りました</b>3本のYouTube動画に登場したテントを出発点に、使った人の口コミを調べました。</li>
+          <li><b>基準は「初めての1張りとして失敗しにくいか」</b>使った人の良い声と不満の声の両方を見て、順位をつけました。</li>
+          <li><b>不満の声も隠さず載せています</b>重さ、暑さ、結露など、買ってから困りやすい点も先に確認できます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="picks" id="picks">
+      <div class="find"><div class="wrap">
+        <h2>わが家に合うテントは？</h2>
+        <p class="lead">人数と重視することを選ぶと、合うテントとその理由が出ます。</p>
+        <form class="finder" id="finder">
+          <fieldset><legend>寝る人数</legend><div class="chips" id="fPeople" style="--n:4"></div></fieldset>
+          <fieldset><legend>いちばん重視すること</legend><div class="chips" id="fNeed" style="--n:6"></div></fieldset>
+        </form>
+        <div class="result-bar">
+          <p><span class="count" id="count" role="status"></span><button type="button" class="text-btn" data-reset id="resetTop" hidden>条件を解除</button></p>
+          <label class="sort">並べ替え<select id="sort"><option value="rank">おすすめ順</option><option value="price">価格が安い順</option><option value="weight">軽い順</option></select></label>
         </div>
-      </div>
+      </div></div>
+      <div id="tents"></div>
+      <div class="empty" id="empty" hidden><p>この条件に合うテントは、10張りの中にありません。</p><button type="button" class="btn dark" data-reset>条件を解除して10張りを見る</button></div>
+      <noscript><p class="empty">テントの一覧を表示するには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+      <div class="wrap"><p class="notes">価格と仕様は2026年12月の調査時点の参考値です。「未確認」は調査で確かめられなかった項目で、並べ替えでは最後に表示します。「利用シーンのイメージ」と書かれた写真は、そのテントの写真ではありません。商品の外観は販売ページで確認してください。</p></div>
     </section>
 
-    <section class="block" id="faq">
-      <div class="wrap">
-        <h2>よくある質問</h2>
-        <div class="folds panel" id="faqs"></div>
-      </div>
-    </section>
+    <section class="faq" id="faq"><div class="wrap"><h2>よくある質問</h2><div id="faqs"></div></div></section>
 
-    <div class="next"><div class="wrap">
-      <h2>テントが決まったら</h2>
-      <div class="next-links">
-        <a class="btn solid" href="index.html#step-2">ほかのキャンプ用品をそろえる</a>
-        <a class="btn" href="index.html#checklist">持ち物リストで確認する</a>
+    <div class="next">
+      <img src="image/tent-guide/meadow.jpg" alt="青空の下に広がる芝生のキャンプ場" loading="lazy" />
+      <div class="next-box"><h2>テントが決まったら</h2>
+        <div class="next-links"><a class="btn" href="index.html#step-2">ほかのキャンプ用品をそろえる</a><a class="btn" href="index.html#checklist">持ち物リストで確認する</a></div>
       </div>
-      <p class="soon">準備中のガイド：2ルームテント、トンネル型テント、ワンポールテント、ランタン、クーラーボックス、焚き火台、タープ</p>
-    </div></div>
+    </div>
   </main>
-  <footer><div class="wrap"><a href="index.html">CAMP BASE</a><p>ファミリーキャンプの道具選び・設営ガイド</p></div></footer>
+  <footer><div class="wrap"><a href="index.html">CAMP BASE</a><p>ファミリーキャンプの道具選び・設営ガイド</p><p>準備中のガイド：2ルームテント、トンネル型テント、ワンポールテント、ランタン、クーラーボックス、焚き火台、タープ</p></div></footer>
 
   <script>
     /* ===== ここから下のデータを書きかえると、ページの内容が変わります ===== */
 
     // おすすめテント。people=[最少,最多]、priceNum=万円、weightNum=kg（不明は null）
+    // photo=写真のパス、photoType: "product"=商品写真／"scene"=利用シーン、photoPos=写真の見せたい位置
     // reasons に書いた項目だけが「重視すること」の絞り込みに出ます
     const TENTS = [
       {
@@ -439,7 +442,10 @@
         weight: "約20.5kg",
         trust: "A",
         official: "https://quickcamp.jp/",
-        search: "QUICKCAMP クーヴァ KURVE"
+        search: "QUICKCAMP クーヴァ KURVE",
+        photo: "image/tent-guide/scene-family.jpg",
+        photoType: "scene",
+        photoPos: "60% 50%"
       },
       {
         id: "kamaboko",
@@ -478,7 +484,10 @@
         weight: "約19.5〜20kg",
         trust: "A",
         official: "https://www.dod.camp/",
-        search: "DOD カマボコテント3M"
+        search: "DOD カマボコテント3M",
+        photo: "image/tent-guide/scene-living.jpg",
+        photoType: "scene",
+        photoPos: "60% 50%"
       },
       {
         id: "toughscreen",
@@ -519,7 +528,11 @@
         weight: "未確認（重いという声あり）",
         trust: "A",
         official: "https://ec.coleman.co.jp/",
-        search: "コールマン タフスクリーン2ルーム ダークルーム"
+        search: "コールマン タフスクリーン2ルーム ダークルーム",
+        photo: "image/tent-guide/coleman-toughscreen.jpg",
+        photoType: "product",
+        photoPos: "50% 50%",
+        photoNote: "写真は同シリーズの「エアー／MDX+」"
       },
       {
         id: "wingfort",
@@ -557,7 +570,10 @@
         weight: "約18.3kg",
         trust: "B",
         official: "https://tokyocrafts.jp/",
-        search: "TOKYO CRAFTS ウィングフォート"
+        search: "TOKYO CRAFTS ウィングフォート",
+        photo: "image/tent-guide/scene-rain.jpg",
+        photoType: "scene",
+        photoPos: "60% 60%"
       },
       {
         id: "4s-curve",
@@ -594,7 +610,10 @@
         weight: "約24kg",
         trust: "A",
         official: "https://ec.coleman.co.jp/",
-        search: "コールマン 4Sワイド2ルームカーブ"
+        search: "コールマン 4Sワイド2ルームカーブ",
+        photo: "image/tent-guide/scene-fire.jpg",
+        photoType: "scene",
+        photoPos: "50% 50%"
       },
       {
         id: "vault",
@@ -631,7 +650,9 @@
         weight: "未確認（軽めという声）",
         trust: "A",
         official: "https://ec.snowpeak.co.jp/",
-        search: "スノーピーク ヴォールト"
+        search: "スノーピーク ヴォールト",
+        photo: "image/tent-guide/snowpeak-tent.jpg",
+        photoType: "product"
       },
       {
         id: "quattro",
@@ -665,7 +686,10 @@
         weight: "未確認",
         trust: "B",
         official: "https://visionpeaks.himaraya.co.jp/",
-        search: "VISIONPEAKS クアトロアーチ2ルーム"
+        search: "VISIONPEAKS クアトロアーチ2ルーム",
+        photo: "image/tent-guide/scene-chair.jpg",
+        photoType: "scene",
+        photoPos: "60% 50%"
       },
       {
         id: "owner-lodge",
@@ -703,7 +727,10 @@
         weight: "重いという声あり",
         trust: "B",
         official: "https://www.store-campal.co.jp/",
-        search: "ogawa オーナーロッジ タイプ78R"
+        search: "ogawa オーナーロッジ タイプ78R",
+        photo: "image/tent-guide/scene-gear.jpg",
+        photoType: "scene",
+        photoPos: "50% 50%"
       },
       {
         id: "airmagic",
@@ -741,7 +768,10 @@
         weight: "重い・収納サイズが大きい",
         trust: "B",
         official: "https://www.logos.ne.jp/",
-        search: "LOGOS エアマジック リビングハウス WXL-AI"
+        search: "LOGOS エアマジック リビングハウス WXL-AI",
+        photo: "image/tent-guide/scene-bubbles.jpg",
+        photoType: "scene",
+        photoPos: "55% 60%"
       },
       {
         id: "muschel",
@@ -778,7 +808,10 @@
         weight: "未確認（大きい）",
         trust: "B",
         official: "https://ratelworks.jp/",
-        search: "RATELWORKS MUSCHEL ムシェル"
+        search: "RATELWORKS MUSCHEL ムシェル",
+        photo: "image/tent-guide/scene-sunset.jpg",
+        photoType: "scene",
+        photoPos: "50% 70%"
       }
     ];
 
@@ -802,52 +835,55 @@
 
     const CRITERIA = [
       {
-        title: "2. テントのサイズ（床面積・天井高）",
+        title: "テントのサイズ（床面積・天井高）",
         short: "4人家族なら床幅270cm以上、天井高170cm前後あると着替えも快適。",
         detail: "インナーテント（寝室）の広さに加え「天井の高さ」も重要です。高さ170〜180cmほどあると大人が中腰でも着替えやすく快適です。あわせてキャンプ場の区画サイズ（8m×8mなど）に収まる外寸かも確認しましょう。"
       },
       {
-        title: "3. 重量（持ち運びやすさ）",
+        title: "重量（持ち運びやすさ）",
         short: "オートキャンプなら8〜12kg前後が標準。駐車場から運ぶなら軽量モデルが安心。",
         detail: "車をサイトに横付けできるオートキャンプなら10kg前後でも問題ありません。駐車場から荷物を運ぶ場合や徒歩・ツーリングでは、アルミ合金ポール採用の軽量モデル（ソロで2〜3kg、ファミリーで8kg台）が負担を減らせます。"
       },
       {
-        title: "4. 設営のしやすさ（アシスト機能）",
+        title: "設営のしやすさ（アシスト機能）",
         short: "ポールと差し込み口の色分け仕様や、1人でも抜けにくいクリップ付きが初心者向け。",
         detail: "初めての設営では「どのポールをどこに差すか」で迷いがちです。ポールとスリーブ（差し込み口）が同じ色で色分けされているモデルや、ポール端が抜けにくいアシストクリップ付きモデルを選ぶとスムーズに建てられます。"
       },
       {
-        title: "5. 耐水圧（雨への強さ）",
+        title: "耐水圧（雨への強さ）",
+        photo: "image/tent-guide/water-drops.jpg",
         short: "一般的な強い雨に耐えられる目安は耐水圧1,500mm〜2,000mm以上。",
         detail: "数値が高すぎると通気性が下がり結露しやすくなるため、フライシートで1,500〜3,000mm程度が防水性と快適性のバランスに優れています。床面（フロア）も1,500mm以上あると地面からの浸水を防げます。"
       },
       {
-        title: "6. 通気性（メッシュパネル・換気口）",
+        title: "通気性（メッシュパネル・換気口）",
+        photo: "image/tent-guide/vent.jpg",
         short: "前後の出入り口をメッシュにでき、天井付近に換気窓（ベンチレーター）があるモデルを。",
         detail: "夏場の熱気や朝晩の結露を防ぐには空気の通り道が不可欠です。前後のドアがメッシュに切り替えられ、上部に換気口があるモデルなら虫を防ぎながら効率よく換気できます。"
       },
       {
-        title: "7. 前室の広さ（荷物置き・日よけスペース）",
+        title: "前室の広さ（荷物置き・日よけスペース）",
+        photo: "image/tent-guide/vestibule.jpg",
         short: "奥行き100cm以上あると家族分の靴やクーラーボックスを雨・夜露から守れる。",
         detail: "寝室の前に屋根付きの「前室」があると、夜間に外へ出しっぱなしにしたくない荷物を収納できます。入口パネルを別売りポールで跳ね上げ（キャノピー化）できるモデルなら、ちょっとした日よけスペースにもなります。"
       },
       {
-        title: "8. 使用する季節（3シーズンか冬対応か）",
+        title: "使用する季節（3シーズンか冬対応か）",
         short: "春〜秋中心なら3シーズンモデルでOK。夏重視なら遮光モデルが快適。",
         detail: "多くのドーム型テントは春・夏・秋の3シーズン向けです。夏場の日差しや朝日の眩しさを抑えたいなら遮光コーティングモデル、肌寒い時期も使うならインナーテントをフルクローズできるモデルが適しています。"
       },
       {
-        title: "9. 収納サイズ（車のトランク・自宅保管）",
+        title: "収納サイズ（車のトランク・自宅保管）",
         short: "ファミリー用でも長さ65〜75cm前後とコンパクト。車載スペースを事前確認。",
         detail: "ドーム型テントは2ルームテントに比べて収納サイズがコンパクトなのが魅力です。それでも長さ70cm前後になるため、車のトランクの横幅や自宅の収納棚に無理なく収まるか事前にサイズを測っておくと安心です。"
       }
     ];
 
     const SHAPES = [
-      { icon: "dome", name: "ドーム型", setup: "◎ 簡単", room: "寝室が中心", roomNote: "タープ併用が基本", wind: "◎ 強い", windNote: "風を受け流す", key: "軽くて設営が早い。初めての1張りに向く" },
-      { icon: "room2", name: "2ルーム", setup: "△ 手間がかかる", room: "◎ とても広い", roomNote: "寝室とリビング", wind: "○ 安定", key: "タープなしで完結する。重く、広い設営場所が必要" },
-      { icon: "tunnel", name: "トンネル型", setup: "○ 慣れると簡単", room: "◎ とても広い", roomNote: "天井が高い", wind: "△ 横風に注意", key: "大空間を作りやすい。ペグの数が多く、横風対策が必須" },
-      { icon: "pole", name: "ワンポール（ティピー型）", setup: "◎ 簡単", room: "○ 中央は高い", roomNote: "端は低め", wind: "○ 安定", key: "中央にポールが立つため、寝床の配置に工夫が必要" }
+      { photo: "image/tent-guide/shape-dome.jpg", full: true, name: "ドーム型", setup: "◎ 簡単", room: "寝室が中心", roomNote: "タープ併用が基本", wind: "◎ 強い", windNote: "風を受け流す", key: "軽くて設営が早い。初めての1張りに向く" },
+      { photo: "image/tent-guide/shape-2room.jpg", full: false, name: "2ルーム", setup: "△ 手間がかかる", room: "◎ とても広い", roomNote: "寝室とリビング", wind: "○ 安定", key: "タープなしで完結する。重く、広い設営場所が必要" },
+      { photo: "image/tent-guide/shape-tunnel.jpg", full: false, name: "トンネル型", setup: "○ 慣れると簡単", room: "◎ とても広い", roomNote: "天井が高い", wind: "△ 横風に注意", key: "大空間を作りやすい。ペグの数が多く、横風対策が必須" },
+      { photo: "image/tent-guide/shape-onepole.jpg", full: false, name: "ワンポール（ティピー型）", setup: "◎ 簡単", room: "○ 中央は高い", roomNote: "端は低め", wind: "○ 安定", key: "中央にポールが立つため、寝床の配置に工夫が必要" }
     ];
 
     // x, y は断面図の中の番号の位置
@@ -953,39 +989,44 @@
     /* ===== データはここまで ===== */
 
     const $ = (id) => document.getElementById(id);
-    const chev = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+    const plus = '<span class="plus" aria-hidden="true"></span>';
     const shape = (n) => `<svg class="shape" viewBox="0 0 96 54" aria-hidden="true"><use href="#s-${n}"/></svg>`;
     const ext = '<span class="sr">（新しいタブで開きます）</span>';
     // 文末の（出典）を小さく表示する
     const voice = (t) => `<li>${t.replace(/（([^（）]+)）。$/, '。<span class="src">（$1）</span>')}</li>`;
-    const fold = (o) => `<details class="fold" ${o.id ? `id="${o.id}"` : ""} ${o.group ? `name="${o.group}"` : ""}><summary><${o.tag || "h3"}>${o.title}</${o.tag || "h3"}><span class="short">${o.short}</span>${chev}</summary><p>${o.detail}</p></details>`;
-    const fact = (label, v) => `<div class="${/未確認|不明/.test(v) ? "unknown" : ""}"><small>${label}</small>${v}</div>`;
+    const fold = (o) => `<details class="fold" ${o.id ? `id="${o.id}"` : ""} ${o.group ? `name="${o.group}"` : ""}><summary><${o.tag || "h3"}>${o.title}</${o.tag || "h3"}><span class="short">${o.short}</span>${plus}</summary><p>${o.detail}</p></details>`;
+    const fact = (label, v) => `<div><dt>${label}</dt><dd class="${/未確認|不明/.test(v) ? "unknown" : ""}">${v}</dd></div>`;
 
     function tentHtml(t) {
       const q = encodeURIComponent(t.search).replace(/%20/g, "+");
-      return `<details class="tent" id="tent-${t.id}">
-        <summary>
-          <div class="t-mark"><span class="rank">${t.rank}位</span>${shape(t.icon)}</div>
-          <div class="t-name"><h3>${t.name}</h3><p class="t-maker">${t.maker}・${t.type}</p><p class="t-one">${t.one}</p><p class="t-why" hidden></p></div>
-          ${chev}
-          <div class="t-facts">${fact("人数", t.peopleShort)}${fact("参考価格", t.priceShort)}${fact("重さ", t.weightShort)}</div>
-        </summary>
-        <div class="t-body">
-          <p class="fit"><b>こんな家庭に</b>${t.fit}</p>
-          <div class="voices">
-            <div class="good"><h4>使った人の良い声</h4><ul>${t.pros.map(voice).join("")}</ul></div>
-            <div class="bad"><h4>使った人の不満</h4><ul>${t.cons.map(voice).join("")}</ul></div>
-          </div>
-          <p class="buy"><b>買う前に確認すること</b>${t.check}</p>
-          <dl class="spec"><dt>人数の目安</dt><dd>${t.peopleNote}</dd><dt>価格</dt><dd>${t.price}</dd><dt>サイズ・仕様</dt><dd>${t.size}</dd><dt>重さ</dt><dd>${t.weight}</dd><dt>口コミの確信度</dt><dd>${TRUST[t.trust]}</dd></dl>
+      const isProduct = t.photoType === "product";
+      return `<article class="tent" id="tent-${t.id}">
+        <div class="ph ${t.photoType}"><img src="${t.photo}" alt="${isProduct ? t.name : ""}" loading="lazy" style="object-position:${t.photoPos || "50% 50%"}">${isProduct ? (t.photoNote ? `<span class="cap">${t.photoNote}</span>` : "") : '<span class="cap">利用シーンのイメージ</span>'}</div>
+        <div class="t-main">
+          <div class="t-top"><p class="rank"><b>${t.rank}</b>位</p>${shape(t.icon)}</div>
+          <h3>${t.name}</h3><p class="maker">${t.maker}　${t.type}</p>
+          <p class="one">${t.one}</p>
+          <p class="t-why" hidden></p>
+          <dl class="facts">${fact("人数", t.peopleShort)}${fact("参考価格", t.priceShort)}${fact("重さ", t.weightShort)}</dl>
           <div class="shops">
-            <a class="btn solid" target="_blank" rel="noopener noreferrer" href="https://www.amazon.co.jp/s?k=${q}">Amazonで探す${ext}</a>
-            <a class="btn solid" target="_blank" rel="noopener noreferrer" href="https://search.rakuten.co.jp/search/mall/${q}/">楽天市場で探す${ext}</a>
-            <a class="btn official" target="_blank" rel="noopener noreferrer" href="${t.official}">${t.makerShort} 公式サイト${ext}</a>
+            <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.amazon.co.jp/s?k=${q}">Amazonで探す${ext}</a>
+            <a class="btn" target="_blank" rel="noopener noreferrer" href="https://search.rakuten.co.jp/search/mall/${q}/">楽天市場で探す${ext}</a>
           </div>
-          <p class="close-row"><button type="button" class="text-btn" data-close>${t.name}を閉じる</button></p>
         </div>
-      </details>`;
+        <details class="more">
+          <summary><span>使った人の声と、買う前の注意点<span class="sr">（${t.name}）</span></span>${plus}</summary>
+          <div class="m-body">
+            <h4>こんな家庭に</h4><p class="fit">${t.fit}</p>
+            <div class="voices">
+              <div class="good"><h4>良かったこと</h4><ul>${t.pros.map(voice).join("")}</ul></div>
+              <div class="bad"><h4>不満だったこと</h4><ul>${t.cons.map(voice).join("")}</ul></div>
+            </div>
+            <p class="buy"><b>買う前に確認すること</b>${t.check}</p>
+            <dl class="spec"><dt>人数の目安</dt><dd>${t.peopleNote}</dd><dt>価格</dt><dd>${t.price}</dd><dt>サイズ・仕様</dt><dd>${t.size}</dd><dt>重さ</dt><dd>${t.weight}</dd><dt>口コミの確信度</dt><dd>${TRUST[t.trust]}</dd></dl>
+            <p class="m-foot"><a target="_blank" rel="noopener noreferrer" href="${t.official}">${t.makerShort} 公式サイト${ext}</a><button type="button" class="text-btn" data-close>閉じる</button></p>
+          </div>
+        </details>
+      </article>`;
     }
 
     // 描画
@@ -994,9 +1035,11 @@
     $("fNeed").innerHTML = chips("need", [["", "指定なし"], ...NEEDS]);
     $("tents").innerHTML = TENTS.map(tentHtml).join("");
     $("sizes").innerHTML = SIZES.map((s) => `<li><b>${s.who}</b><span>${s.cap}</span><div class="bar" aria-hidden="true"><i class="max" style="width:${s.max / 3}%"></i><i style="width:${s.min / 3}%"></i></div><span class="w">床幅 ${s.min}〜${s.max}cm</span><small>${s.note}</small></li>`).join("");
-    $("criteria").innerHTML = CRITERIA.map((c) => fold({ ...c, tag: "h4" })).join("");
-    $("shapeRows").innerHTML = SHAPES.map((s) => `<tr><th scope="row">${shape(s.icon)}<span>${s.name}</span></th><td data-label="設営">${s.setup}</td><td data-label="広さ">${s.room}<small>${s.roomNote || ""}</small></td><td data-label="風">${s.wind}<small>${s.windNote || ""}</small></td><td>${s.key}</td></tr>`).join("");
-    $("parts").innerHTML = PARTS.map((p, i) => fold({ id: "part-" + p.id, group: "parts", tag: "h4", title: `<span class="pn">${i + 1}</span>${p.name}`, short: p.role, detail: `${p.summary}<br>${p.tip}` })).join("");
+    const crit = (c) => `<div>${c.photo ? `<div class="ph"><img src="${c.photo}" alt="" loading="lazy"></div>` : ""}<h5>${c.title}</h5><b>${c.short}</b><p>${c.detail}</p></div>`;
+    $("critPhoto").innerHTML = CRITERIA.filter((c) => c.photo).map(crit).join("");
+    $("critRest").innerHTML = CRITERIA.filter((c) => !c.photo).map(crit).join("");
+    $("shapes").innerHTML = SHAPES.map((s) => `<div><div class="ph"><img class="${s.full ? "full" : ""}" src="${s.photo}" alt="${s.name}テントの例" loading="lazy"></div><h4>${s.name}</h4><p class="key">${s.key}</p><dl><dt>設営</dt><dd>${s.setup}</dd><dt>広さ</dt><dd>${s.room}${s.roomNote ? `（${s.roomNote}）` : ""}</dd><dt>風</dt><dd>${s.wind}${s.windNote ? `（${s.windNote}）` : ""}</dd></dl></div>`).join("");
+    $("parts").innerHTML = PARTS.map((p, i) => fold({ id: "part-" + p.id, group: "parts", tag: "h5", title: `<span class="pn">${i + 1}</span>${p.name}`, short: p.role, detail: `${p.summary}<br>${p.tip}` })).join("");
     $("hots").innerHTML = PARTS.map((p, i) => `<g class="hot" tabindex="0" role="button" aria-label="${i + 1} ${p.name}" data-part="${p.id}"><circle cx="${p.x}" cy="${p.y}" r="30" fill="transparent"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="15"/><text x="${p.x}" y="${p.y + 5.5}">${i + 1}</text></g>`).join("");
     $("faqs").innerHTML = FAQS.map((f) => fold(f)).join("");
 
@@ -1026,13 +1069,13 @@
     }));
     update();
 
-    // 詳細を閉じたら、そのテントの見出しへ戻す
-    $("tents").addEventListener("click", (e) => {
+    // 閉じたら、その見出しへ戻す
+    document.addEventListener("click", (e) => {
       if (!e.target.closest("[data-close]")) return;
       const d = e.target.closest("details"), s = d.querySelector("summary");
       d.open = false;
       s.focus({ preventScroll: true });
-      d.scrollIntoView({ block: "start", behavior: "instant" });
+      s.scrollIntoView({ block: "center", behavior: "instant" });
     });
 
     // パーツ図と一覧の連動
@@ -1054,7 +1097,7 @@
     $("part-" + PARTS[0].id).open = true;
 
     // 目次と現在地
-    const TOC = [["picks", "おすすめ10張り"], ["choose", "選び方"], ["shapes", "形のちがい"], ["dome", "ドーム型の仕組み"], ["faq", "よくある質問"]];
+    const TOC = [["learn", "選び方・基礎知識"], ["why", "10張りの理由"], ["picks", "おすすめテント"], ["faq", "よくある質問"]];
     document.querySelectorAll("[data-toc]").forEach((n) => { n.innerHTML = TOC.map(([id, l]) => `<a href="#${id}">${l}</a>`).join(""); });
     function spy() {
       let cur = "";
@@ -1073,7 +1116,10 @@
     // #tent-〇〇 のリンクで来たら、その項目を開く
     function openHash() {
       const el = location.hash && $(decodeURIComponent(location.hash.slice(1)));
-      if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "start" }); }
+      if (el && el.matches("details, .tent")) {
+        if (el.tagName === "DETAILS") el.open = true;
+        el.scrollIntoView({ block: "start" });
+      }
     }
     addEventListener("hashchange", openHash);
     openHash();
