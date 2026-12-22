@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="image/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
@@ -26,10 +26,10 @@
     * { box-sizing: border-box; border-radius: 0; min-width: 0; }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: #fff; color: var(--ink); font: 500 16px/1.85 "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; overflow-x: clip; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.85 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; overflow-x: clip; }
     h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
     ul, ol { list-style: none; }
-    h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; word-break: auto-phrase; text-wrap: balance; }
+    h1, h2, h3, h4 { font-weight: 700; line-height: 1.35; word-break: auto-phrase; text-wrap: balance; }
     h2 { font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.9rem); }
     button, select { font: inherit; color: inherit; }
     a { color: inherit; text-underline-offset: 4px; }
@@ -54,7 +54,7 @@
     dialog.toc::backdrop { background: rgb(13 26 38 / .7); }
     .toc-top { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
     .toc a { display: flex; align-items: center; justify-content: space-between; min-height: 56px; border-top: 1px solid var(--line); text-decoration: none; font-size: 1.05rem; }
-    .toc a[aria-current] { font-weight: 900; }
+    .toc a[aria-current] { font-weight: 700; }
     .toc a[aria-current]::after { content: "表示中"; font-size: .85rem; }
     .text-btn { min-height: 44px; padding: 0; background: none; border: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
@@ -100,7 +100,7 @@
 
     .steps { display: grid; gap: 24px; }
     .steps svg { display: block; width: 100%; background: var(--pale); }
-    .steps b { display: block; margin-top: 10px; font-size: 1.1rem; font-weight: 900; }
+    .steps b { display: block; margin-top: 10px; font-size: 1.1rem; font-weight: 700; }
     .steps span { color: var(--sub); }
     @media (min-width: 700px) { .steps { grid-template-columns: repeat(3, 1fr); } }
 
@@ -108,7 +108,7 @@
     .parts > svg { display: block; width: 100%; height: auto; background: var(--pale); }
     .hot { cursor: pointer; }
     .hot .dot { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
-    .hot text { font: 800 15px Manrope, sans-serif; fill: var(--ink); text-anchor: middle; }
+    .hot text { font: 700 15px "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
     .hot.on .dot { fill: var(--ink); }
     .hot.on text { fill: #fff; }
     .hot:focus-visible { outline: none; }
@@ -117,11 +117,11 @@
     .fold { border-top: 1px solid var(--line); }
     .fold:last-child { border-bottom: 1px solid var(--line); }
     .fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) 22px; gap: 0 20px; padding: 16px 0; }
-    .fold h3, .fold h5 { margin: 0; font-weight: 900; font-size: 1.08rem; line-height: 1.5; }
+    .fold h3, .fold h5 { margin: 0; font-weight: 700; font-size: 1.08rem; line-height: 1.5; }
     .fold .short { grid-column: 1; line-height: 1.65; color: var(--sub); word-break: auto-phrase; }
     .fold .plus { grid-column: 2; grid-row: 1; margin-top: 2px; }
     .fold > p { padding: 0 42px 20px 0; max-width: 46em; }
-    .pn { display: inline-block; min-width: 1.6em; font: 800 1.1rem/1 Manrope, sans-serif; }
+    .pn { display: inline-block; min-width: 1.6em; font: 700 1.1rem/1 "Noto Sans JP", sans-serif; }
 
     .shapes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 16px; }
     .shapes .ph { aspect-ratio: 4/3; background: #fff; border-bottom: 2px solid var(--ink); }
@@ -136,12 +136,12 @@
     .guide-body .two h4 { margin-top: 0; }
     p, li { text-wrap: pretty; }
     .two li { padding: 12px 0; border-top: 1px solid var(--line); }
-    .two li b { display: block; font-weight: 900; }
+    .two li b { display: block; font-weight: 700; }
     @media (min-width: 860px) { .two { grid-template-columns: 1fr 1fr; } }
 
     .size-list { margin-top: 16px; }
     .size-list li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); }
-    .size-list b { font-weight: 900; }
+    .size-list b { font-weight: 700; }
     .bar { grid-column: 1 / -1; position: relative; height: 14px; margin: 6px 0; background: var(--pale); }
     .bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
     .bar i.max { background: #8fa1ae; }
@@ -152,7 +152,7 @@
     }
     .crit { display: grid; gap: 28px 32px; }
     .crit .ph { aspect-ratio: 3/2; margin-bottom: 12px; }
-    .crit h5 { margin: 0; font-size: 1.1rem; font-weight: 900; line-height: 1.5; }
+    .crit h5 { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.5; }
     .crit b { display: block; margin: 4px 0; line-height: 1.65; }
     .crit p { font-size: .97rem; color: var(--sub); }
     .crit.rest { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
@@ -164,7 +164,7 @@
     .why-text { padding: 32px var(--gut) 0; }
     .why li { padding: 16px 0; border-top: 1px solid var(--line); }
     .why ul { margin-top: 20px; }
-    .why li b { display: block; font-size: 1.12rem; font-weight: 900; line-height: 1.55; }
+    .why li b { display: block; font-size: 1.12rem; font-weight: 700; line-height: 1.55; }
     @media (min-width: 860px) {
       .why { grid-template-columns: 1.1fr 1fr; align-items: stretch; }
       .why .ph { aspect-ratio: auto; position: relative; } .why .ph img { position: absolute; inset: 0; }
@@ -187,7 +187,7 @@
     @media (max-width: 599px) { #fNeed { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 960px) { .finder { grid-template-columns: 2fr 3fr; } }
     .result-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 24px; }
-    .count { font-size: 1.25rem; font-weight: 900; margin-right: 18px; }
+    .count { font-size: 1.25rem; font-weight: 700; margin-right: 18px; }
     .sort select { min-height: 44px; margin-left: 8px; padding: 0 8px; background: var(--night); color: #fff; border: 1px solid #8fa1ae; font-size: 16px; }
 
     /* テント */
@@ -198,8 +198,8 @@
     .cap { position: absolute; left: 0; bottom: 0; padding: 3px 10px; background: rgb(13 26 38 / .82); color: #fff; font-size: .82rem; line-height: 1.6; }
     .t-main { padding: 22px var(--gut) 28px; }
     .t-top { display: flex; align-items: flex-end; justify-content: space-between; }
-    .rank { font: 900 1.3rem/1 "Zen Kaku Gothic New", sans-serif; }
-    .rank b { font: 800 4rem/.85 Manrope, sans-serif; letter-spacing: -.04em; margin-right: 4px; }
+    .rank { font: 700 1.3rem/1 "Noto Sans JP", sans-serif; }
+    .rank b { font: 700 4rem/.85 "Noto Sans JP", sans-serif; letter-spacing: -.04em; margin-right: 4px; }
     .shape { width: 84px; }
     .t-main h3 { margin-top: 16px; font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem); }
     .maker { color: var(--sub); }
@@ -207,10 +207,10 @@
     .t-why { margin-top: 12px; padding: 10px 14px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.6; }
     .facts { display: grid; grid-template-columns: 4fr 5fr 5fr; gap: 10px; margin-top: 18px; padding: 12px 0; border-block: 1px solid var(--line); }
     .facts dt { font-size: .85rem; color: var(--sub); }
-    .facts dd { font-weight: 900; line-height: 1.5; }
-    .facts .unknown { font-weight: 500; color: var(--sub); }
+    .facts dd { font-weight: 700; line-height: 1.5; }
+    .facts .unknown { font-weight: 400; color: var(--sub); }
     .shops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
-    .btn { display: grid; place-items: center; min-height: 54px; padding: 6px 16px; background: var(--red); color: #fff; font-weight: 900; text-align: center; text-decoration: none; line-height: 1.4; border: 0; cursor: pointer; }
+    .btn { display: grid; place-items: center; min-height: 54px; padding: 6px 16px; background: var(--red); color: #fff; font-weight: 700; text-align: center; text-decoration: none; line-height: 1.4; border: 0; cursor: pointer; }
     .btn:hover { background: #9f1f14; }
     .btn.dark { background: var(--ink); } .btn.dark:hover { background: #2a3b47; }
     .more { grid-column: 1 / -1; }
@@ -224,7 +224,7 @@
     .bad h5 { color: var(--bad); }
     .src { color: var(--sub); font-size: .85rem; }
     .buy { margin-top: 28px; padding: 18px 20px; background: #fdf0e3; }
-    .buy b { display: block; font-weight: 900; }
+    .buy b { display: block; font-weight: 700; }
     .spec { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin-top: 28px; line-height: 1.7; }
     .spec dt { color: var(--sub); }
     .m-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 20px; }
@@ -272,16 +272,16 @@
     .how { margin-top: 24px; border: 1px solid var(--line); }
     .how h2 { padding: 10px 16px; font-size: 1.05rem; background: var(--pale); }
     .how dl { display: grid; } .how div { padding: 14px 16px; } .how div + div { border-top: 1px solid var(--line); }
-    .how dt { font-weight: 900; font-size: 1.08rem; } .how dd { font-size: .93rem; line-height: 1.7; color: var(--sub); }
+    .how dt { font-weight: 700; font-size: 1.08rem; } .how dd { font-size: .93rem; line-height: 1.7; color: var(--sub); }
     @media (min-width: 700px) { .how dl { grid-template-columns: repeat(3, 1fr); } .how div + div { border-top: 0; border-left: 1px solid var(--line); } }
-    .toc-box { margin-top: 24px; padding: 16px; background: var(--pale); } .toc-box b { font-weight: 900; }
+    .toc-box { margin-top: 24px; padding: 16px; background: var(--pale); } .toc-box b { font-weight: 700; }
     .toc-box a, .side a { display: flex; align-items: center; min-height: 44px; gap: 10px; text-decoration: none; }
     .toc-box a + a { border-top: 1px solid var(--line); } .toc-box a:hover, .side a:hover { text-decoration: underline; }
 
     .side { display: none; } @media (min-width: 1000px) { .side { display: grid; gap: 16px; position: sticky; top: calc(var(--head) + 16px); max-height: calc(100vh - var(--head) - 32px); overflow-y: auto; } }
     .side > div { background: #fff; padding: 14px 18px; } .side h2 { font-size: 1.02rem; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
-    .side a { font-size: .93rem; line-height: 1.45; } .side a + a { border-top: 1px solid var(--line); } .side a[aria-current] { font-weight: 900; }
-    .side .mini b { flex: none; width: 1.5em; font: 800 1.05rem/1 Manrope, sans-serif; } .side .mini span span { display: block; font-size: .85rem; color: var(--sub); }
+    .side a { font-size: .93rem; line-height: 1.45; } .side a + a { border-top: 1px solid var(--line); } .side a[aria-current] { font-weight: 700; }
+    .side .mini b { flex: none; width: 1.5em; font: 700 1.05rem/1 "Noto Sans JP", sans-serif; } .side .mini span span { display: block; font-size: .85rem; color: var(--sub); }
 
     /* 解説 */
     .learn { padding-top: 48px; } .guides { margin-top: 20px; }
@@ -296,15 +296,15 @@
     .cmp-note { padding: 12px 16px 8px; font-size: .88rem; color: var(--sub); }
     .cmp { position: relative; overflow-x: auto; border-block: 1px solid var(--line); }
     .cmp table { border-collapse: separate; border-spacing: 0; min-width: 1080px; width: 100%; font-size: .9rem; line-height: 1.5; }
-    .cmp th, .cmp td { padding: 12px 10px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: center; font-weight: 500; background: #fff; }
+    .cmp th, .cmp td { padding: 12px 10px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: center; font-weight: 400; background: #fff; }
     .cmp thead th { background: var(--pale); font-size: .85rem; font-weight: 700; }
     .cmp tr > :first-child { position: sticky; left: 0; z-index: 1; width: 158px; min-width: 158px; text-align: left; border-right: 2px solid var(--line); }
     .cmp tbody tr:last-child > * { border-bottom: 0; }
-    .voices h5 { margin: 0 0 6px; font-size: 1rem; font-weight: 900; }
+    .voices h5 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; }
     .top h1 span { display: inline-block; }
-    .cmp .nm { display: block; padding: 12px 0 10px; font-weight: 900; line-height: 1.4; } .cmp .rk { font: 800 1.05rem/1 Manrope, sans-serif; } .cmp .mk { font-size: .82rem; color: var(--sub); }
+    .cmp .nm { display: block; padding: 12px 0 10px; font-weight: 700; line-height: 1.4; } .cmp .rk { font: 700 1.05rem/1 "Noto Sans JP", sans-serif; } .cmp .mk { font-size: .82rem; color: var(--sub); }
     .cmp .th { width: 96px; height: 60px; margin: auto; object-fit: contain; } .cmp .shape { display: block; width: 80px; margin: auto; }
-    .mk-o, .mk-x, .mk-n { display: block; font-size: 1.25rem; line-height: 1.2; } .mk-o { color: var(--red); font-weight: 900; } .mk-n { color: var(--sub); }
+    .mk-o, .mk-x, .mk-n { display: block; font-size: 1.25rem; line-height: 1.2; } .mk-o { color: var(--red); font-weight: 700; } .mk-n { color: var(--sub); }
     .cmp .btn { min-height: 44px; padding: 4px 12px; font-size: .88rem; white-space: nowrap; } .cmp .btn + .btn { margin-top: 6px; }
     @media (min-width: 700px) { .cmp tr > :first-child { width: 210px; min-width: 210px; } }
 
@@ -312,18 +312,18 @@
     .tent { display: block; border: 0; padding-top: 36px; } .tent + .tent { margin-top: 36px; border-top: 8px solid #f1f3f4; }
     .t-head { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; }
     .t-head .no { display: grid; place-items: center; align-content: center; width: 60px; height: 60px; background: var(--ink); color: #fff; font-size: .8rem; line-height: 1.1; }
-    .t-head .no b { font: 800 1.6rem/1 Manrope, sans-serif; } .tent.top3 .no { background: var(--red); }
+    .t-head .no b { font: 700 1.6rem/1 "Noto Sans JP", sans-serif; } .tent.top3 .no { background: var(--red); }
     .t-head h3 { font-size: clamp(1.2rem, 1.05rem + .7vw, 1.5rem); } .maker { font-size: .9rem; }
     .t-grid { display: grid; gap: 16px 24px; margin-top: 16px; }
     .tent .ph { aspect-ratio: 3/2; min-height: 0; border: 1px solid var(--line); }
-    .price { font-size: 1.5rem; font-weight: 900; line-height: 1.4; } .price small { display: block; font-size: .85rem; font-weight: 500; color: var(--sub); }
+    .price { font-size: 1.5rem; font-weight: 700; line-height: 1.4; } .price small { display: block; font-size: .85rem; font-weight: 400; color: var(--sub); }
     .t-grid .facts { grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 10px; } .t-grid .facts div { display: contents; } .t-grid .facts dt { font-size: .9rem; }
     .t-grid .shops { margin-top: 14px; }
     @media (min-width: 700px) { .t-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } .t-grid .shops { grid-template-columns: 1fr; } }
     .t-lead { margin-top: 22px; font-size: 1.2rem; }
     .marks { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 14px; border: 1px solid var(--line); text-align: center; font-size: .85rem; line-height: 1.5; }
     .marks > div { padding: 8px 2px; } .marks > div + div { border-left: 1px solid var(--line); } .marks dt { font-weight: 700; }
-    .first { display: grid; gap: 14px; margin-top: 16px; } .first > div { border: 1px solid var(--line); } .first h5 { margin: 0; padding: 7px 14px; font-size: .97rem; font-weight: 900; background: var(--pale); } .first .bad h5 { background: #fdf0e3; color: var(--bad); }
+    .first { display: grid; gap: 14px; margin-top: 16px; } .first > div { border: 1px solid var(--line); } .first h5 { margin: 0; padding: 7px 14px; font-size: .97rem; font-weight: 700; background: var(--pale); } .first .bad h5 { background: #fdf0e3; color: var(--bad); }
     .first li { padding: 12px 14px; } @media (min-width: 700px) { .first { grid-template-columns: 1fr 1fr; } }
     .t-fit { margin-top: 16px; }
     .more { margin-top: 16px; border: 1px solid var(--line); } .more > summary, .m-body { padding-inline: 16px !important; } .more > summary { min-height: 52px; } .m-body { padding-block: 20px; } .m-body .buy { margin-top: 0; }
