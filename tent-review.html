@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>家族向けテントおすすめ10選｜ドーム型の基本と選び方｜CAMP BASE</title>
+  <meta name="description" content="家族向けテント10張りを、メーカー公式の説明、同じ項目でそろえた仕様、使った人の声に分けて比較。ドーム型テントの仕組みと失敗しない選び方も図解します。" />
+  <link rel="icon" type="image/png" href="image/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* CAMP BASE デザインガイドライン v1.0 準拠
+       枠は「比較表の線」「注意の箱」「ボタン」だけ。まとまりは見出しと余白で示す */
+    :root {
+      --bg-base: #ffffff; --bg-card: #ffffff; --bg-soft: #f5f5f4;
+      --text-main: #1f1f1e; --text-sub: #57544e;
+      --brand-red: #d93829; --brand-red-dark: #b52b1e; --brand-red-soft: #fdf2f0;
+      --accent-green: #2d5a3f; --accent-green-soft: #eef5f0; --accent-amber: #d97706;
+      --border-line: #e3dfd5;
+      --en: "Manrope", "Noto Sans JP", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { margin: 0; font-family: "Noto Sans JP", sans-serif; font-size: 16px; line-height: 1.8; color: var(--text-main); background: var(--bg-base); overflow-wrap: anywhere; line-break: strict; -webkit-tap-highlight-color: transparent; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    h2, h3, h4 { text-wrap: balance; word-break: auto-phrase; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent-green); outline-offset: 2px; }
+    .font-manrope { font-family: var(--en); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+    /* ヘッダー */
+    .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border-line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 12px; }
+    .brand-logo { font-size: 1.2rem; font-weight: 800; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+    .brand-sub { background: var(--brand-red); color: #fff; font-size: .72rem; padding: 2px 8px; border-radius: 999px; letter-spacing: .05em; }
+    .header-nav { display: none; gap: 24px; }
+    .header-nav a { text-decoration: none; font-size: .875rem; font-weight: 700; color: var(--text-sub); min-height: 44px; display: inline-flex; align-items: center; transition: color .2s; }
+    .header-nav a:hover { color: var(--brand-red); }
+    .toc-open { background: none; border: 0; font-size: .875rem; font-weight: 700; min-height: 44px; min-width: 44px; padding: 0; display: inline-flex; align-items: center; gap: 8px; }
+    .toc-open i { width: 18px; height: 12px; border: solid currentColor; border-width: 2px 0; position: relative; }
+    .toc-open i::after { content: ""; position: absolute; inset: 3px 0 auto; height: 2px; background: currentColor; }
+
+    /* 目次（スマホは引き出し） */
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(20,20,18,.45); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+    .step-drawer { position: fixed; inset: 0 0 0 auto; z-index: 90; width: min(340px, 86vw); background: #fff; padding: 12px 20px 32px; overflow-y: auto; transform: translateX(100%); visibility: hidden; transition: transform .25s, visibility .25s; }
+    .is-open.drawer-backdrop { opacity: 1; visibility: visible; }
+    .is-open.step-drawer { transform: none; visibility: visible; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .drawer-head button { background: none; border: 0; width: 44px; height: 44px; font-size: 1.5rem; margin-right: -12px; }
+    .toc a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--text-sub); line-height: 1.5; padding: 4px 0 4px 14px; border-left: 2px solid var(--border-line); transition: color .2s; }
+    .toc a.sub { font-size: .8125rem; padding-left: 28px; min-height: 38px; }
+    .step-drawer .toc a { min-height: 44px; }
+    .toc a:hover { color: var(--brand-red); }
+    .toc a.is-active { color: var(--brand-red); border-left-color: var(--brand-red); font-weight: 700; }
+
+    .breadcrumb { font-size: .8125rem; color: var(--text-sub); padding: 4px 0; }
+    .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* 導入 */
+    .hero { position: relative; color: #fff; background: #20201e; display: flex; align-items: flex-end; min-height: 400px; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,20,18,.88), rgba(20,20,18,.1) 85%); }
+    .hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 36px; }
+    .hero h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.4; margin-bottom: 12px; word-break: auto-phrase; }
+    .hero p { max-width: 38em; font-size: .97rem; }
+    .en { display: block; font-family: var(--en); font-size: .6875rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-red); }
+    .hero .en { color: #fff; margin-bottom: 8px; }
+
+    .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 72px; }
+    .side { display: none; }
+    main { min-width: 0; }
+    .sec + .sec { margin-top: 72px; }
+    .sec > h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.45; margin: 2px 0 12px; }
+    .lead { color: var(--text-sub); margin-bottom: 24px; max-width: 44em; }
+    .note { font-size: .8125rem; color: var(--text-sub); line-height: 1.7; }
+
+    /* 解説：線1本で区切るアコーディオン */
+    .topics { border-top: 2px solid var(--text-main); }
+    .topic { border-bottom: 1px solid var(--border-line); }
+    .topic > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) 20px; gap: 14px; align-items: start; padding: 18px 0; transition: color .2s; }
+    .topic > summary::-webkit-details-marker { display: none; }
+    .topic > summary:hover, .topic[open] > summary { color: var(--brand-red); }
+    .topic .no { font-family: var(--en); font-weight: 800; font-size: 1.25rem; line-height: 1.45; color: var(--brand-red); min-width: 1em; }
+    .topic .t { display: block; font-size: 1.0625rem; font-weight: 700; line-height: 1.6; word-break: auto-phrase; }
+    .topic .s { display: block; font-size: .875rem; color: var(--text-sub); line-height: 1.65; margin-top: 2px; }
+    .topic > summary::after { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 7px 4px 0; transition: transform .25s; }
+    .topic[open] > summary::after { transform: rotate(225deg); margin-top: 12px; }
+    .topic-body { padding: 4px 0 36px; }
+    .topic[open] > .topic-body { animation: show .25s; }
+    @keyframes show { from { opacity: 0; transform: translateY(-6px); } }
+    .topic-body h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.55; margin: 36px 0 10px; }
+    .topic-body h3:first-child { margin-top: 0; }
+    .close-btn { display: block; margin: 28px 0 0 auto; background: none; border: 0; padding: 0; min-height: 44px; font-size: .875rem; font-weight: 700; color: var(--text-sub); text-decoration: underline; text-underline-offset: 4px; }
+
+    .steps { display: grid; gap: 24px; margin-top: 16px; }
+    .steps figcaption { font-weight: 700; font-size: .9375rem; margin-top: 6px; }
+    .steps figcaption b { font-family: var(--en); color: var(--brand-red); margin-right: 8px; }
+    .steps svg { width: 100%; height: auto; }
+    .diagram { display: grid; gap: 20px; margin-bottom: 32px; }
+    .diagram > *, .cols > * { min-width: 0; }
+    .part-hotspot:focus-visible { outline: none; }
+    .part-hotspot:focus-visible circle { stroke: var(--accent-green); stroke-width: 4; }
+    .tabs { display: flex; gap: 0 20px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border-line); }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs button { flex: none; background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 0; min-height: 44px; min-width: 44px; font-size: .9rem; font-weight: 500; color: var(--text-sub); transition: color .2s; }
+    .tabs button:hover { color: var(--text-main); }
+    .tabs button.is-active { color: var(--brand-red); border-color: var(--brand-red); font-weight: 700; }
+    .tabs.wrapping { flex-wrap: wrap; }
+    .part-role { font-size: .875rem; font-weight: 700; color: var(--accent-green); }
+    .part-name { font-size: 1.125rem; font-weight: 800; margin-bottom: 6px; }
+    .cap-result { padding: 18px 0 4px; }
+    .cap-result b { display: block; font-size: 1.125rem; line-height: 1.6; margin-bottom: 4px; }
+    .criteria { display: grid; gap: 32px; margin-top: 40px; }
+    .criteria h3 { margin: 0 0 4px; }
+    .criteria .pt { font-weight: 700; color: var(--accent-green); margin-bottom: 6px; }
+
+    /* 表：横線だけ */
+    .scroll { overflow-x: auto; border-top: 2px solid var(--text-main); position: relative; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.6; }
+    th, td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--border-line); font-weight: 400; }
+    thead th { font-size: .8125rem; font-weight: 700; color: var(--text-sub); white-space: nowrap; padding-top: 10px; padding-bottom: 10px; }
+    tbody th { font-weight: 700; }
+    td small, th small { display: block; font-size: .75rem; font-weight: 400; color: var(--text-sub); }
+    .hint { font-size: .8125rem; color: var(--text-sub); text-align: right; margin-bottom: 6px; }
+    .cmp table { min-width: 940px; }
+    .cmp th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; width: 204px; min-width: 204px; }
+    .cmp tbody th a { text-decoration: none; display: grid; grid-template-columns: 30px 1fr; min-height: 44px; }
+    .cmp tbody th a:hover .nm { color: var(--brand-red); }
+    .cmp .rk { font-family: var(--en); font-weight: 800; font-size: 1.0625rem; line-height: 1.4; }
+    .cmp .nm { text-decoration: underline; text-decoration-color: var(--border-line); text-underline-offset: 4px; transition: color .2s; }
+    .num { font-family: var(--en); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    /* 絞り込み */
+    .filter { margin: 8px 0 0; display: grid; gap: 14px; }
+    .filter-label { font-size: .8125rem; font-weight: 700; }
+    .filter-status { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .9375rem; min-height: 44px; }
+    .filter-status strong { font-family: var(--en); font-size: 1.25rem; color: var(--brand-red); }
+    .link-btn { background: none; border: 0; padding: 0; min-height: 44px; font-size: .875rem; font-weight: 700; color: var(--text-sub); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* 商品：枠なし。順位と見出しで区切る */
+    .tent { padding-top: 48px; margin-top: 32px; border-top: 1px solid var(--border-line); }
+    .tent-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; }
+    .rank { font-family: var(--en); font-weight: 800; font-size: 3.25rem; line-height: 1; letter-spacing: -.04em; min-width: .9em; }
+    .top3 .rank { color: var(--brand-red); }
+    .rank small { font-family: "Noto Sans JP", sans-serif; font-size: .875rem; letter-spacing: 0; margin-left: 3px; }
+    .maker { font-size: .8125rem; color: var(--text-sub); line-height: 1.5; }
+    .tent h3 { font-size: 1.375rem; font-weight: 800; line-height: 1.4; }
+    .tagline { font-size: 1.125rem; font-weight: 700; line-height: 1.65; margin: 18px 0 4px; word-break: auto-phrase; }
+    .bestfor { color: var(--text-sub); font-size: .9375rem; }
+    .bestfor b { color: var(--accent-green); margin-right: .6em; }
+    .visual { margin: 20px 0 0; }
+    .visual svg { max-width: 720px; }
+    .size { display: grid; gap: 24px; }
+    .size .visual { margin: 0; }
+    .break { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; margin-bottom: 32px; }
+    .visual .photo { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+    .visual figcaption { font-size: .8125rem; color: var(--text-sub); margin-top: 8px; line-height: 1.7; }
+    .tent h4 { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; margin: 36px 0 10px; padding-left: 12px; position: relative; }
+    .tent h4::before { content: ""; position: absolute; left: 0; top: .28em; bottom: .28em; width: 4px; background: var(--brand-red); }
+    .feat { display: grid; gap: 18px; margin-top: 20px; }
+    .feat dt { font-weight: 700; line-height: 1.6; }
+    .feat dd { font-size: .9375rem; color: var(--text-sub); }
+    .src { margin-top: 14px; font-size: .8125rem; color: var(--text-sub); }
+    .spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+    .spec dt { font-size: .8125rem; color: var(--text-sub); line-height: 1.5; }
+    .spec .big { font-family: var(--en); font-weight: 800; font-size: 1.125rem; line-height: 1.45; }
+    .spec small { display: block; font-size: .75rem; color: var(--text-sub); line-height: 1.6; }
+    .cols { display: grid; gap: 24px; }
+    .cols h5 { margin: 0 0 8px; font-size: .9375rem; font-weight: 700; }
+    .good h5 { color: var(--accent-green); }
+    .bad h5 { color: #a34f04; }
+    .cols li { position: relative; padding-left: 22px; font-size: .9375rem; line-height: 1.75; }
+    .cols li + li { margin-top: 10px; }
+    .cols li::before { position: absolute; left: 0; top: 0; font-family: var(--en); font-weight: 800; }
+    .good li::before { content: "＋"; color: var(--accent-green); }
+    .bad li::before { content: "−"; color: #a34f04; }
+    .cols li small { font-size: .75rem; color: var(--text-sub); }
+    .caution { background: #fffaf0; padding: 16px 18px; border-radius: 12px; margin-top: 32px; font-size: .9375rem; line-height: 1.75; }
+    .caution b { display: block; color: #a34f04; }
+    .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+    .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 50px; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: .9375rem; line-height: 1.4; text-decoration: none; border: 1px solid var(--accent-green); color: var(--accent-green); background: #fff; transition: background .2s, color .2s; }
+    .btn:hover { background: var(--accent-green-soft); }
+    .btn.main { grid-column: 1 / -1; background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
+    .btn.main:hover { background: var(--brand-red-dark); }
+    .empty { padding: 40px 0; }
+
+    .more-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+    .more-list b { display: block; line-height: 1.5; }
+    .more-list span { font-size: .8125rem; color: var(--text-sub); }
+    .site-footer { background: var(--text-main); color: #e5e2dc; padding: 36px 0; text-align: center; font-size: .84rem; }
+    .site-footer b { font-family: var(--en); font-size: 1.1rem; color: #fff; display: block; }
+
+    @media (min-width: 768px) {
+      .wrap { padding: 0 24px; }
+      .hero { min-height: 480px; }
+      .hero h1 { font-size: 2.5rem; }
+      .en { font-size: .75rem; }
+      .sec > h2 { font-size: 1.75rem; }
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .diagram { grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; }
+      .filter-row { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; }
+      .tent { padding-top: 64px; margin-top: 48px; }
+      .rank { font-size: 4.25rem; }
+      .tent h3 { font-size: 1.75rem; }
+      .tagline { font-size: 1.25rem; }
+      .tent h4 { font-size: 1.125rem; margin-top: 44px; }
+      .feat { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+      .spec { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .size { grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+      .size .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .break { aspect-ratio: 5 / 2; }
+      .cols { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .cta { grid-template-columns: 1.6fr 1fr 1fr; }
+      .btn.main { grid-column: auto; }
+      .criteria { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
+      .more-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .header-nav { display: flex; }
+      .toc-open { display: none; }
+      .page { grid-template-columns: 210px minmax(0, 1fr); }
+      .side { display: block; position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; }
+      .hint { display: none; }
+    }
+    @media (min-width: 1160px) { .cmp table { min-width: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand-logo font-manrope">CAMP BASE <span class="brand-sub">GEAR</span></a>
+      <nav class="header-nav" aria-label="ページ内の移動">
+        <a href="#sec-guides">基本と選び方</a>
+        <a href="#sec-compare">比較表</a>
+        <a href="#sec-recommend">おすすめ10選</a>
+        <a href="#sec-faq">よくある質問</a>
+      </nav>
+      <button type="button" class="toc-open" id="tocOpen" aria-controls="drawer" aria-expanded="false"><i aria-hidden="true"></i>目次</button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="step-drawer" id="drawer" aria-label="目次">
+    <div class="drawer-head">目次<button type="button" id="tocClose" aria-label="目次を閉じる">&times;</button></div>
+    <nav class="toc" data-toc></nav>
+  </aside>
+
+  <div class="hero" id="top">
+    <img src="image/tent-guide/hero-night.jpg" alt="星空の下で明かりがともるテント" />
+    <div class="wrap">
+      <span class="en">Gear guide / Tent</span>
+      <h1>家族のテント選び。<br />基本から、おすすめ10選まで</h1>
+      <p>4人家族なら、寝室の幅が270cm以上あるテントが目安です。どうしてその広さが必要なのかを先に知っておくと、10張りの違いが見えてきます。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="現在の位置"><a href="index.html">CAMP BASE</a><span>›</span>家族向けテント</nav>
+    <div class="page">
+      <aside class="side" aria-label="目次"><nav class="toc" data-toc></nav></aside>
+      <main>
+        <section class="sec" id="sec-guides">
+          <span class="en">Guide</span>
+          <h2>選ぶ前に知っておきたいこと</h2>
+          <p class="lead">気になる項目だけ開いて読めます。時間がなければ、4の「選び方」だけでも十分です。</p>
+          <div class="topics">
+            <details class="topic" id="sec-basic">
+              <summary><span class="no">1</span><span><span class="t">ドーム型テントの仕組み</span><span class="s">2本のポールを交差させて立てる、いちばん基本の形</span></span></summary>
+              <div class="topic-body">
+                <p>2本以上のしなやかなポールを対角線に交差させ、丸く立ち上げるテントです。ペグを打つ前から自分で立つので、建てたあとでも場所を少しずらせます。初めての人にも扱いやすい形です。</p>
+                <h3>立ち上がるまでの3ステップ</h3>
+                <div class="steps">
+                  <figure><svg viewBox="0 0 220 110" width="100%" height="95" aria-label="STEP1 ポールを2本交差させて通す図">
+                            <ellipse cx="110" cy="86" rx="82" ry="14" fill="#d4e7dc" stroke="#2d5a3f" stroke-width="1.5"/>
+                            <line x1="45" y1="80" x2="175" y2="92" stroke="#d93829" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="175" y1="80" x2="45" y2="92" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+                            <circle cx="110" cy="86" r="5" fill="#1f1f1e"/>
+                            <text x="110" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#2d5a3f">2本のポールを対角線上に交差</text>
+                          </svg><figcaption><b>1</b>ポールを交差させる</figcaption></figure>
+                  <figure><svg viewBox="0 0 220 110" width="100%" height="95" aria-label="STEP2 ポールを曲げて立ち上げる図">
+                            <ellipse cx="110" cy="92" rx="76" ry="10" fill="#d4e7dc"/>
+                            <path d="M 42 92 Q 110 12 178 92" fill="rgba(45,90,63,0.14)" stroke="#2d5a3f" stroke-width="2"/>
+                            <path d="M 42 92 Q 110 14 178 92" fill="none" stroke="#d93829" stroke-width="3.5"/>
+                            <path d="M 65 95 Q 110 14 155 89" fill="none" stroke="#d97706" stroke-width="3.5"/>
+                            <path d="M 110 38 L 110 20 M 104 26 L 110 20 L 116 26" stroke="#1f1f1e" stroke-width="2" fill="none"/>
+                            <text x="110" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#d93829">しなる力でドーム型に自立！</text>
+                          </svg><figcaption><b>2</b>端を固定して立ち上げる</figcaption></figure>
+                  <figure><svg viewBox="0 0 220 110" width="100%" height="95" aria-label="STEP3 フライシートを被せてペグダウンする図">
+                            <ellipse cx="110" cy="92" rx="84" ry="11" fill="#d4e7dc"/>
+                            <path d="M 32 92 Q 110 8 188 92 Z" fill="#2d5a3f" opacity="0.88"/>
+                            <line x1="48" y1="68" x2="20" y2="94" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/>
+                            <line x1="172" y1="68" x2="200" y2="94" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/>
+                            <line x1="20" y1="90" x2="20" y2="99" stroke="#1f1f1e" stroke-width="3"/>
+                            <line x1="200" y1="90" x2="200" y2="99" stroke="#1f1f1e" stroke-width="3"/>
+                            <text x="110" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#2d5a3f">外幕を被せペグ＆ロープ固定</text>
+                          </svg><figcaption><b>3</b>外側の布をかけてペグで固定</figcaption></figure>
+                </div>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+            <details class="topic" id="sec-parts">
+              <summary><span class="no">2</span><span><span class="t">7つのパーツと役割</span><span class="s">商品説明に出てくる「フライシート」「前室」などの意味</span></span></summary>
+              <div class="topic-body">
+                <div class="diagram">
+                  <div><svg id="domeDiagramSvg" viewBox="0 104 460 170" width="100%" aria-label="ドーム型テント7つのパーツ構造図">
+                        <rect x="0" y="232" width="460" height="48" fill="#e6e1d3" rx="6"/>
+                        <line x1="14" y1="232" x2="446" y2="232" stroke="#2d5a3f" stroke-width="2.5"/>
+                        <line x1="110" y1="179" x2="36" y2="232" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 3"/>
+                        <line x1="341" y1="179" x2="424" y2="232" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 3"/>
+                        <line x1="36" y1="224" x2="32" y2="244" stroke="#1f1f1e" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="424" y1="224" x2="428" y2="244" stroke="#1f1f1e" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M 66 232 Q 210 24 396 232 L 328 232 Q 210 68 88 232 Z" fill="rgba(45, 90, 63, 0.22)" stroke="#2d5a3f" stroke-width="3"/>
+                        <path d="M 328 232 L 396 232 Q 368 176 320 156 Z" fill="rgba(217, 119, 6, 0.16)"/>
+                        
+                        <path d="M 88 232 Q 210 66 328 232 Z" fill="#ffffff" stroke="#57544e" stroke-width="2.2"/>
+                        <path d="M 96 232 Q 210 74 320 232" fill="none" stroke="#d93829" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M 118 232 Q 210 76 302 232" fill="none" stroke="#d93829" stroke-width="3" stroke-dasharray="6 4"/>
+                        <rect x="88" y="226" width="240" height="7" rx="3" fill="#334155"/>
+                        <g class="part-hotspot" data-part="fly" style="cursor:pointer;" tabindex="0" role="button" aria-label="1 フライシート">
+                          
+                          <circle cx="156" cy="143" r="14" fill="#d93829" stroke="#fff" stroke-width="2.2"/>
+                          <text x="156" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1</text>
+                        </g>
+                        <g class="part-hotspot" data-part="inner" style="cursor:pointer;" tabindex="0" role="button" aria-label="2 インナーテント">
+                          <circle cx="186" cy="204" r="14" fill="#1f1f1e" stroke="#fff" stroke-width="2.2"/>
+                          <text x="186" y="209" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">2</text>
+                        </g>
+                        <g class="part-hotspot" data-part="pole" style="cursor:pointer;" tabindex="0" role="button" aria-label="3 メインポール">
+                          <circle cx="250" cy="164" r="14" fill="#1f1f1e" stroke="#fff" stroke-width="2.2"/>
+                          <text x="250" y="169" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">3</text>
+                        </g>
+                        <g class="part-hotspot" data-part="floor" style="cursor:pointer;" tabindex="0" role="button" aria-label="4 フロア">
+                          <circle cx="230" cy="229" r="14" fill="#1f1f1e" stroke="#fff" stroke-width="2.2"/>
+                          <text x="230" y="234" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">4</text>
+                        </g>
+                        <g class="part-hotspot" data-part="peg" style="cursor:pointer;" tabindex="0" role="button" aria-label="5 ペグ">
+                          <circle cx="34" cy="246" r="14" fill="#1f1f1e" stroke="#fff" stroke-width="2.2"/>
+                          <text x="34" y="251" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">5</text>
+                        </g>
+                        <g class="part-hotspot" data-part="rope" style="cursor:pointer;" tabindex="0" role="button" aria-label="6 ガイロープ">
+                          <circle cx="72" cy="207" r="14" fill="#1f1f1e" stroke="#fff" stroke-width="2.2"/>
+                          <text x="72" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">6</text>
+                        </g>
+                        <g class="part-hotspot" data-part="vestibule" style="cursor:pointer;" tabindex="0" role="button" aria-label="7 前室">
+                          <circle cx="356" cy="214" r="14" fill="#1f1f1e" stroke="#fff" stroke-width="2.2"/>
+                          <text x="356" y="219" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">7</text>
+                        </g>
+                      </svg></div>
+                  <div aria-live="polite">
+                    <p class="part-role" id="partRole"></p>
+                    <p class="part-name" id="partName"></p>
+                    <p id="partSummary"></p>
+                    <p class="note" id="partTip" style="margin-top:10px;"></p>
+                  </div>
+                </div>
+                <div class="tabs wrapping" id="partTabs" role="group" aria-label="パーツを選ぶ"></div>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+            <details class="topic" id="sec-merit">
+              <summary><span class="no">3</span><span><span class="t">ほかの形との違い</span><span class="s">2ルーム、トンネル型、ワンポールと比べる</span></span></summary>
+              <div class="topic-body">
+                <p class="hint">横にスクロールできます →</p>
+                <div class="scroll" tabindex="0" role="region" aria-label="テントの形の比較"><div style="min-width:720px"><table>
+                      <thead>
+                        <tr>
+                          <th>テントの種類</th>
+                          <th>設営のしやすさ</th>
+                          <th>居住スペース</th>
+                          <th>耐風性・安定感</th>
+                          <th>ドーム型との一番の違い</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row">
+                            <strong>ドーム型テント</strong>
+                            <small>このページ</small>
+                          </th>
+                          <td><strong>◎ 簡単</strong></td>
+                          <td>寝室中心<small>（タープ併用が基本）</small></td>
+                          <td><strong>◎ 強い</strong><small>（風を受け流す）</small></td>
+                          <td>軽量・コンパクトで設営が早く、初めての1張りに最適</td>
+                        </tr>
+                        <tr><th scope="row"><strong>2ルームテント</strong></th>
+                          <td>△ 手間がかかる</td>
+                          <td><strong>◎ とても広い</strong><small>（寝室＋リビング）</small></td>
+                          <td>○ 安定</td>
+                          <td>タープ不要で完結する反面、重く設営面積も広く必要</td>
+                        </tr>
+                        <tr><th scope="row"><strong>トンネル型テント</strong></th>
+                          <td>○ 慣れると簡単</td>
+                          <td><strong>◎ とても広い</strong><small>（天井が高い）</small></td>
+                          <td>△ 横風に注意</td>
+                          <td>大空間を作りやすいが、ペグ打ち数が多く横風対策が必須</td>
+                        </tr>
+                        <tr><th scope="row"><strong>ワンポールテント</strong><small>（ティピー型）</small></th>
+                          <td>◎ 簡単</td>
+                          <td>○ 中央は高い<small>（端は低め）</small></td>
+                          <td>○ 安定</td>
+                          <td>中央にポールが1本立つため、寝床のレイアウトに工夫が必要</td>
+                        </tr>
+                      </tbody>
+                    </table></div></div>
+                <h3>ドーム型が向いている人</h3>
+                <p>設営と撤収を短く済ませたい人、車に積む荷物を減らしたい人、予算を2〜5万円台に抑えたい人に向いています。晴れた日はタープと組み合わせ、身軽な日はテントだけ、と使い分けられます。</p>
+                <h3>2ルームも考えたい人</h3>
+                <p>ドーム型は寝る場所が中心なので、日中の日よけや雨よけには別にタープが要ります。1張りでリビングまで済ませたいなら2ルームが便利です。このページのおすすめも、家族向けという条件から2ルームが中心になっています。</p>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+            <details class="topic" id="sec-select">
+              <summary><span class="no">4</span><span><span class="t">失敗しない選び方、9つの基準</span><span class="s">いちばん大事なのは人数。「実際の人数＋1〜2人用」を選ぶ</span></span></summary>
+              <div class="topic-body">
+                <h3>1. 使用人数</h3>
+                <p>メーカーが書いている人数は、大人1人あたり幅55〜60cmで、すき間なく並んだときの最大値です。荷物や寝返りの余裕を考えて、実際の人数より1〜2人多いモデルを選びましょう。</p>
+                <div class="tabs" id="capTabs" role="group" aria-label="寝る人数を選ぶ" style="margin-top:12px;"></div>
+                <div class="cap-result" aria-live="polite"><b id="capLabel"></b><p id="capDesc"></p></div>
+                <p class="hint" style="margin-top:16px;">横にスクロールできます →</p>
+                <div class="scroll" tabindex="0" role="region" aria-label="人数ごとの広さの目安"><div style="min-width:600px"><table>
+                        <thead>
+                          <tr>
+                            <th>実際に寝る人数</th>
+                            <th>推奨の定員表記</th>
+                            <th>床幅（インナー）目安</th>
+                            <th>室内のゆとり具合</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr><th scope="row"><strong>1人（ソロ）</strong></th>
+                            <td>2人用</td>
+                            <td>約120〜150cm</td>
+                            <td>荷物・ザックを室内に置いてゆったり就寝</td>
+                          </tr>
+                          <tr><th scope="row"><strong>2人（デュオ）</strong></th>
+                            <td>3〜4人用</td>
+                            <td>約200〜220cm</td>
+                            <td>大人2人がマットを並べて荷物も置ける</td>
+                          </tr>
+                          <tr><th scope="row"><strong>3人（大人2＋子1）</strong></th>
+                            <td>4〜5人用</td>
+                            <td>約265〜270cm</td>
+                            <td>着替えや寝袋を広げてもストレスなし</td>
+                          </tr>
+                          <tr><th scope="row"><strong>4〜5人（ファミリー）</strong></th>
+                            <td><strong>4〜5人 / 5〜6人用</strong></td>
+                            <td><strong>約270〜300cm</strong></td>
+                            <td>家族4〜5人が横並びで快適に眠れる王道サイズ</td>
+                          </tr>
+                        </tbody>
+                      </table></div></div>
+                <div class="criteria" id="criteria"></div>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="sec" id="sec-compare">
+          <span class="en">Compare</span>
+          <h2>おすすめ10張りを同じ項目で比べる</h2>
+          <p class="lead">3本のYouTube動画で紹介された28張りの口コミを調べ、「初めての1張りとして失敗しにくいか」で順位をつけました。名前を押すと、くわしい説明に移動します。</p>
+          <p class="hint">横にスクロールできます →</p>
+          <div class="scroll cmp" tabindex="0" role="region" aria-label="10張りの比較表">
+            <table>
+              <thead><tr><th scope="col">順位・テント</th><th scope="col">こんな家族に</th><th scope="col">価格</th><th scope="col">寝室の広さ</th><th scope="col">4人で寝る幅</th><th scope="col">重さ</th><th scope="col">設営の広さ</th></tr></thead>
+              <tbody id="cmpBody"></tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top:12px;">「4人で寝る幅」は、公式の寝室幅を4で割った1人分の幅です。60cmを大きく超えるほど、荷物や寝返りに余裕があります。「—」は公式ページで数字を確認できなかった項目です。価格と仕様は2026年12月に調べたもので、変わることがあります。</p>
+        </section>
+
+        <section class="sec" id="sec-recommend">
+          <img class="break" src="image/tent-guide/scene-bubbles.jpg" alt="木陰でシャボン玉を吹く子どもたち" loading="lazy" />
+          <span class="en">Recommend</span>
+          <h2>家族向けテントおすすめ10選</h2>
+          <p class="lead">それぞれ「どんなテントか」はメーカー公式の説明をもとに、かみくだいて書いています。「使った人の声」はレビューやブログから集めたものです。編集部が10張りを実際に使って比べたものではありません。</p>
+          <div class="filter" aria-label="おすすめテントの絞り込み">
+            <div class="filter-row"><span class="filter-label">季節・天気</span>
+              <div class="tabs" data-filter="season" role="group" aria-label="季節・天気で絞り込む">
+                <button type="button" class="is-active" data-value="all">すべて</button><button type="button" data-value="summer">夏の暑さ</button><button type="button" data-value="winter">冬も使う</button><button type="button" data-value="rain">雨の日</button>
+              </div></div>
+            <div class="filter-row"><span class="filter-label">家族の人数</span>
+              <div class="tabs" data-filter="people" role="group" aria-label="人数で絞り込む">
+                <button type="button" class="is-active" data-value="all">すべて</button><button type="button" data-value="small">2〜3人</button><button type="button" data-value="mid">3〜4人</button><button type="button" data-value="large">4〜5人</button>
+              </div></div>
+            <div class="filter-status"><span id="count" aria-live="polite"></span><button type="button" class="link-btn" id="reset" hidden>条件をリセット</button></div>
+          </div>
+          <div id="tents"></div>
+          <div class="empty" id="empty" hidden><p>この条件に合うテントはありません。季節か人数のどちらかを「すべて」に戻してみてください。</p></div>
+        </section>
+
+        <section class="sec" id="sec-faq">
+          <span class="en">FAQ</span>
+          <h2>よくある質問</h2>
+          <div class="topics" id="faq"></div>
+        </section>
+
+        <section class="sec" id="gear-index">
+          <span class="en">Next</span>
+          <h2>これから公開する解説</h2>
+          <p class="lead">次のテーマを準備しています。</p>
+          <div class="more-list" id="gear"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="site-footer"><div class="wrap"><b>CAMP BASE</b>ファミリーキャンプの道具選び・設営ガイド</div></footer>
+
+  <script>
+    /* =========================================================
+       商品データ
+       ・about / features … メーカー公式ページの内容を要約したもの
+       ・outer … 設営サイズ [長さ, 幅, 高さ] cm、inner … 寝室 [幅, 奥行, 高さ] cm。不明なら null
+       ・photo … 実物写真のパス。空なら、寸法から描いた図だけを表示
+    ========================================================= */
+    const TENTS = [
+      {
+        id: "kurve",
+        name: "クーヴァ（KURVE）",
+        maker: "QUICKCAMP（クイックキャンプ）",
+        type: "トンネル型2ルーム",
+        seasons: ["winter", "rain"],
+        peopleTags: ["mid", "large"],
+        photo: "",
+        photoNote: "",
+        bestFor: "予算を抑えて、広い2ルームを選びたい家族",
+        tagline: "5万円台で、寝室もリビングもまとめてそろう",
+        about: "リビングと寝室が1つにつながった、トンネル型のテントです。天井の高さは約2mあり、大人が腰を曲げずに立って着替えられます。寝室用のインナーテントに加え、床に敷くグランドシートと、屋根にかぶせるルーフフライまで付属します。",
+        features: [
+          ["屋根が二重になる", "ルーフフライを重ねると、夏は日差しによる温度上昇を抑え、秋冬は結露の対策になります。"],
+          ["横の窓は布とメッシュの二重", "虫を入れずに風を通したい日と、閉めて過ごしたい日を切り替えられます。"],
+          ["すき間をふさぐスカートと大きな換気口", "すそから入る冷気や虫を減らしながら、中の空気を入れ替えられます。"]
+        ],
+        price: "約5.3〜5.4万円",
+        priceNote: "発売時の公式参考価格は88,000円",
+        capacity: "4〜6人",
+        outer: [680, 355, 200],
+        inner: null,
+        innerNote: "",
+        height: 200,
+        kg: "約20.5kg",
+        kgNote: "",
+        water: "本体3,000mm／床5,000mm",
+        pack: "65×40×40cm",
+        pros: [
+          "Yahoo!ショッピングの購入者レビュー13件で平均4.46（星5が8件・星2が1件）。トンネル型が初めてでも2人で30分ほどで建てられたとの声（Yahoo!ショッピング）。",
+          "春夏に4回・約10泊使った購入者は、雨や強風の日も使い方しだいで対応でき雨漏りもなかったと報告。外気10℃でもインナー内は快適だったという声も（楽天レビュー, 2023年8月）。",
+          "キャンプ歴24年の投稿者が4人家族でも余裕の広さでコスパ最高と評価。強風でポールを曲げた際、保証期間外でも送料だけで交換ポールを送ってもらえたというサポート体験談あり（YouTubeのコメント欄, 2026年1月頃）。"
+        ],
+        cons: [
+          "フライシートの側面にテントと留めるフックがなく、風でバタつくという指摘（楽天, 2023年8月）。",
+          "強風時にルーフフライが膨らんで使えなかったという声（YOCABITO, 2025年5月）。",
+          "初張りで天井に切れ目が2か所あったという初期不良の報告（楽天, 2024年5月）や、長雨で前室のシームテープの継ぎ目から雨がしみた・ファスナーが生地を噛むことがあるとの声（Yahoo!ショッピング）。"
+        ],
+        caution: "約680cmの長さがあるため区画サイトの広さを事前確認。強風日はガイロープを全部張るのが前提です（省いてポールが曲がった例あり）。届いたら一度試し張りして生地の傷をチェックしておきましょう。",
+        officialUrl: "https://quickcamp.jp/product/tent/qc-kurve/",
+        officialNote: "",
+        amazonUrl: "https://www.amazon.co.jp/s?k=QUICKCAMP+%E3%82%AF%E3%83%BC%E3%83%B4%E3%82%A1+KURVE",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/QUICKCAMP+%E3%82%AF%E3%83%BC%E3%83%B4%E3%82%A1+KURVE/"
+      },
+      {
+        id: "kamaboko",
+        name: "カマボコテント3M",
+        maker: "DOD（ディーオーディー）",
+        type: "トンネル型2ルーム",
+        seasons: ["winter", "rain"],
+        peopleTags: [
+          "large"
+        ],
+        photo: "image/tent-guide/shape-tunnel.jpg",
+        photoNote: "写真はDODのトンネル型テントです。サイズや年式が3Mと異なる場合があります。",
+        bestFor: "季節を問わず行きたい4〜5人家族",
+        tagline: "日本の区画サイズに合わせて作られた、2ルームの定番",
+        about: "1張り建てるだけで、寝室とリビングの両方ができるテントです。日本のキャンプ場に多い区画に収まるよう設計されていて、公式では最小で約4×7.5mあれば張れるとしています。タープを別に買って張る必要がありません。",
+        features: [
+          ["全面をメッシュにできる", "夏はすべてのパネルを網戸のようにして、虫よけの大きな日陰として使えます。"],
+          ["冬はスカートですき間風を防ぐ", "すその布が地面との間をふさぎます。下から入った空気が天井から抜ける換気の仕組みもあります。"],
+          ["ポール4本がすべて同じ長さ", "どれをどこに通すか迷いません。筒に通して、ペグで引っ張れば立ち上がります。"]
+        ],
+        price: "79,640円",
+        priceNote: "公式の税込価格",
+        capacity: "5人",
+        outer: [640, 300, 195],
+        inner: [280, 220, 170],
+        innerNote: "",
+        height: 195,
+        kg: "約19.5kg",
+        kgNote: "",
+        water: "本体3,000mm／床5,000mm",
+        pack: "69×35×31cm",
+        pros: [
+          "4本のポールが同じサイズで、前後の区別もないので迷わず建てられるという声（ファイアーマンのnote, 大人2人・子ども1人で使用）。",
+          "2年使ったファミリーは、雨の日も広いリビングで子どもが退屈せずに過ごせたと報告（cocoina, 2026年6月頃）。",
+          "雨天のキャンプでも、換気をすれば結露は最小限に抑えられたという報告（yugokiyo, 2026年8月頃）。"
+        ],
+        cons: [
+          "約20kgの重さはほぼ全員が挙げ、アウトドアワゴンが必須だったという声が複数（note, camp-n13, sotoasobi-kids）。",
+          "風が強い日は1枚布が煽られ、設営・撤収は2人作業が必須だった（camp-n13）。ポールをピンに差し込む際に力が要る（cocoina）。",
+          "結露しやすいという指摘（camp-n13）や、人気ゆえにキャンプ場でほかの人と被りやすいという声も（znjii）。"
+        ],
+        caution: "8m四方前後の区画では張れないことがあります（znjii）。車の積載スペースとアウトドアワゴンでの運搬を前提に検討しましょう。",
+        officialUrl: "https://www.dod.camp/product/t5_689_tn/",
+        officialNote: "",
+        amazonUrl: "https://www.amazon.co.jp/s?k=DOD+%E3%82%AB%E3%83%9E%E3%83%9C%E3%82%B3%E3%83%86%E3%83%B3%E3%83%883M",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/DOD+%E3%82%AB%E3%83%9E%E3%83%9C%E3%82%B3%E3%83%86%E3%83%B3%E3%83%883M/"
+      },
+      {
+        id: "toughscreen",
+        name: "タフスクリーン2ルームハウス（ダークルーム）",
+        maker: "Coleman（コールマン）",
+        type: "ドーム型2ルーム",
+        seasons: ["summer", "rain"],
+        peopleTags: [
+          "mid"
+        ],
+        photo: "image/tent-guide/coleman-toughscreen.jpg",
+        photoNote: "写真は同じシリーズの「エアー／MDX+」です。",
+        bestFor: "小さな子どもと、夏に出かける家族",
+        tagline: "日光を90%以上さえぎる寝室で、朝も昼寝もまぶしくない",
+        about: "寝室に光をさえぎる生地「ダークルームテクノロジー」を使った2ルームです。日差しをさえぎり、涼しく眠れることをねらっています。リビング側は大きなメッシュ窓で風を通せます。ここでは「MDX+」の仕様を載せています。",
+        features: [
+          ["寝室が暗い", "朝日や昼の光が入りにくいので、早起きしすぎる朝や、子どもの昼寝に向いています。"],
+          ["屋根の重ね布は取り外し式", "付けると遮光が強まり、結露も減らせます。"],
+          ["寝室の奥行きが250cm", "この10張りで寸法が分かる寝室のなかで、いちばん奥行きがあります。足元に荷物を置けます。"]
+        ],
+        price: "5万円台〜",
+        priceNote: "公式の希望小売価格は109,780円",
+        capacity: "4〜5人",
+        outer: [560, 340, 215],
+        inner: [300, 250, 175],
+        innerNote: "",
+        height: 215,
+        kg: "約19.5kg",
+        kgNote: "",
+        water: "寝室側3,000mm／リビング側・床2,000mm",
+        pack: "直径34×74cm",
+        pros: [
+          "20泊した使用者は、ダークルームのおかげで真夏でも赤ちゃんを比較的快適に寝かせられたと評価（Wan Green）。",
+          "5年使った使用者は、説明書どおり1人で設営でき、慣れれば約30分と報告（tetsu-camp, 2026年10月頃, LDX+）。",
+          "1年使った家族は冬キャンプでも寒さを感じなかった（campdog）。YouTube動画の出演者（家族3人）も雨でも中で過ごせる広さで冬のおこもりに良いと評価。"
+        ],
+        cons: [
+          "寝室側にスカートがなく、冬は隙間風が入るという指摘（ERABIKATA）。参考動画の紹介記事（ソトラバ）でも冬のすきま風が挙がっている。",
+          "遮光しても真夏はやはり暑いという声（wanre0255）。",
+          "畳んでも大きく重い、キャンプ場で被りやすい（Wan Green）。"
+        ],
+        caution: "冬の評価は使用者によって割れています。真冬に使うならスカートのない側の冷気対策を用意し、年式・型番（ハウス/エアー、MDX+/LDX+）ごとの仕様違いを確認してください。",
+        officialUrl: "https://www.coleman.co.jp/darkroomseries/toughscreen2roomairmdx/",
+        officialNote: "リンク先は同じシリーズで同寸法の「エアー／MDX+」です",
+        amazonUrl: "https://www.amazon.co.jp/s?k=%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%9E%E3%83%B3+%E3%82%BF%E3%83%95%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B32%E3%83%AB%E3%83%BC%E3%83%A0+%E3%83%80%E3%83%BC%E3%82%AF%E3%83%AB%E3%83%BC%E3%83%A0",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%9E%E3%83%B3+%E3%82%BF%E3%83%95%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B32%E3%83%AB%E3%83%BC%E3%83%A0+%E3%83%80%E3%83%BC%E3%82%AF%E3%83%AB%E3%83%BC%E3%83%A0/"
+      },
+      {
+        id: "wingfort",
+        name: "ウィングフォート",
+        maker: "TOKYO CRAFTS（トウキョウクラフト）",
+        type: "トンネル型2ルーム",
+        seasons: [
+          "rain"
+        ],
+        peopleTags: [
+          "mid"
+        ],
+        photo: "",
+        photoNote: "",
+        bestFor: "雨の日も出かけたい3〜4人家族",
+        tagline: "屋根を跳ね上げたまま、内側だけ閉められる",
+        about: "外側のパネルを屋根のように跳ね上げたまま、内側を「閉める」「開ける」「メッシュにする」と切り替えられる2ルームです。雨の日に入口をひさしで守りながら、風だけ通すといった使い方ができます。",
+        features: [
+          ["壁が二重になっている", "外側が雨よけ、内側が室内の仕切り。天気が変わっても、張り直さずに調整できます。"],
+          ["天井は光をさえぎる厚い生地", "天井部の耐水圧は5,000mmで、本体（2,000mm）より高くなっています。"],
+          ["寝室を外せば大きな部屋になる", "日中だけの利用なら最大10人程度と案内されています。"]
+        ],
+        price: "99,800円",
+        priceNote: "公式に119,900円の表示もあり、要確認",
+        capacity: "4人",
+        outer: [600, 300, 210],
+        inner: [275, 215, 195],
+        innerNote: "",
+        height: 210,
+        kg: "約22.4kg",
+        kgNote: "",
+        water: "本体2,000mm／天井5,000mm",
+        pack: "35×35×70cm",
+        pros: [
+          "アウターパネルのおかげで雨の出入りで濡れにくくなったという声（ryucamp）。",
+          "砂利サイトで雨の翌朝でも結露はほとんどなかったという報告（campreview）。",
+          "YouTube動画の出演者（7回使用、家族3人＋犬2匹）は雨の吹き込みを防げる点を評価。コメント欄にも価格の割に機能が充実しているとの声。"
+        ],
+        cons: [
+          "黒い天井が熱を吸収し、夏は頭上の放射熱がきつい（campreview）。YouTube動画の出演者も夏場はかなり暑いと発言。",
+          "初張りをほぼ1人で行い、予習していても1時間ちょっとかかったという声（cyclefamilycamp）。",
+          "キャノピーポールは別売りで、狭い区画ではパネルを活かしきれない（campreview）。"
+        ],
+        caution: "口コミの多くがメーカー取材協力記事・公式のお客様の声・関係の深いチャンネルからの発信のため、割り引いて読むのがおすすめです。",
+        officialUrl: "https://tokyocrafts.jp/collections/tent/products/products-095-wingfort",
+        officialNote: "",
+        amazonUrl: "https://www.amazon.co.jp/s?k=TOKYO+CRAFTS+%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%B0%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/TOKYO+CRAFTS+%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%B0%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88/"
+      },
+      {
+        id: "curve",
+        name: "マスターシリーズ 4Sワイド2ルームカーブ",
+        maker: "Coleman（コールマン）",
+        type: "ドーム型2ルーム",
+        seasons: ["winter", "rain"],
+        peopleTags: [
+          "large"
+        ],
+        photo: "",
+        photoNote: "",
+        bestFor: "冬も行く、長く使いたい4〜5人家族",
+        tagline: "一年中使うことを前提にした、上位シリーズの2ルーム",
+        about: "コールマンの上位ライン「マスターシリーズ」の1張りです。大型モデル「コクーン」の技術を受け継ぎ、ひとまわり小さくしています。寝室には綿を混ぜた生地が使われ、床の耐水圧は約10,000mmあります。",
+        features: [
+          ["天井の大きな換気口", "暖まった空気が上から抜けるよう設計されています。"],
+          ["すそを固定できるスカート付き", "地面とのすき間をふさげるので、冬のキャンプにも対応します。"],
+          ["窓は3段階で調整", "日よけにする、風を通す、閉めるを、その日の天気で選べます。"]
+        ],
+        price: "134,400円",
+        priceNote: "公式の希望小売価格。セール表示94,050円の時期あり",
+        capacity: "4〜5人",
+        outer: [580, 350, 200],
+        inner: [300, 225, 185],
+        innerNote: "",
+        height: 200,
+        kg: "約24kg",
+        kgNote: "",
+        water: "本体3,000mm／床10,000mm",
+        pack: "直径34×83cm",
+        pros: [
+          "子ども3人の5人家族でも不便がない広さで、太いポールのおかげで強風でもびくともしないという声（BE-PAL愛用者寄稿）。",
+          "肩を痛めた状態でも力を要さず組み立てられたという声（アメブロ）。",
+          "5面のメッシュを使えば結露を最小限にできるという報告（futaritozan）。"
+        ],
+        cons: ["24kgの重さと大きさで、持ち運びも乾燥も大変（futaritozan）。", "専用のグランドシートがない（futaritozan）。"],
+        caution: "車への積載スペースと自宅での乾燥場所を確保できるかが最大の判断材料になります。",
+        officialUrl: "https://www.coleman.co.jp/products/masterseries/2-roomcurve/",
+        officialNote: "",
+        amazonUrl: "https://www.amazon.co.jp/s?k=%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%9E%E3%83%B3+4S%E3%83%AF%E3%82%A4%E3%83%892%E3%83%AB%E3%83%BC%E3%83%A0%E3%82%AB%E3%83%BC%E3%83%96",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%9E%E3%83%B3+4S%E3%83%AF%E3%82%A4%E3%83%892%E3%83%AB%E3%83%BC%E3%83%A0%E3%82%AB%E3%83%BC%E3%83%96/"
+      },
+      {
+        id: "vault",
+        name: "ヴォールト",
+        maker: "snow peak（スノーピーク）",
+        type: "トンネル型（寝室中心）",
+        seasons: [],
+        peopleTags: ["small", "mid"],
+        photo: "image/tent-guide/snowpeak-tent.jpg",
+        photoNote: "",
+        bestFor: "大人2人と小さな子どもの、最初の1張り",
+        tagline: "骨組み3本。10張りのなかで断トツに軽い7.9kg",
+        about: "寝室が中心の、シンプルなテントです。2ルームのような広いリビングはありませんが、重さは7.9kgと、ほかの2ルームの半分以下。公式では、大人2人と子ども2人が並んで横になれる広さと紹介しています。",
+        features: [
+          ["ポールの色と通す場所の色が同じ", "説明書を何度も見返さなくても、どこに通すか分かります。"],
+          ["横にも出入口がある", "雨よけ付きの扉なので、前を閉めたまま横から出入りできます。"],
+          ["寝室を外してシェルターにできる", "吊り下げ式のインナーを外すと、日よけの空間として使えます。"]
+        ],
+        price: "41,800円",
+        priceNote: "公式の通常価格。セール表示が出ることもあり",
+        capacity: "4人",
+        outer: null,
+        inner: null,
+        innerNote: "",
+        height: 150,
+        kg: "7.9kg",
+        kgNote: "",
+        water: "1,800mm以上",
+        pack: "66×25×25cm",
+        pros: ["フレームが3本だけで迷わず短時間で建ち、子連れでも遊ぶ時間が増えたという声（Yahoo!ショッピング, 2021年7月・星5が5件、星4が1件）。", "初めてのファミリーテントとして買い、家族4人で過不足ないという長期使用者の声（maagz）。"],
+        cons: [
+          "大人2人がちょうどよく、3人ならタープが必要と感じたという声（Yahoo!ショッピング, 2021年7月）。",
+          "天井が低く中では腰をかがめて移動する。台形なので合うグランドシートが純正以外にない（Yahoo!ショッピング）。",
+          "雨の日は前室に荷物が入りきらなかったという声（chottocamp）。"
+        ],
+        caution: "リビング空間はないのでタープとセットで考えるのが前提です。最新の販売価格を確認してください。",
+        officialUrl: "https://ec.snowpeak.co.jp/item/SNP0121A0373",
+        officialNote: "",
+        amazonUrl: "https://www.amazon.co.jp/s?k=%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%94%E3%83%BC%E3%82%AF+%E3%83%B4%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%88",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%94%E3%83%BC%E3%82%AF+%E3%83%B4%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%88/"
+      },
+      {
+        id: "quattro",
+        name: "クアトロアーチ2ルームテント+RF",
+        maker: "VISIONPEAKS（ビジョンピークス）",
+        type: "トンネル型2ルーム",
+        seasons: ["summer", "rain"],
+        peopleTags: [
+          "large"
+        ],
+        photo: "",
+        photoNote: "",
+        bestFor: "タープまで一度にそろえたい4〜5人家族",
+        tagline: "横に広がる日よけが、最初から付いてくる",
+        about: "屋根にかぶせるルーフフライと、横に張り出すサイドタープが一体になった2ルームです。タープ用の柱も3本付属するので、別にタープを買わなくても、テントの横に日陰のリビングを作れます。",
+        features: [
+          ["かぶせる布が三役", "公式では、夏の遮光、冬の断熱、結露の軽減をうたっています。"],
+          ["骨組みに背骨を追加", "トンネル型の建てやすさはそのままに、天井を通るポールで補強しています。"],
+          ["換気口は四隅と天井", "低いところから入れて、高いところから抜く配置です。"]
+        ],
+        price: "99,000円",
+        priceNote: "公式の税込価格",
+        capacity: "5人",
+        outer: [620, 330, 210],
+        inner: [300, 220, 180],
+        innerNote: "片側は幅220cm",
+        height: 210,
+        kg: "約22.7kg",
+        kgNote: "",
+        water: "2,000mm",
+        pack: "69×50×45cm",
+        pros: ["ファミリーで設営約45分・撤収約20分だったと報告し、コスパの良さに満足している（ハピキャン, 2021年4月）。", "同じアーチポールを色分けどおりに通すだけで構造がシンプルという声（annabellecamp, 2026年2月頃）。"],
+        cons: ["ポールをグロメットに挿すのに力が要り、1人で建てたら筋肉痛になった。体力に自信がなければ2人以上での設営を推奨（annabellecamp）。", "ポールの扱いに注意が必要という指摘（ハピキャン）。"],
+        caution: "重さは約22.7kgあります。サイドタープは風に弱いという購入者の声があるため、風が強い日は無理に張らないようにしましょう。",
+        officialUrl: "https://www.himaraya.co.jp/product/0000000967963",
+        officialNote: "",
+        amazonUrl: "https://www.amazon.co.jp/s?k=VISIONPEAKS+%E3%82%AF%E3%82%A2%E3%83%88%E3%83%AD%E3%82%A2%E3%83%BC%E3%83%812%E3%83%AB%E3%83%BC%E3%83%A0",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/VISIONPEAKS+%E3%82%AF%E3%82%A2%E3%83%88%E3%83%AD%E3%82%A2%E3%83%BC%E3%83%812%E3%83%AB%E3%83%BC%E3%83%A0/"
+      },
+      {
+        id: "owner",
+        name: "オーナーロッジタイプ78R（52R）",
+        maker: "ogawa（オガワ）",
+        type: "ロッジ型",
+        seasons: [
+          "winter"
+        ],
+        peopleTags: ["small", "mid"],
+        photo: "",
+        photoNote: "",
+        bestFor: "1人で設営することが多い家庭",
+        tagline: "骨組みだけで立つ、家のような形のテント",
+        about: "1983年に発売された「オーナーロッジ タイプ78」を、いまの仕様に作り直したテントです。骨組みだけで立つので、設営の途中で倒れにくいという声があります。ロッジ型は壁が垂直に近く、端のほうまで使いやすい形です。",
+        features: [
+          ["寝室を付け外しできる", "付ければテント、外せばシェルター。日帰りにも使えます。"],
+          ["前室が玄関になる", "靴を脱いだり、寝ている間の荷物を置いたりできます。"],
+          ["綿混のT/C版もある", "側面が綿混生地の別モデルです。ただし屋根以外は縫い目の防水処理がなく、公式も雨が入る場合があると案内しています。"]
+        ],
+        price: "162,800円",
+        priceNote: "公式ストアの表示。T/C版は184,800円",
+        capacity: "公式の分類は5人以上",
+        outer: null,
+        inner: null,
+        innerNote: "",
+        height: null,
+        kg: "約25kg",
+        kgNote: "タイプ78R。付属品を除く",
+        water: "1,800mm",
+        pack: "90×32×48cm",
+        pros: [
+          "フレームだけで自立するので途中で倒れにくく、一人設営が簡単になったという声（note, 52Rから78Rに乗り換えた家族）。",
+          "慣れれば10分前後で建ち、重ささえ目をつぶれば最強幕という声（ogawa公式ストア, 2024年10月）。",
+          "T/C版の購入者は、結露がなく快適で冬はストーブで暑いほどだったと報告（ogawa公式ストアT/C版, 2025〜2026年）。"
+        ],
+        cons: ["重い。鉄骨を軽くしてほしいという声（公式ストア, 2024年11月）。", "インナーを入れると前室がやや狭い（公式ストア, 2025年2月）。"],
+        caution: "レビューの多くはogawa公式ストア上のものです。4人以上なら52Rより78R、さらに広さが要るならリビング用タープを足す前提で考えましょう。",
+        officialUrl: "https://www.store-campal.co.jp/products/detail.php?product_id=11372",
+        officialNote: "",
+        amazonUrl: "https://www.amazon.co.jp/s?k=ogawa+%E3%82%AA%E3%83%BC%E3%83%8A%E3%83%BC%E3%83%AD%E3%83%83%E3%82%B8+%E3%82%BF%E3%82%A4%E3%83%9778R",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/ogawa+%E3%82%AA%E3%83%BC%E3%83%8A%E3%83%BC%E3%83%AD%E3%83%83%E3%82%B8+%E3%82%BF%E3%82%A4%E3%83%9778R/"
+      },
+      {
+        id: "airmagic",
+        name: "グランベーシック エアマジック リビングハウス WXL-AI",
+        maker: "LOGOS（ロゴス）",
+        type: "エア式2ルーム",
+        seasons: [
+          "rain"
+        ],
+        peopleTags: ["mid", "large"],
+        photo: "",
+        photoNote: "",
+        bestFor: "設営の力仕事を減らしたい家族",
+        tagline: "ポールの代わりに空気で立つ。目安は約8分",
+        about: "金属のポールがなく、筒に空気を入れて立ち上げるテントです。専用のポンプで空気を入れ、公式の組立時間は約8分。前後の布はひさしのように跳ね上げられ、寝室を外せば大きなスクリーンタープになります。",
+        features: [
+          ["1本破れても全体は倒れにくい", "空気の流れを止める仕組みがあり、公式ではテント全体が崩れるのを防ぐとしています。"],
+          ["寝室の幅は約320cm", "大人4人が並んでも、1人あたり約80cmの幅があります。"],
+          ["電源コードの通し口がある", "電源付きの区画で、家電のコードを室内に引き込めます。"]
+        ],
+        price: "286,000円",
+        priceNote: "公式の税込価格",
+        capacity: "公式で確認できず",
+        outer: [630, 380, 215],
+        inner: [320, 210, 195],
+        innerNote: "",
+        height: 215,
+        kg: "約28kg",
+        kgNote: "",
+        water: "3,000mm",
+        pack: "85×40×40cm",
+        pros: [
+          "手動ポンプでも意外と軽い力で空気が入り、小学生くらいなら手伝えるという声（kokuncamp）。",
+          "説明書では8分だが実際は10分程度で自立したという購入者の報告（katsutomo-blog）。",
+          "1本のチューブから空気が抜けても他のチューブは張ったままだったと検証（CAMP HACK）。"
+        ],
+        cons: [
+          "撤収時に空気が抜けきらず、収納袋に入れるのが大変だったという声（sagasumapが引用する購入者の声）。",
+          "フレームがない分軽いと思うのは誤りで、収納サイズは大きく重い（kokuncamp）。",
+          "SNSで空気漏れを報告した使用者もいる（sagasumap）。"
+        ],
+        caution: "空気の抜き方（端から巻いてバルブから抜く）を練習しておくと撤収が楽になります。修理体制や補修キットの有無を購入前に確認しましょう。",
+        officialUrl: "https://www.logos.ne.jp/products/info/3876",
+        officialNote: "",
+        amazonUrl: "https://www.amazon.co.jp/s?k=LOGOS+%E3%82%A8%E3%82%A2%E3%83%9E%E3%82%B8%E3%83%83%E3%82%AF+%E3%83%AA%E3%83%93%E3%83%B3%E3%82%B0%E3%83%8F%E3%82%A6%E3%82%B9+WXL-AI",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/LOGOS+%E3%82%A8%E3%82%A2%E3%83%9E%E3%82%B8%E3%83%83%E3%82%AF+%E3%83%AA%E3%83%93%E3%83%B3%E3%82%B0%E3%83%8F%E3%82%A6%E3%82%B9+WXL-AI/"
+      },
+      {
+        id: "muschel",
+        name: "MUSCHEL（ムシェル）",
+        maker: "RATELWORKS（ラーテルワークス）",
+        type: "大型2ルーム",
+        seasons: [
+          "summer",
+          "winter",
+          "rain"
+        ],
+        peopleTags: [
+          "large"
+        ],
+        photo: "",
+        photoNote: "",
+        bestFor: "広さを最優先する4〜5人家族",
+        tagline: "高さ225cm。タープまで付いた、いちばん大きな1張り",
+        about: "10張りのなかで、いちばん大きなテントです。タープと寝室が標準で付き、寝室は前後左右のどこからでも開けられます。車を横付けして、荷物をそのまま運び込むこともできます。",
+        features: [
+          ["付属タープでリビングを広げられる", "人が集まる日は外へ、寒い日は室内へと、使う広さを変えられます。"],
+          ["風と雨の試験結果を公開", "公式によると、風速20m/sの耐風試験と、1時間150mmの降雨試験をクリアしています。"],
+          ["軽くて薄いナイロン生地", "本体は耐水圧3,000mm。負担のかかる場所には強い繊維の生地を使っています。"]
+        ],
+        price: "165,000円",
+        priceNote: "公式の税込価格。発売時は155,000円",
+        capacity: "3〜5人",
+        outer: [680, 410, 225],
+        inner: [390, 240, 200],
+        innerNote: "専用インナーの寸法",
+        height: 225,
+        kg: "約20.9kg",
+        kgNote: "付属品込みは約30.5kg",
+        water: "3,000mm",
+        pack: "70×45×35cm",
+        pros: ["楽天のレビューは40件で総合4.93（2026年時点）。お盆に4泊5日使い張り感も最高だったという声（楽天, 2026年8月）。", "コクーンをレンタルして比べた購入者は、カマボコテントのような設営方法でかなり楽だったと報告（楽天レビュー, 2025年12月注文）。"],
+        cons: [
+          "天井が高く、身長172cmでもルーフフライのクリップが留めにくい（楽天）。",
+          "ナイロンなので結露はする（ただし乾きやすい）、大きいので片付けが大変（楽天）。",
+          "慣れるまで設営・撤収は大変、グロメットの調整にコツが要る（Yahoo!ショッピング）。"
+        ],
+        caution: "サイズが大きいので区画・カーサイトの広さを要確認。2025年発売で長期使用の報告はまだ少ないです。",
+        officialUrl: "https://ratelworks.jp/product/new/rws0335/",
+        officialNote: "",
+        amazonUrl: "https://www.amazon.co.jp/s?k=RATELWORKS+MUSCHEL+%E3%83%A0%E3%82%B7%E3%82%A7%E3%83%AB",
+        rakutenUrl: "https://search.rakuten.co.jp/search/mall/RATELWORKS+MUSCHEL+%E3%83%A0%E3%82%B7%E3%82%A7%E3%83%AB/"
+      }
+    ];
+    const DOME_PARTS = [
+      {
+        id: "fly",
+        name: "フライシート",
+        title: "フライシート（外幕）",
+        role: "雨・風・日差しをブロック",
+        summary: "テントの一番外側に被せる防水性の高いシートです。雨や夜露、強い日差しからインナーテントを守ります。",
+        tip: "インナーテントとの間に空気の層を作ることで結露を軽減します。内幕にくっつくと雨水が染み込みやすくなるため、ペグとロープでピンと張るのがコツです。"
+      },
+      {
+        id: "inner",
+        name: "インナーテント",
+        title: "インナーテント（内幕・寝室）",
+        role: "快適な睡眠空間・虫除け",
+        summary: "実際に人が寝る空間を作る通気性の高い幕です。出入り口や天井付近がメッシュになり、虫を防ぎながら空気を入れ替えます。",
+        tip: "結露を防ぐために通気性重視の生地で作られているため、単体では防水性がありません。必ずフライシートとセットで使用します。"
+      },
+      {
+        id: "pole",
+        name: "メインポール",
+        title: "メインポール（骨組み）",
+        role: "ドーム形状を支える骨格",
+        summary: "2本以上を対角線上に交差させてドーム型に立ち上げるためのしなやかなポールです。主にグラスファイバーやアルミ合金が使われます。",
+        tip: "接続部の差し込みが甘いと強風で折れる原因になります。ジョイントを奥まで確実に差し込んでから曲げて立ち上げましょう。"
+      },
+      {
+        id: "floor",
+        name: "フロア",
+        title: "フロア（床面シート）",
+        role: "地面からの湿気・冷気対策",
+        summary: "インナーテントの底面にあたる厚手で防水性の高いシートです。地面の湿気や小石から寝室を守ります。",
+        tip: "下に「グランドシート」を1枚敷くと、底面の汚れや穴あき・浸水を大幅に防げます（テント底面より少し小さいサイズが基本です）。"
+      },
+      {
+        id: "peg",
+        name: "ペグ",
+        title: "ペグ（固定用の杭）",
+        role: "テントを地面に固定",
+        summary: "テントの四隅やガイロープを地面に打ち込んで固定する杭です。自立するドーム型でも風で飛ばされないために必須です。",
+        tip: "付属の細いピンペグは硬い地面で曲がりやすいため、長さ20〜30cmの鍛造スチールペグを用意しておくとどんな地面でも安心です。"
+      },
+      {
+        id: "rope",
+        name: "ガイロープ",
+        title: "ガイロープ（張り綱）",
+        role: "耐風性アップ・外幕の張り調整",
+        summary: "フライシートの側面から斜め外側に引っ張ってペグで固定するロープです。横風による揺れやポールの破損を防ぎます。",
+        tip: "夜間につまずきやすいので、反射材入りのロープや目印をつけるとファミリーキャンプでも安全です。"
+      },
+      {
+        id: "vestibule",
+        name: "前室",
+        title: "前室（ぜんしつ）",
+        role: "靴や荷物を置く屋根付き空間",
+        summary: "インナーテントの出入り口とフライシートの間にできる屋根付きの空間です。靴の脱ぎ履きや夜間の荷物置き場として重宝します。",
+        tip: "奥行きが100cm前後あるモデルなら、家族全員分の靴やクーラーボックスを雨・夜露から守りながら保管できます。"
+      }
+    ];
+    const CRITERIA = [
+      {
+        title: "2. テントのサイズ（床面積・天井高）",
+        summary: "4人家族なら床幅270cm以上、天井高170cm前後あると着替えも快適。",
+        detail: "インナーテント（寝室）の広さに加え「天井の高さ」も重要です。高さ170〜180cmほどあると大人が中腰でも着替えやすく快適です。あわせてキャンプ場の区画サイズ（8m×8mなど）に収まる外寸かも確認しましょう。"
+      },
+      {
+        title: "3. 重量（持ち運びやすさ）",
+        summary: "オートキャンプなら8〜12kg前後が標準。駐車場から運ぶなら軽量モデルが安心。",
+        detail: "車をサイトに横付けできるオートキャンプなら10kg前後でも問題ありません。駐車場から荷物を運ぶ場合や徒歩・ツーリングでは、アルミ合金ポール採用の軽量モデル（ソロで2〜3kg、ファミリーで8kg台）が負担を減らせます。2ルームは20kg前後になるものが多いので、荷物用のカートがあると安心です。"
+      },
+      {
+        title: "4. 設営のしやすさ（アシスト機能）",
+        summary: "ポールと差し込み口の色分け仕様や、1人でも抜けにくいクリップ付きが初心者向け。",
+        detail: "初めての設営では「どのポールをどこに差すか」で迷いがちです。ポールとスリーブ（差し込み口）が同じ色で色分けされているモデルや、ポール端が抜けにくいアシストクリップ付きモデルを選ぶとスムーズに建てられます。"
+      },
+      {
+        title: "5. 耐水圧（雨への強さ）",
+        summary: "一般的な強い雨に耐えられる目安は耐水圧1,500mm〜2,000mm以上。",
+        detail: "数値が高すぎると通気性が下がり結露しやすくなるため、フライシートで1,500〜3,000mm程度が防水性と快適性のバランスに優れています。床面（フロア）も1,500mm以上あると地面からの浸水を防げます。"
+      },
+      {
+        title: "6. 通気性（メッシュパネル・換気口）",
+        summary: "前後の出入り口をメッシュにでき、天井付近に換気窓（ベンチレーター）があるモデルを。",
+        detail: "夏場の熱気や朝晩の結露を防ぐには空気の通り道が不可欠です。前後のドアがメッシュに切り替えられ、上部に換気口があるモデルなら虫を防ぎながら効率よく換気できます。"
+      },
+      {
+        title: "7. 前室の広さ（荷物置き・日よけスペース）",
+        summary: "奥行き100cm以上あると家族分の靴やクーラーボックスを雨・夜露から守れる。",
+        detail: "寝室の前に屋根付きの「前室」があると、夜間に外へ出しっぱなしにしたくない荷物を収納できます。入口パネルを別売りポールで跳ね上げ（キャノピー化）できるモデルなら、ちょっとした日よけスペースにもなります。"
+      },
+      {
+        title: "8. 使用する季節（3シーズンか冬対応か）",
+        summary: "春〜秋中心なら3シーズンモデルでOK。夏重視なら遮光モデルが快適。",
+        detail: "多くのドーム型テントは春・夏・秋の3シーズン向けです。夏場の日差しや朝日の眩しさを抑えたいなら遮光コーティングモデル、肌寒い時期も使うならインナーテントをフルクローズできるモデルが適しています。"
+      },
+      {
+        title: "9. 収納サイズ（車のトランク・自宅保管）",
+        summary: "ファミリー用でも長さ65〜75cm前後とコンパクト。車載スペースを事前確認。",
+        detail: "ドーム型テントは2ルームテントに比べて収納サイズがコンパクトなのが魅力です。それでも長さ70cm前後になるため、車のトランクの横幅や自宅の収納棚に無理なく収まるか事前にサイズを測っておくと安心です。"
+      }
+    ];
+    const FAQ_ITEMS = [
+      {
+        q: "ドーム型テントは初心者でも設営できる？",
+        shortA: "はい、テントの中で最も設営しやすい部類なので初心者でも安心です。",
+        detail: "2本のメインポールを交差させるだけで自立するため、構造を直感的に理解しやすいのが特徴です。初めてキャンプ場へ行く前に、自宅の庭や近くの公園で一度試し張りをしておくと、当日は15〜20分ほどでスムーズに設営できます。"
+      },
+      {
+        q: "何人用のテントを選べばいい？",
+        shortA: "「実際に寝る人数 ＋ 1〜2人用」の表記サイズを選ぶのが目安です。",
+        detail: "たとえば大人2人・子ども2人の4人家族なら「4〜5人用」や「5人用」と表記されたモデル（床幅270〜300cm）が快適です。着替えバッグや寝袋のスペースを確保でき、お子様が成長しても買い替えずに長く使えます。"
+      },
+      {
+        q: "ドーム型テントにタープは必要？",
+        shortA: "日中の日差しや雨を避けて食事をするなら、タープの併用がおすすめです。",
+        detail: "ドーム型テントは主に「寝室」としての役割を担うため、テントの中にテーブルや椅子を置いて過ごすスペースは限られます。タープを張ることで開放的なリビング空間が生まれ、夏の日差しや急な小雨でも快適に食事ができます。"
+      },
+      {
+        q: "雨の日でも使用できる？",
+        shortA: "フライシート付き（耐水圧1,500mm以上）のモデルなら通常の雨でも使用可能です。",
+        detail: "アウトドアメーカーのドームテントは防水加工（シームシール処理など）が施されています。雨天時は地面からの浸水を防ぐため、テントの底より少し小さい「グランドシート」を下に敷き、ガイロープをしっかり張ってフライシートとインナーテントが触れないようにするのがコツです。"
+      },
+      {
+        q: "冬キャンプでも使える？",
+        shortA: "使用自体は可能ですが、防寒対策（厚手マットや冬用寝袋）が必須になります。",
+        detail: "多くのドームテントは裾に隙間風を防ぐ「スカート」が付いていない3シーズン設計のため、真冬は冷気が入りやすくなります。初心者が冬キャンプに挑戦する場合は、まず電源付きサイトで電気毛布を使ったり、地面からの底冷えを遮断する断熱マットを重ねたりする工夫が必要です。"
+      },
+      {
+        q: "2ルームテントとの違いは？",
+        shortA: "ドーム型は「寝室のみ（軽量・設営が簡単）」、2ルームは「寝室＋リビング一体型」です。",
+        detail: "ドーム型テントはコンパクトで設営が早く、価格も手頃なため最初のテントに最適です。一方、2ルームテントはタープを張らなくても広い前室リビングで過ごせる反面、重く（このページの2ルームは約20〜28kg）設営面積も広くなります。まずはドーム型＋タープから始めて、スタイルに合わせてステップアップするキャンパーも多くいます。"
+      }
+    ];
+    const GEAR = [
+      {
+        name: "2ルームテント",
+        sub: "リビング＋寝室一体"
+      },
+      {
+        name: "トンネル型テント",
+        sub: "開放感と広い居住空間"
+      },
+      {
+        name: "ワンポールテント（ティピー型）",
+        sub: "おしゃれ・設営スピーディ"
+      },
+      {
+        name: "ランタン",
+        sub: "LED・オイル・ガスの違い"
+      },
+      {
+        name: "クーラーボックス",
+        sub: "ハードとソフトの保冷力"
+      },
+      {
+        name: "焚き火台",
+        sub: "調理・鑑賞のスタイル別"
+      },
+      {
+        name: "タープ",
+        sub: "日陰と雨よけリビング"
+      }
+    ];
+    const CAPACITY = [
+      { tab: "1人", label: "定員2人用（寝室の幅 約120〜150cm）", desc: "1人用は寝袋と荷物でいっぱいになりがちです。2人用なら、ザックや着替えを室内に置いて眠れます。" },
+      { tab: "2人", label: "定員3〜4人用（寝室の幅 約200〜220cm）", desc: "マットを2枚並べて、足元や横に荷物を置ける余裕があります。" },
+      { tab: "3人家族", label: "定員4〜5人用（寝室の幅 約265〜270cm）", desc: "大人2人と子ども1人の場合です。着替えや寝袋を広げても窮屈になりません。" },
+      { tab: "4〜5人家族", label: "定員5〜6人用、または幅270〜300cmの4〜5人用", desc: "大人2人と子ども2〜3人の場合です。着替えのバッグを室内に置いても、全員が横になれます。" }
+    ];
+
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const yen = (s) => `<span class="num">${s}</span>`;
+    const setActive = (btns, on) => btns.forEach((b) => { b.classList.toggle("is-active", b === on); b.setAttribute("aria-pressed", b === on); });
+    /* 口コミ末尾の（出典）を小さく表示 */
+    const voice = (s) => s.replace(/（([^（）]*)）。?$/, "。<small>$1</small>").replace("。。", "。");
+
+    /* 8m×8m の区画に対する広さの図（公式寸法から作図） */
+    function planSvg(t) {
+      if (!t.outer) return "";
+      const [L, W] = t.outer, x0 = 40 + (800 - L) / 2, y0 = 60 + (410 - W) / 2, cy = y0 + W / 2;
+      let bed = "", living = `<text x="${x0 + L / 2}" y="${cy + 8}" text-anchor="middle" class="pl-b">リビング＋寝室</text>`;
+      if (t.inner) {
+        const [bw, bd] = t.inner, bx = x0 + L - bd - 14, by = cy - bw / 2, step = bw / 4;
+        const people = [0, 1, 2, 3].map((i) => {
+          const py = by + step * (i + .5), px = bx + (bd - 170) / 2;
+          return `<circle cx="${px + 156}" cy="${py}" r="13" fill="#d93829"/><rect x="${px}" y="${py - 20}" width="136" height="40" rx="18" fill="#d93829" opacity=".72"/>`;
+        }).join("");
+        bed = `<rect x="${bx}" y="${by}" width="${bd}" height="${bw}" fill="#fff" stroke="#d93829" stroke-width="2.5"/>${people}`;
+        living = `<text x="${(x0 + bx) / 2}" y="${cy - 4}" text-anchor="middle" class="pl-b">リビング</text><text x="${(x0 + bx) / 2}" y="${cy + 34}" text-anchor="middle" class="pl-s">奥行 約${((L - bd) / 100).toFixed(1)}m</text>`;
+      }
+      return `<svg viewBox="30 0 820 560" width="100%" role="img" aria-label="${t.name}の設営サイズは長さ${L}cm、幅${W}cm。幅8mの区画と比べた図">
+        <style>.pl-b{font:700 26px "Noto Sans JP",sans-serif;fill:#2d5a3f}.pl-s{font:500 22px "Noto Sans JP",sans-serif;fill:#57544e}@media(max-width:640px){.pl-b{font-size:34px}.pl-s{font-size:30px}}</style>
+        <rect x="40" y="42" width="800" height="512" fill="#f5f5f4"/>
+        <text x="40" y="28" class="pl-s">区画の幅 8m</text>
+        <rect x="${x0}" y="${y0}" width="${L}" height="${W}" rx="26" fill="#dbe9e0" stroke="#2d5a3f" stroke-width="3"/>
+        ${bed}${living}
+        <path d="M${x0} ${y0 + W + 24}H${x0 + L}M${x0} ${y0 + W + 16}v16M${x0 + L} ${y0 + W + 16}v16" stroke="#57544e" stroke-width="2"/>
+        <text x="${x0 + L / 2}" y="${y0 + W + 56}" text-anchor="middle" class="pl-s">長さ ${(L / 100).toFixed(1)}m × 幅 ${(W / 100).toFixed(2).replace(/0$/, "")}m</text>
+      </svg>`;
+    }
+
+    const perPerson = (t) => t.inner ? Math.round(t.inner[0] / 4) : null;
+
+    function specHtml(t) {
+      const item = (k, v, n) => `<div><dt>${k}</dt><dd><span class="big">${v}</span>${n ? `<small>${n}</small>` : ""}</dd></div>`;
+      return `<dl class="spec">
+        ${item("価格の目安", t.price, t.priceNote)}
+        ${item("寝室（幅×奥行）", t.inner ? `${t.inner[0]}×${t.inner[1]}cm` : "確認できず", t.inner ? `4人で寝ると1人約${perPerson(t)}cm${t.innerNote ? `。${t.innerNote}` : ""}` : "公式ページに記載が見つかりませんでした")}
+        ${item("重さ", t.kg, t.kgNote)}
+        ${item("天井の高さ", t.height ? `${t.height}cm` : "確認できず", t.height ? (t.height >= 190 ? "大人が立って動ける高さ" : "中では腰をかがめて動く高さ") : "")}
+        ${item("設営サイズ", t.outer ? `${t.outer[0]}×${t.outer[1]}cm` : "確認できず", t.outer ? "ロープを張る分も必要です" : "")}
+        ${item("雨への強さ（耐水圧）", t.water, "目安は1,500〜2,000mm以上")}
+        ${item("定員", t.capacity)}
+        ${item("しまうサイズ", t.pack)}
+      </dl>`;
+    }
+
+    function tentHtml(t, i) {
+      const plan = planSvg(t);
+      const planFig = plan ? `<figure class="visual">${plan}<figcaption>公式の寸法をもとに描いた、上から見た広さの図です。${t.inner ? "寝室には大人4人を並べました。寝室の位置は目安です。" : "寝室の寸法は確認できていません。"}</figcaption></figure>` : "";
+      const photo = t.photo ? `<figure class="visual"><img class="photo" src="${t.photo}" alt="${t.maker} ${t.photoNote ? "のテント" : t.name}" loading="lazy" />${t.photoNote ? `<figcaption>${t.photoNote}</figcaption>` : ""}</figure>` : "";
+      return `<article class="tent ${i < 3 ? "top3" : ""}" id="tent-${t.id}">
+        <header class="tent-head">
+          <span class="rank">${i + 1}<small>位</small></span>
+          <div><p class="maker">${t.maker}・${t.type}</p><h3>${t.name}</h3></div>
+        </header>
+        <p class="tagline">${t.tagline}</p>
+        <p class="bestfor"><b>向いている人</b>${t.bestFor}</p>
+        ${photo || planFig}
+        <h4>どんなテント？</h4>
+        <p>${t.about}</p>
+        <dl class="feat">${t.features.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+        <p class="src">参考：<a href="${t.officialUrl}" target="_blank" rel="noopener noreferrer">${t.maker.replace(/（.*/, "")} 公式の商品ページ</a>${t.officialNote ? `（${t.officialNote}）` : ""}</p>
+        <h4>広さと重さ</h4>
+        ${photo && planFig ? `<div class="size">${planFig}${specHtml(t)}</div>` : specHtml(t)}
+        <h4>使った人の声</h4>
+        <div class="cols">
+          <div class="good"><h5>よかったところ</h5><ul>${t.pros.map((s) => `<li>${voice(s)}</li>`).join("")}</ul></div>
+          <div class="bad"><h5>気になったところ</h5><ul>${t.cons.map((s) => `<li>${voice(s)}</li>`).join("")}</ul></div>
+        </div>
+        <p class="caution"><b>買う前に確認</b>${t.caution}</p>
+        <div class="cta">
+          <a class="btn main" href="${t.officialUrl}" target="_blank" rel="noopener noreferrer">公式ページで写真と在庫を見る</a>
+          <a class="btn" href="${t.amazonUrl}" target="_blank" rel="noopener noreferrer">Amazonで探す</a>
+          <a class="btn" href="${t.rakutenUrl}" target="_blank" rel="noopener noreferrer">楽天市場で探す</a>
+        </div>
+      </article>`;
+    }
+
+    function initTents() {
+      $("#tents").innerHTML = TENTS.map(tentHtml).join("");
+      $("#cmpBody").innerHTML = TENTS.map((t, i) => `<tr>
+        <th scope="row"><a href="#tent-${t.id}"><span class="rk">${i + 1}</span><span><span class="nm">${t.name}</span><small>${t.maker.replace(/（.*/, "")}</small></span></a></th>
+        <td>${t.bestFor}</td><td>${yen(t.price)}</td>
+        <td>${t.inner ? yen(`${t.inner[0]}×${t.inner[1]}cm`) : "—"}</td><td>${t.inner ? yen(`約${perPerson(t)}cm`) : "—"}</td>
+        <td>${yen(t.kg)}</td><td>${t.outer ? yen(`${(t.outer[0] / 100).toFixed(1)}×${(t.outer[1] / 100).toFixed(1)}m`) : "—"}</td></tr>`).join("");
+
+      const state = { season: "all", people: "all" };
+      const apply = () => {
+        let n = 0;
+        TENTS.forEach((t) => {
+          const ok = (state.season === "all" || t.seasons.includes(state.season)) && (state.people === "all" || t.peopleTags.includes(state.people));
+          $(`#tent-${t.id}`).hidden = !ok;
+          if (ok) n++;
+        });
+        $("#count").innerHTML = `<strong>${n}</strong> 張りを表示中`;
+        $("#empty").hidden = n > 0;
+        $("#reset").hidden = state.season === "all" && state.people === "all";
+      };
+      const groups = $$("[data-filter]");
+      const pick = (g, v) => { state[g.dataset.filter] = v; setActive($$("button", g), $(`[data-value="${v}"]`, g)); };
+      const reset = () => { groups.forEach((g) => pick(g, "all")); apply(); };
+      groups.forEach((g) => { pick(g, "all"); g.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { pick(g, b.dataset.value); apply(); } }); });
+      $("#reset").addEventListener("click", () => { reset(); $("[data-value]").focus({ preventScroll: true }); });
+      /* 絞り込みで隠れている商品へ移動するときは、先に条件を戻す */
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href^="#tent-"]');
+        if (a && $(a.getAttribute("href")).hidden) reset();
+      });
+      apply();
+    }
+
+    function initGuides() {
+      const tabs = $("#partTabs"), spots = $$(".part-hotspot");
+      tabs.innerHTML = DOME_PARTS.map((p, i) => `<button type="button" data-part="${p.id}">${i + 1}. ${p.name}</button>`).join("");
+      const show = (id) => {
+        const p = DOME_PARTS.find((x) => x.id === id);
+        $("#partRole").textContent = p.role; $("#partName").textContent = p.title;
+        $("#partSummary").textContent = p.summary; $("#partTip").textContent = `ポイント：${p.tip}`;
+        setActive($$("button", tabs), $(`[data-part="${id}"]`, tabs));
+        spots.forEach((g) => $$("circle", g).pop().setAttribute("fill", g.dataset.part === id ? "#d93829" : "#1f1f1e"));
+      };
+      tabs.addEventListener("click", (e) => e.target.dataset.part && show(e.target.dataset.part));
+      spots.forEach((g) => {
+        g.addEventListener("click", () => show(g.dataset.part));
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(g.dataset.part); } });
+      });
+      show("fly");
+
+      const cap = $("#capTabs");
+      cap.innerHTML = CAPACITY.map((c, i) => `<button type="button" data-i="${i}">${c.tab}</button>`).join("");
+      const showCap = (i) => { $("#capLabel").textContent = CAPACITY[i].label; $("#capDesc").textContent = CAPACITY[i].desc; setActive($$("button", cap), $$("button", cap)[i]); };
+      cap.addEventListener("click", (e) => e.target.dataset.i && showCap(+e.target.dataset.i));
+      showCap(3);
+
+      $("#criteria").innerHTML = CRITERIA.map((c) => `<div><h3>${c.title}</h3><p class="pt">${c.summary}</p><p>${c.detail}</p></div>`).join("");
+      $("#faq").innerHTML = FAQ_ITEMS.map((f) => `<details class="topic"><summary><span class="no">Q</span><span><span class="t">${f.q}</span></span></summary><div class="topic-body"><p><strong>${f.shortA}</strong></p><p style="margin-top:8px;">${f.detail}</p></div></details>`).join("");
+      $("#gear").innerHTML = GEAR.map((g) => `<div><b>${g.name}</b><span>${g.sub}</span></div>`).join("");
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("[data-close]")) return;
+        const d = e.target.closest("details");
+        d.open = false; d.scrollIntoView({ block: "nearest" }); $("summary", d).focus({ preventScroll: true });
+      });
+    }
+
+    function initToc() {
+      const items = [["sec-guides", "選ぶ前に知っておきたいこと"], ["sec-compare", "10張りの比較表"], ["sec-recommend", "おすすめ10選"], ...TENTS.map((t, i) => [`tent-${t.id}`, `${i + 1}位 ${t.name.replace(/（.*/, "")}`, 1]), ["sec-faq", "よくある質問"]];
+      $$("[data-toc]").forEach((n) => { n.innerHTML = items.map(([id, l, sub]) => `<a href="#${id}"${sub ? ' class="sub"' : ""}>${l}</a>`).join(""); });
+      const mark = () => {
+        let cur = "";
+        items.forEach(([id]) => { const el = document.getElementById(id); if (!el.hidden && el.getBoundingClientRect().top < innerHeight * .35) cur = id; });
+        $$("[data-toc] a").forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${cur}`));
+      };
+      let tick = false;
+      addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { mark(); tick = false; }); } }, { passive: true });
+      mark();
+      const d = $("#drawer"), b = $("#backdrop"), o = $("#tocOpen");
+      const open = (v) => { d.classList.toggle("is-open", v); b.classList.toggle("is-open", v); o.setAttribute("aria-expanded", v); (v ? $("#tocClose") : o).focus({ preventScroll: true }); };
+      o.addEventListener("click", () => open(true)); $("#tocClose").addEventListener("click", () => open(false)); b.addEventListener("click", () => open(false));
+      d.addEventListener("click", (e) => e.target.closest("a") && open(false));
+      addEventListener("keydown", (e) => e.key === "Escape" && d.classList.contains("is-open") && open(false));
+    }
+
+    initTents(); initGuides(); initToc();
+  </script>
+</body>
+</html>
