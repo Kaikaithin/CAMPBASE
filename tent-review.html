@@ -172,9 +172,8 @@
     .break { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; margin-bottom: 32px; }
     .visual .photo { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
     .visual figcaption { font-size: .8125rem; color: var(--text-sub); margin-top: 8px; line-height: 1.7; }
-    /* 商品内の区切り：背景色の切り替わりで「どこからどこまで」を示す */
+    /* 商品内の区切り：背景は白のまま、見出しの線と余白で示す */
     .part { padding: 28px 16px 32px; margin: 0 -16px; }
-    .part.tint { background: var(--bg-soft); }
     .visual + .part, .bestfor + .part { margin-top: 32px; }
     .tent h4 { font-size: 1.1875rem; font-weight: 800; line-height: 1.5; margin: 0 0 18px; padding: 0 0 10px 14px; border-bottom: 1px solid #cfcac0; position: relative; }
     .tent h4::before { content: ""; position: absolute; left: 0; top: .22em; height: 1.1em; width: 5px; background: var(--brand-red); }
@@ -188,15 +187,13 @@
     .spec dt { font-size: .8125rem; color: var(--text-sub); line-height: 1.5; }
     .spec .big { font-family: var(--en); font-weight: 800; font-size: 1.125rem; line-height: 1.45; }
     .spec small { display: block; font-size: .75rem; color: var(--text-sub); line-height: 1.6; }
-    .cols { display: grid; gap: 24px; }
-    .cols h5 { display: inline-block; margin: 0 0 12px; padding: 4px 14px; border-radius: 999px; font-size: .875rem; font-weight: 700; color: #fff; }
-    .good h5 { background: var(--accent-green); }
-    .bad h5 { background: #a34f04; }
-    .cols li { position: relative; padding-left: 22px; font-size: .9375rem; line-height: 1.75; }
+    .cols { display: grid; gap: 28px; }
+    .cols h5 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
+    .good h5 { color: var(--accent-green); }
+    .bad h5 { color: #a34f04; }
+    .cols li { position: relative; padding-left: 1em; font-size: .9375rem; line-height: 1.75; }
     .cols li + li { margin-top: 10px; }
-    .cols li::before { position: absolute; left: 0; top: 0; font-family: var(--en); font-weight: 800; }
-    .good li::before { content: "＋"; color: var(--accent-green); }
-    .bad li::before { content: "−"; color: #a34f04; }
+    .cols li::before { content: "・"; position: absolute; left: 0; top: 0; }
     .cols li small { font-size: .75rem; color: var(--text-sub); }
     .caution { background: #fffaf0; padding: 16px 18px; border-radius: 12px; margin-top: 32px; font-size: .9375rem; line-height: 1.75; }
     .caution b { display: block; color: #a34f04; }
@@ -227,7 +224,6 @@
       .tent h3 { font-size: 1.75rem; }
       .tagline { font-size: 1.25rem; }
       .part { padding: 32px 32px 36px; margin: 0; }
-      .part.tint { border-radius: 12px; }
       .tent h4 { font-size: 1.25rem; }
       .feat { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
       .spec { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1234,7 +1230,7 @@
         <p class="tagline">${t.tagline}</p>
         <p class="bestfor"><b>向いている人</b>${t.bestFor}</p>
         ${photo || planFig}
-        <section class="part tint"><h4>どんなテント？</h4>
+        <section class="part"><h4>どんなテント？</h4>
         <p>${t.about}</p>
         <dl class="feat">${t.features.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
         <p class="src">参考：<a href="${t.officialUrl}" target="_blank" rel="noopener noreferrer">${t.maker.replace(/（.*/, "")} 公式の商品ページ</a>${t.officialNote ? `（${t.officialNote}）` : ""}</p>
@@ -1242,7 +1238,7 @@
         <section class="part"><h4>広さと重さ</h4>
         ${photo && planFig ? `<div class="size">${planFig}${specHtml(t)}</div>` : specHtml(t)}
         </section>
-        <section class="part tint"><h4>使った人の声</h4>
+        <section class="part"><h4>使った人の声</h4>
         <div class="cols">
           <div class="good"><h5>よかったところ</h5><ul>${t.pros.map((s) => `<li>${voice(s)}</li>`).join("")}</ul></div>
           <div class="bad"><h5>気になったところ</h5><ul>${t.cons.map((s) => `<li>${voice(s)}</li>`).join("")}</ul></div>
