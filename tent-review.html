@@ -150,11 +150,23 @@
     tbody th { font-weight: 700; }
     td small, th small { display: block; font-size: .75rem; font-weight: 400; color: var(--text-sub); }
     .hint { font-size: .8125rem; color: var(--text-sub); text-align: right; margin-bottom: 6px; }
-    .cmp table { min-width: 940px; }
-    .cmp th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; width: 204px; min-width: 204px; }
-    .cmp tbody th a { text-decoration: none; display: grid; grid-template-columns: 30px 1fr; min-height: 44px; }
+    .cmp table { min-width: 760px; font-size: .8125rem; line-height: 1.5; }
+    .cmp th, .cmp td { padding: 9px 12px 9px 0; }
+    .cmp thead th { font-size: .75rem; padding-top: 7px; padding-bottom: 7px; }
+    .cmp th small { font-size: .6875rem; }
+    .cmp th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; width: 224px; min-width: 224px; }
+    .cmp tbody th a { text-decoration: none; display: grid; grid-template-columns: 20px 48px minmax(0, 1fr); column-gap: 8px; align-items: center; min-height: 48px; }
+    /* 比較表の写真枠。写真がないときはテントの線画を出す */
+    .cmp .thumb { width: 48px; height: 48px; border-radius: 6px; overflow: hidden; background: var(--bg-soft); display: grid; place-items: center; }
+    .cmp .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cmp .thumb svg { width: 26px; height: 26px; fill: none; stroke: #a8a398; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+    @media (max-width: 767px) {
+      .cmp th:first-child { width: 196px; min-width: 196px; }
+      .cmp tbody th a { grid-template-columns: 18px 40px minmax(0, 1fr); column-gap: 6px; }
+      .cmp .thumb { width: 40px; height: 40px; }
+    }
     .cmp tbody th a:hover .nm { color: var(--brand-red); }
-    .cmp .rk { font-family: var(--en); font-weight: 800; font-size: 1.0625rem; line-height: 1.4; }
+    .cmp .rk { font-family: var(--en); font-weight: 800; font-size: .9375rem; line-height: 1.4; }
     .cmp .nm { text-decoration: underline; text-decoration-color: var(--border-line); text-underline-offset: 4px; transition: color .2s; }
     .num { font-family: var(--en); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
@@ -194,10 +206,12 @@
     .feat dt { font-weight: 700; line-height: 1.6; }
     .feat dd { font-size: .9375rem; color: var(--text-sub); }
     .src { margin-top: 14px; font-size: .8125rem; color: var(--text-sub); }
-    .spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
-    .spec dt { font-size: .8125rem; color: var(--text-sub); line-height: 1.5; }
+    .spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+    /* 項目ごとに下線を引き、列の間は余白で分ける */
+    .spec > div { padding-bottom: 14px; border-bottom: 1px solid #cfcac0; }
+    .spec dt { font-size: .8125rem; font-weight: 700; color: var(--accent-green); line-height: 1.5; margin-bottom: 4px; }
     .spec .big { font-family: var(--en); font-weight: 800; font-size: 1.125rem; line-height: 1.45; }
-    .spec small { display: block; font-size: .75rem; color: var(--text-sub); line-height: 1.6; }
+    .spec small { display: block; margin-top: 2px; font-size: .75rem; color: var(--text-sub); line-height: 1.6; }
     .cols { display: grid; gap: 16px; }
     .cols > div { padding: 20px 22px; border-radius: 12px; background: var(--voice); }
     .cols h5 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
@@ -670,7 +684,7 @@
               <tbody id="cmpBody"></tbody>
             </table>
           </div>
-          <p class="note" style="margin-top:12px;">「4人で寝る幅」は、公式の寝室幅を4で割った1人分の幅です。<mark>60cmを大きく超えるほど、荷物や寝返りに余裕があります</mark>。「—」は公式ページで数字を確認できなかった項目です。価格と仕様は2026年12月に調べたもので、変わることがあります。</p>
+          <p class="note" style="margin-top:12px;">「4人で寝る幅」は、公式の寝室幅を4で割った1人分の幅です。<mark>60cmを大きく超えるほど、荷物や寝返りに余裕があります</mark>。「—」は公式ページで数字を確認できなかった項目です。価格と仕様は2026年12月に調べたもので、変わることがあります。写真は、同じシリーズの別モデルの場合があります。</p>
         </section>
 
         <section class="sec step" id="sec-recommend">
@@ -730,7 +744,8 @@
            ページ上部の広告表記も自動で出る。スクリプトを使うタイプのコードは動かない
        ・文章の中を ==強調したい文== のように囲むと、マーカーが引かれる（説明・声・確認欄）
        ・photo … 自分で用意した実物写真のパス。affiliate が優先
-       ・どちらも空なら、商品名の下に寸法の図を表示。寸法も不明なら、形のイメージ図を表示
+       ・thumb … 比較表の順位と名前の間に出す小さな写真のパス（正方形に切り抜き）。空なら photo、それも空なら線画を表示
+       ・affiliate と photo がどちらも空なら、商品名の下に寸法の図を表示。寸法も不明なら、形のイメージ図を表示
     ========================================================= */
     const TENTS = [
       {
@@ -741,6 +756,7 @@
         seasons: ["winter", "rain"],
         peopleTags: ["mid", "large"],
         affiliate: "",
+        thumb: "",
         photo: "",
         photoNote: "",
         bestFor: "予算を抑えて、広い2ルームを選びたい家族",
@@ -788,6 +804,7 @@
           "large"
         ],
         affiliate: "",
+        thumb: "",
         photo: "image/tent-guide/shape-tunnel.jpg",
         photoNote: "写真はDODのトンネル型テントです。サイズや年式が3Mと異なる場合があります。",
         bestFor: "季節を問わず行きたい4〜5人家族",
@@ -835,6 +852,7 @@
           "mid"
         ],
         affiliate: "",
+        thumb: "",
         photo: "image/tent-guide/coleman-toughscreen.jpg",
         photoNote: "写真は同じシリーズの「エアー／MDX+」です。",
         bestFor: "小さな子どもと、夏に出かける家族",
@@ -884,6 +902,7 @@
           "mid"
         ],
         affiliate: "",
+        thumb: "",
         photo: "",
         photoNote: "",
         bestFor: "雨の日も出かけたい3〜4人家族",
@@ -931,6 +950,7 @@
           "large"
         ],
         affiliate: "",
+        thumb: "",
         photo: "",
         photoNote: "",
         bestFor: "冬も行く、長く使いたい4〜5人家族",
@@ -972,6 +992,7 @@
         seasons: [],
         peopleTags: ["small", "mid"],
         affiliate: "",
+        thumb: "",
         photo: "image/tent-guide/snowpeak-tent.jpg",
         photoNote: "",
         bestFor: "大人2人と小さな子どもの、最初の1張り",
@@ -1015,6 +1036,7 @@
           "large"
         ],
         affiliate: "",
+        thumb: "",
         photo: "",
         photoNote: "",
         bestFor: "タープまで一度にそろえたい4〜5人家族",
@@ -1054,6 +1076,7 @@
         ],
         peopleTags: ["small", "mid"],
         affiliate: "",
+        thumb: "",
         photo: "",
         photoNote: "",
         bestFor: "1人で設営することが多い家庭",
@@ -1097,6 +1120,7 @@
         ],
         peopleTags: ["mid", "large"],
         affiliate: "",
+        thumb: "",
         photo: "",
         photoNote: "",
         bestFor: "設営の力仕事を減らしたい家族",
@@ -1148,6 +1172,7 @@
           "large"
         ],
         affiliate: "",
+        thumb: "",
         photo: "",
         photoNote: "",
         bestFor: "広さを最優先する4〜5人家族",
@@ -1461,7 +1486,7 @@
       $("#tents").innerHTML = TENTS.map(tentHtml).join("");
       $("#adNote").hidden = !TENTS.some((t) => t.affiliate);
       $("#cmpBody").innerHTML = TENTS.map((t, i) => `<tr>
-        <th scope="row"><a href="#tent-${t.id}"><span class="rk">${i + 1}</span><span><span class="nm">${t.name}</span><small>${t.maker.replace(/（.*/, "")}</small></span></a></th>
+        <th scope="row"><a href="#tent-${t.id}"><span class="rk">${i + 1}</span><span class="thumb">${t.thumb || t.photo ? `<img src="${t.thumb || t.photo}" alt="" />` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 2.5 19h19zM12 11l-4 8M12 11l4 8"/></svg>`}</span><span><span class="nm">${t.name}</span><small>${t.maker.replace(/（.*/, "")}</small></span></a></th>
         <td>${t.bestFor}</td><td>${yen(t.price)}</td>
         <td>${t.inner ? yen(`${t.inner[0]}×${t.inner[1]}cm`) : "—"}</td><td>${t.inner ? yen(`約${perPerson(t)}cm`) : "—"}</td>
         <td>${yen(t.kg)}</td><td>${t.outer ? yen(`${(t.outer[0] / 100).toFixed(1)}×${(t.outer[1] / 100).toFixed(1)}m`) : "—"}</td></tr>`).join("");
