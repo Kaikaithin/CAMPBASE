@@ -1817,12 +1817,49 @@
       `;
     }
 
+    // 新しいタブで開くリンクの目印
+    const NEW_TAB_ICON = `<svg class="new-tab" viewBox="0 0 20 20" role="img" aria-label="（新しいタブで開きます）"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></svg>`;
+
     // テントの説明を読んだあとに進む、おすすめ10選へのボタン
     const TENT_REVIEW_LINK = `
           <div class="tent-next">
             <p>広さ、重さ、価格を、10張り同じ項目で比べられます。</p>
-            <a href="tent-review.html" class="btn main">おすすめテント10選を見る</a>
+            <a href="tent-review.html" class="btn main" target="_blank" rel="noopener">おすすめテント10選を見る${NEW_TAB_ICON}</a>
           </div>`;
+
+    // 用品の一覧の下に置く、テント10選への入口。幕のすきまから灯りがもれ、触れると開いて中の家族が見える
+    const TENT_DOOR = `
+            <a href="tent-review.html" class="tent-door" target="_blank" rel="noopener">
+              <span class="tent-door-text">
+                <span class="tent-door-title">うちの家族には、<br />どのテント？</span>
+                <span class="tent-door-sub">広さ、重さ、価格をそろえて、10張りを比べました。</span>
+                <span class="btn main">テント10選をのぞいてみる${NEW_TAB_ICON}</span>
+              </span>
+              <svg class="tent-door-art" viewBox="0 0 400 230" aria-hidden="true">
+                <defs>
+                  <radialGradient id="doorGlow"><stop stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="doorRoom" x2="0" y2="1"><stop stop-color="#fff0c2"/><stop offset="1" stop-color="#f6b45a"/></linearGradient>
+                  <clipPath id="doorHole"><path d="M118 206C124 134 158 74 200 74s76 60 82 132z"/></clipPath>
+                </defs>
+                <ellipse class="door-glow" cx="200" cy="196" rx="190" ry="60" fill="url(#doorGlow)"/>
+                <path stroke="#f3e3c8" stroke-width="1.6" opacity=".7" d="M66 118 14 208M334 118l52 90"/>
+                <path fill="#2d5a3f" d="M34 206C52 100 124 36 200 36s148 64 166 170z"/>
+                <path fill="#3d7353" d="M200 36c-34 14-82 74-92 170H34C52 100 124 36 200 36z"/>
+                <path fill="none" stroke="#1c3b29" stroke-width="3" stroke-linecap="round" d="M200 36C156 48 116 108 108 206M200 36c44 12 84 72 92 170"/>
+                <path fill="url(#doorRoom)" d="M118 206C124 134 158 74 200 74s76 60 82 132z"/>
+                <g clip-path="url(#doorHole)">
+                  <path stroke="#8a5a24" stroke-width="1.5" d="M200 74v20"/><rect x="194" y="94" width="12" height="15" rx="3" fill="#fffbe8" stroke="#8a5a24" stroke-width="1.5"/>
+                  <g fill="#6d431c">
+                    <circle cx="160" cy="142" r="12"/><path d="M138 206c0-32 8-48 22-48s22 16 22 48z"/>
+                    <circle cx="241" cy="146" r="11.5"/><path d="M220 206c0-30 8-45 21-45s21 15 21 45z"/>
+                    <circle cx="190" cy="168" r="9"/><path d="M174 206c0-18 6-27 16-27s16 9 16 27z"/>
+                    <circle cx="215" cy="176" r="8"/><path d="M202 206c0-14 5-21 13-21s13 7 13 21z"/>
+                  </g>
+                  <path class="door-flap is-l" fill="#4b8562" d="M200 70C150 70 120 134 114 210h86z"/>
+                  <path class="door-flap is-r" fill="#417957" d="M200 70c50 0 80 64 86 140h-86z"/>
+                </g>
+              </svg>
+            </a>`;
 
     function renderTentTypesGuideHtml() {
       const tentTypes = [
@@ -2533,12 +2570,24 @@
                 )
                 .join("")}
             </div>
+            ${step.id === "step-2" ? TENT_DOOR : ""}
             ${renderVoicesHtml(step.id)}
           </section>
         `;
       }).join("");
 
       initAgePrepWidget();
+
+      // 指で操作する画面では、入口が見えたときに一度だけ幕を開ける
+      const door = root.querySelector(".tent-door");
+      if (door && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(([en]) => {
+          if (!en.isIntersecting) return;
+          door.classList.add("is-seen");
+          io.disconnect();
+        }, { threshold: 0.85 });
+        io.observe(door);
+      }
     }
 
     function renderSafetyGuidelines() {

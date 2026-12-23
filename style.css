@@ -73,6 +73,35 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn.main:hover { background: var(--brand-red-dark); }
 .tent-next { margin-top: 32px; }
 .tent-next p { margin-bottom: 10px; }
+.new-tab { flex: none; width: 17px; height: 17px; margin-left: 9px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* テント10選への入口：夕暮れのテント。幕が開くと中の家族が見える */
+.tent-door { position: relative; display: block; margin-top: 32px; padding: 28px 20px 0; border-radius: 12px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(#20364b 0, #34476a 48%, #7d5a78 72%, #e08a5f 92%); transition: transform .15s; }
+.tent-door::after { content: ""; position: absolute; inset: auto 0 0; height: 30px; background: #22392c; }
+.tent-door-text { position: relative; z-index: 2; display: block; }
+.tent-door-title { display: block; font-size: 1.625rem; font-weight: 800; line-height: 1.4; }
+.tent-door .btn.main { white-space: nowrap; padding-inline: 20px; }
+.tent-door-sub { display: block; word-break: auto-phrase; margin: 8px 0 18px; font-size: .9375rem; line-height: 1.7; }
+.tent-door-art { position: relative; z-index: 1; width: 100%; max-width: 360px; margin: 6px auto 0; overflow: visible; }
+.door-flap { transform-box: fill-box; transition: transform .8s cubic-bezier(.3, .8, .3, 1); }
+.door-flap.is-l { transform-origin: 0 100%; transform: scaleX(.9); }
+.door-flap.is-r { transform-origin: 100% 100%; transform: scaleX(.9); }
+.door-glow { opacity: .45; transition: opacity .8s; }
+.tent-door:is(:hover, :focus-visible) .door-flap { transform: scaleX(.16); }
+.tent-door:is(:hover, :focus-visible) .door-glow { opacity: 1; }
+.tent-door:hover .btn.main { background: var(--brand-red-dark); }
+.tent-door:active { transform: scale(.985); }
+@media (hover: none) {
+  .tent-door.is-seen .door-flap { transform: scaleX(.16); transition-delay: .35s; }
+  .tent-door.is-seen .door-glow { opacity: 1; transition-delay: .35s; }
+}
+@media (min-width: 768px) {
+  .tent-door { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); column-gap: 16px; align-items: center; padding: 20px 28px 0 36px; }
+  .tent-door-text { padding: 12px 0 44px; }
+  .tent-door-title { font-size: clamp(1.625rem, 2.6vw, 2rem); }
+  .tent-door-art { align-self: end; justify-self: end; max-width: 400px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .tent-door, .door-flap, .door-glow { transition: none; } }
 
 /* 印刷用シートのダウンロード */
 .sheet-dl { margin-top: 16px; padding: 16px; background: var(--voice); border-radius: 12px; }
