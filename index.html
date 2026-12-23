@@ -4,141 +4,151 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>何をどのように準備したらいいの？　ファミリーキャンプ 完全ガイド｜CAMP BASE</title>
-  <!-- Google Fonts: Manrope & Noto Sans JP -->
+  <!-- Google Fonts -->
   <link rel="icon" type="image/png" href="image/icon-512.png">
   <meta name="description"
         content="CAMP BASEはキャンプ初心者から経験者まで楽しめるアウトドア情報サイト。キャンプ道具の選び方、ファミリーキャンプの準備、遊び方などをわかりやすく紹介します。">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261223" />
+  <link rel="stylesheet" href="calm.css?v=20261223" />
+  <link rel="stylesheet" href="first.css?v=20261223" />
   <meta name="google-site-verification" content="njNVWmVRUUxR9ia9QrOYqUxxwsRtyOToR_xqTauT8l8" />
 </head>
 
 <body>
-  <!-- Sticky Header -->
   <header class="site-header">
-    <div class="header-container header-inner">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <a href="#top" class="brand-logo font-manrope">CAMP BASE <span class="brand-sub">FAMILY</span></a>
-      </div>
-      <nav class="header-nav" aria-label="クイックナビゲーション">
-        <a href="#step-1">①準備</a>
-        <a href="#step-2">②用品</a>
-        <a href="#step-3">③ご飯</a>
-        <a href="#step-4">④遊び</a>
-        <a href="#step-6">⑤安全</a>
-        <a href="#step-7">⑥撤収</a>
-        <a href="#checklist" class="nav-pill">持ち物リスト</a>
+    <div class="wrap header-inner">
+      <a href="#top" class="brand-logo">CAMP BASE <span class="brand-sub">FAMILY</span></a>
+      <nav class="header-nav" aria-label="6つのステップ">
+        <a href="#step-1">準備</a>
+        <a href="#step-2">用品</a>
+        <a href="#step-3">ご飯</a>
+        <a href="#step-4">遊び</a>
+        <a href="#step-6">安全</a>
+        <a href="#step-7">撤収</a>
       </nav>
+      <button type="button" class="toc-open" id="openTocBtn" aria-haspopup="dialog"><i aria-hidden="true"></i>目次</button>
     </div>
   </header>
+  <dialog class="toc-sheet" id="tocSheet" aria-label="目次">
+    <div class="toc-sheet-head">目次<button type="button" id="closeTocBtn" aria-label="目次を閉じる">&times;</button></div>
+    <nav class="toc" id="tocSheetBody"></nav>
+  </dialog>
 
-  <!-- Right-Edge Vertical Tab Button -->
-  <button type="button" class="side-toc-tab" id="openStepDrawerBtn" aria-controls="stepDrawer" aria-expanded="false" aria-label="ステップ目次を開く">
-    <span class="side-toc-tab-circle" aria-hidden="true">&#8250;</span>
-    <span class="side-toc-tab-text">ステップ目次</span>
-  </button>
-
-  <!-- Tap-to-Open Step & Topic Drawer Sidebar -->
-  <div class="drawer-backdrop" id="stepDrawerBackdrop" aria-hidden="true"></div>
-  <aside class="step-drawer" id="stepDrawer" aria-label="Stepごとのタイトルと中の項目一覧" aria-hidden="true">
-    <div class="step-drawer-header">
-      <div>
-        <p class="step-drawer-title">ステップ・項目一覧</p>
-      </div>
-      <button type="button" class="step-drawer-close" id="closeStepDrawerBtn" aria-label="サイドバーを閉じる">&times;</button>
+  <div class="hero" id="top">
+    <img src="image/web/hero-familycamp.webp" alt="家族でキャンプを楽しむ様子" fetchpriority="high" />
+    <div class="wrap">
+      <h1>家族キャンプを、<br />順番に準備しよう。</h1>
+      <p>準備から撤収までの6ステップ。実際に行った人の失敗談も一緒に紹介しています。</p>
+      <a href="#first-camp" class="btn main">はじめての1回を見る</a>
     </div>
-    <div class="step-drawer-body" id="stepDrawerBody"></div>
-  </aside>
+  </div>
 
-  <main id="top">
-    <!-- Hero Banner -->
-    <section class="hero">
-      <img
-        class="hero-bg"
-        src="image/hero/familycamp.jpg"
-        alt="家族でキャンプを楽しむ様子"
-        onerror="this.src='https://placehold.co/1400x500/252523/ffffff?text=CAMP+BASE+FAMILY'"
-      />
-      <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <h1 class="hero-title">家族キャンプを、<br />順番に準備しよう。</h1>
-        <p class="hero-sub">準備から撤収までの6ステップ。実際に行った人の失敗談も一緒に紹介しています。</p>
-      </div>
-    </section>
+  <div class="wrap page">
+    <aside class="side"><nav class="toc" id="sideTocList" aria-label="目次"></nav></aside>
+    <main>
+      <section class="sec first" id="first-camp">
+        <h2>はじめての1回は、これだけ</h2>
+        <p class="lead">全部そろえなくても行けます。<mark>近場に1泊、道具は借りる</mark>。まずはここだけ読んで、1回行ってみましょう。</p>
 
-
-    <!-- 2-Column Layout: Left Sticky TOC + Main Column -->
-    <div class="page-layout">
-      <aside class="left-sidebar" aria-label="ステップ目次">
-        <div class="toc-card">
-          <p class="toc-title">家族キャンプの進め方</p>
-          <nav class="toc-list" id="sideTocList"></nav>
+        <div class="first-row">
+          <h3>どこへ行く</h3>
+          <div>
+            <p class="first-key">家から1時間半までの、区画サイト</p>
+            <p>自分の場所が決まっていて、車を横に停められる「オートサイト」が楽です。トイレがきれいで近いこと、管理人がいることも確かめましょう。テントが不安なら、コテージに泊まるのも立派な1回目です。</p>
+            <a href="#step-1-topic-2">キャンプ場の選び方</a>
+          </div>
         </div>
-      </aside>
 
-      <div class="main-column">
-        <section class="main-sections" id="familySectionsRoot"></section>
-
-        <section class="checklist-section" id="checklist">
-          <div class="checklist-card">
-            <div class="checklist-header-row">
-              <div>
-                <h2 class="section-title">家族キャンプ 持ち物チェックリスト</h2>
-              </div>
-              <div class="progress-pill font-manrope" id="checklistProgress">0 / 11 完了</div>
-            </div>
-            <p class="section-desc">チェックはこのブラウザに保存されます。出発前の最終確認にどうぞ。</p>
-            <div id="checklistRoot"></div>
+        <div class="first-row">
+          <h3>何を用意する</h3>
+          <div>
+            <p class="first-key">大きい道具は、買わずに借りる</p>
+            <dl class="first-gear">
+              <div><dt>借りる</dt><dd>テント、寝袋、マット、テーブル、イス、ランタン、コンロ</dd></div>
+              <div><dt>家から</dt><dd>多めの着替え、上着、雨具、タオル、食器、懐中電灯、いつもの薬</dd></div>
+              <div><dt>買う</dt><dd>食材、虫よけ、薪や炭</dd></div>
+            </dl>
+            <p>予約するときに「一式借りられますか」と聞くのが早道です。</p>
           </div>
-        </section>
+        </div>
 
-        <!-- Child Camp Safety & Public Guidelines Section -->
-        <section class="safety-guide-section" id="safety-guidelines">
-          <div class="safety-card">
-            <h2 class="section-title">子どもとキャンプするときに気を付けること</h2>
-            <p class="section-desc">
-              こども家庭庁・消費者庁・農林水産省・東京都などの公的機関の安全情報をもとに、準備から遊び・食事・就寝・片付けまでの流れに沿ってまとめました。
-            </p>
-
-            <!-- Priority TOP 10 -->
-            <div class="safety-top10-box">
-              <div class="safety-top10-head">
-                <h3 class="safety-top10-title">出発前に家族で話しておく10のこと</h3>
-                
-              </div>
-              <div class="safety-top10-grid" id="safetyTop10Root"></div>
-            </div>
-
-            <!-- 6-Stage Flow -->
-            <details class="more-fold">
-              <summary>場面ごとのくわしい注意（準備・設営・遊び・食事・就寝・片付け）</summary>
-              <div class="safety-timeline-wrap" id="safetyPhasesRoot"></div>
-            </details>
-
-            <!-- Reference Sources -->
-            <div class="safety-sources-box">
-              <p class="safety-sources-title">参考にした公的機関の資料</p>
-              <div class="safety-sources-grid" id="safetySourcesRoot"></div>
-            </div>
+        <div class="first-row">
+          <h3>いくらかかる</h3>
+          <div>
+            <p class="first-price">約2万3千円<span>キャンプ1回の平均</span></p>
+            <p>キャンプ場の利用料、食費、ガソリン代などを合わせた2024年の平均です。道具一式とサイト代が込みの「手ぶらプラン」には、4人で1泊2万円からという例もあります。</p>
+            <p class="first-src">出典：<a href="https://www.autocamp.or.jp/post-20420/" target="_blank" rel="noopener">日本オートキャンプ協会「オートキャンプ白書2025」</a>（平均23,258円）、<a href="https://be-kitakaru.jp/archives/2287" target="_blank" rel="noopener">-be-北軽井沢キャンプフィールド</a>（平日・日曜の例）。料金は場所や時期で変わるので、予約前に確かめてください。</p>
           </div>
-        </section>
+        </div>
+
+        <div class="first-row">
+          <h3>当日どう動く</h3>
+          <div>
+            <p class="first-key">明るいうちに、寝る場所まで作る</p>
+            <ol class="first-day">
+              <li><b>14時まで</b>到着。遊ぶ前にテントと寝床を作る</li>
+              <li><b>設営のあと</b>子どもと遊ぶ、場内を散歩する</li>
+              <li><b>16時</b>寒くなる前に、上着を1枚着せる</li>
+              <li><b>16時半</b>ランタンをつけて、夕食のしたく</li>
+              <li><b>寝る前</b>使わない道具を片付けて、朝を楽にする</li>
+            </ol>
+            <a href="#step-1-topic-3">当日の段取り</a>
+          </div>
+        </div>
+
+        <div class="first-row">
+          <h3>これだけは注意</h3>
+          <div>
+            <ul class="first-care">
+              <li><b>テントの中で火を使わない。</b>炭もバーナーも、一酸化炭素中毒と火事のもとです。</li>
+              <li><b>水辺では目を離さない。</b>浅い川でも、ライフジャケットを着せます。</li>
+              <li><b>火のまわりで走らせない。</b>熱い鍋は、子どもが通らない所に置きます。</li>
+            </ul>
+            <a href="#step-6">子どもの安全とトラブル対策</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="more-head" id="more">
+        <h2>もっと知りたい人へ</h2>
+        <p>準備から撤収まで、気になるところだけ開いて読めます。</p>
       </div>
-    </div>
-  </main>
+
+      <div id="familySectionsRoot"></div>
+
+      <!-- 公的機関の情報をもとにした安全ガイド -->
+      <section class="sec step" id="safety-guidelines">
+        <h2>子どもとキャンプするときに気を付けること</h2>
+        <p class="lead">こども家庭庁・消費者庁・農林水産省・東京都などの<mark>公的機関の安全情報をもとに</mark>、準備から遊び・食事・就寝・片付けまでの流れに沿ってまとめました。</p>
+
+        <h3 class="bar">出発前に家族で話しておく10のこと</h3>
+        <div class="safety-top10-grid" id="safetyTop10Root"></div>
+
+        <h3 class="bar">場面ごとのくわしい注意</h3>
+        <div class="topics" id="safetyPhasesRoot"></div>
+
+        <h3 class="bar">参考にした公的機関の資料</h3>
+        <div class="safety-sources-grid" id="safetySourcesRoot"></div>
+      </section>
+    </main>
+  </div>
 
   <!-- Toast Message Box -->
   <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <p class="font-manrope" style="font-weight:800;font-size:1rem;margin:0 0 6px;">CAMP BASE</p>
-      <p style="margin:0;font-size:0.9rem;opacity:0.85;">子連れキャンプの準備を、順番に確認できるガイド。体験談は公開されているブログや記事を要約し、出典を載せています。</p>
+    <div class="wrap">
+      <p class="footer-brand">CAMP BASE</p>
+      <p>子連れキャンプの準備を、順番に確認できるガイド。体験談は公開されているブログや記事を要約し、出典を載せています。</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261223"></script>
+  <script src="calm.js?v=20261223"></script>
+  <script src="first.js?v=20261223"></script>
 </body>
 </html>

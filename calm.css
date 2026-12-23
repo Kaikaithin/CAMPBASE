@@ -1,0 +1,91 @@
+/* 大人向けの動き。style.css のあとに読み込む。この1枚と calm.js を外せば元に戻る */
+
+/* 上部の車とゴールのテント */
+.car-body { transform-box: fill-box; transform-origin: 50% 100%; }
+.is-driving .car-body { animation: ride .34s ease-in-out infinite alternate; }
+@keyframes ride { from { transform: translateY(.5px) rotate(-.6deg); } to { transform: translateY(-1.1px) rotate(.8deg); } }
+.goal-door { transition: fill .8s; }
+.goal-glow { opacity: 0; transition: opacity .8s; }
+.is-arrived .goal-glow { opacity: 1; }
+
+/* 車の後ろの空。読み進めると日が暮れる */
+html { scroll-padding-top: 112px; }
+.road { height: 36px; z-index: 1; }
+.road::before { content: none; }
+.sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; border-bottom: 2px dashed rgb(255 255 255 / .7); }
+.site-header { border-bottom: 0; }
+.sky { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; overflow: hidden; background: linear-gradient(#d5e3ea, #fbe3cd); }
+.sky > * { position: absolute; inset: 0; }
+.sky-day { background: linear-gradient(#b5d8ea, #e6f2f5); opacity: 0; }
+.sky-dusk { background: linear-gradient(#8a7a9c, #e58f63 62%, #f9c27a); opacity: 0; }
+.sky-night { background: radial-gradient(circle at 50% 50%, #f4ead2 0 .8px, transparent 1.2px) 0 0 / 83px 19px, radial-gradient(circle at 30% 70%, #f4ead2 0 .6px, transparent 1px) 21px 5px / 131px 27px, linear-gradient(#101d2d, #263d52); opacity: 0; }
+.sky > b { inset: 0 auto auto 0; width: 16px; height: 16px; border-radius: 50%; }
+.sun { background: #ffd25e; box-shadow: 0 0 12px 4px rgb(255 214 110 / .55); }
+.moon { box-shadow: inset -4px -2px 0 0 #f7e8bd; transform: translateY(40px); }
+.ground { top: auto !important; height: 10px; background: #87a07c; }
+.ground.dark { background: #0f1b26; opacity: 0; }
+.goal-door { fill: #dfe8df; }
+.is-arrived .goal-door { fill: #ffc65c; }
+
+/* 見出し横の線画。画面に入ると一筆書きで描かれる */
+.line-art .ink { stroke-dasharray: none; }
+.is-blank .ink { stroke-dasharray: 1 2; stroke-dashoffset: 1.03; visibility: hidden; }
+.line-art.is-drawing .ink { stroke-dasharray: 1 2; animation: ink .75s calc(var(--i) * .15s) ease-in-out both running; }
+@keyframes ink { from { stroke-dashoffset: 1.03; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; visibility: visible; } }
+.is-blank :is(.route, .steam, .halo, .wick, .ember), .is-drawing :is(.route, .steam) { visibility: hidden; }
+.line-art.is-drawing :is(.halo, .wick, .ember) { animation: warm .7s calc(var(--n) * .15s + .5s) ease-out backwards running !important; }
+@keyframes warm { from { opacity: 0; } }
+.line-art.is-drawing .leaf-sway { animation: none; }
+.step-head:has(.line-art) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.line-art { flex: none; align-self: center; width: 58px; height: 58px; overflow: visible; fill: none; stroke: var(--text-main); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.line-art .hot { stroke: var(--brand-red); }
+.line-art .amber { fill: #f0912f; stroke: none; }
+.line-art .halo { fill: #ffd98a; stroke: none; opacity: .4; }
+.line-art .mv { animation: 6s ease-in-out infinite paused; }
+.line-art.is-live .mv { animation-play-state: running; }
+.line-art .route { stroke-dasharray: 1; animation-name: route; animation-duration: 7s; }
+@keyframes route { 0% { stroke-dashoffset: 1; opacity: 1; } 45%, 88% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 97%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+.line-art .flap { transform-origin: 48px 26px; animation-name: flap; animation-duration: 4.2s; }
+@keyframes flap { 0%, 100% { transform: skewX(0); } 30% { transform: skewX(-9deg); } 55% { transform: skewX(-3deg); } 75% { transform: skewX(-7deg); } }
+.line-art .steam { stroke-dasharray: .55 1; animation-name: steam; animation-duration: 4s; animation-timing-function: linear; }
+.line-art .steam.b { animation-delay: -2s; }
+@keyframes steam { 0% { stroke-dashoffset: .55; opacity: 0; } 25%, 60% { opacity: .75; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+.line-art .leaf-sway { transform-origin: 54px 22px; animation-name: sway; animation-duration: 5s; }
+@keyframes sway { 0%, 100% { transform: rotate(-6deg); } 40% { transform: rotate(9deg); } 70% { transform: rotate(1deg); } }
+.line-art .wick { transform-origin: 48px 62px; animation-name: wick; animation-duration: 2.3s; }
+@keyframes wick { 0%, 100% { transform: scale(1); } 22% { transform: scale(.9, 1.12) skewX(3deg); } 47% { transform: scale(1.05, .92); } 71% { transform: scale(.94, 1.08) skewX(-4deg); } }
+.line-art .breathe { animation-name: breathe; animation-duration: 2.3s; }
+@keyframes breathe { 0%, 100% { opacity: .4; } 22% { opacity: .62; } 47% { opacity: .32; } 71% { opacity: .55; } }
+.line-art .ember { animation-name: ember; animation-duration: 3.4s; }
+.line-art .ember.b { animation-delay: -1.2s; } .line-art .ember.c { animation-delay: -2.3s; }
+@keyframes ember { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* 見出しの数字がめくれる */
+.rank.is-flap { position: relative; color: transparent; perspective: 260px; }
+.rank.is-flap i { position: absolute; left: 0; top: 0; min-width: 100%; height: 100%; background: #fff; color: var(--brand-red); font-style: normal; }
+.rank .up { clip-path: inset(-6% -10% 50% -10%); }
+.rank .down { clip-path: inset(50% -10% -6% -10%); }
+.rank .turn-new { transform: rotateX(90deg); }
+.is-turning .turn-old { animation: turn-old .3s .12s ease-in both; }
+.is-turning .turn-new { animation: turn-new .42s .42s both; }
+@keyframes turn-old { to { transform: rotateX(-90deg); color: #8f2419; } }
+@keyframes turn-new { 0% { transform: rotateX(90deg); color: #f0705f; animation-timing-function: ease-out; } 62% { transform: rotateX(0); animation-timing-function: ease-out; } 80% { transform: rotateX(16deg); animation-timing-function: ease-in; } 100% { transform: rotateX(0); } }
+
+/* ページの最後：夜の焚き火 */
+.campfire { display: block; width: 100%; height: 340px; margin-top: 24px; background: #101d2d; }
+.campfire + .site-footer { margin-top: 0; padding-top: 8px; background: #0b131c; }
+.star { animation: twinkle 4.5s ease-in-out infinite alternate paused; }
+.star:nth-of-type(3n) { animation-delay: -1.7s; } .star:nth-of-type(3n + 1) { animation-delay: -3.1s; animation-duration: 6s; }
+@keyframes twinkle { from { opacity: .9; } to { opacity: .3; } }
+.spark { opacity: 0; animation: spark 4s linear infinite paused; }
+@keyframes spark { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .95; } 60% { opacity: .55; } 100% { transform: translate(var(--dx), -190px); opacity: 0; } }
+.campfire.is-live :is(.star, .spark) { animation-play-state: running; }
+
+@media (min-width: 1024px) { .side { top: 126px; max-height: calc(100vh - 144px); } }
+@media (min-width: 768px) {
+  .line-art { width: 92px; height: 92px; }
+  .campfire { height: 440px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .car-body, .line-art .mv, .star, .spark { animation: none !important; }
+}
