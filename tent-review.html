@@ -160,6 +160,7 @@
     /* 比較表の写真枠。写真がないときはテントの線画を出す */
     .cmp .thumb { position: relative; width: 64px; height: 64px; border-radius: 6px; overflow: hidden; background: var(--bg-soft); display: grid; place-items: center; }
     .cmp .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cmp .thumb > img { object-fit: contain; background: #fff; }
     .cmp .thumb a { position: absolute; inset: 0; }
     .cmp .thumb a img { margin: 0 !important; background: #fff; }
     .cmp .thumb svg { width: 26px; height: 26px; fill: none; stroke: #a8a398; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
@@ -701,7 +702,7 @@
               <tbody id="cmpBody"></tbody>
             </table>
           </div>
-          <p class="note" style="margin-top:12px;">テント名を押すと、このページの説明に進みます。楽天の写真を押すと、楽天市場の商品ページに移動します（広告）。線画は、載せられる写真がないテントです。<br />「4人で寝る幅」は、寝室の幅を4で割った1人分の幅です。<mark>60cmを大きく超えるほど、荷物や寝返りに余裕があります</mark>。「—」は数字を確認できなかった項目です。価格と仕様は2026年12月に調べたもので、変わることがあります。写真は、同じ形の別モデルの場合があります。</p>
+          <p class="note" style="margin-top:12px;">テント名を押すと、このページの説明に進みます。楽天の写真を押すと、楽天市場の商品ページに移動します（広告）。<br />「4人で寝る幅」は、寝室の幅を4で割った1人分の幅です。<mark>60cmを大きく超えるほど、荷物や寝返りに余裕があります</mark>。「—」は数字を確認できなかった項目です。価格と仕様は2026年12月に調べたもので、変わることがあります。写真は、同じ形の別モデルの場合があります。</p>
         </section>
 
         <section class="sec step" id="sec-recommend">
@@ -881,7 +882,7 @@
         peopleTags: ["mid", "large"],
         affiliate: "",
         thumb: "",
-        photo: "",
+        photo: "image/tent-guide/quickcamp-kurve.jpg",
         photoNote: "",
         bestFor: "予算を抑えて、広い2ルームを選びたい家族",
         tagline: "買い足す物が少なく、5〜6万円でそろう",
@@ -1075,7 +1076,7 @@
         peopleTags: ["small", "mid"],
         affiliate: "",
         thumb: "",
-        photo: "",
+        photo: "image/tent-guide/montbell-cabin4.jpg",
         photoNote: "",
         bestFor: "1人で建てることが多い、3人家族",
         tagline: "2ルームなのに13kg。1人でも建てやすい",
