@@ -181,8 +181,9 @@
     .visual + .part, .bestfor + .part { margin-top: 32px; }
     .tent h4 { font-size: 1.1875rem; font-weight: 800; line-height: 1.5; margin: 0 0 18px; padding: 0 0 10px 14px; border-bottom: 1px solid #cfcac0; position: relative; }
     .tent h4::before { content: ""; position: absolute; left: 0; top: .22em; height: 1.1em; width: 5px; background: var(--brand-red); }
-    .aff a { display: block; }
-    .aff img { width: 100%; height: auto; max-height: 440px; object-fit: contain; }
+    /* 発行された画像は引き伸ばさない */
+    .aff { text-align: center; }
+    .aff img { display: inline-block; }
     .feat { display: grid; gap: 18px; margin-top: 20px; }
     .feat dt { font-weight: 700; line-height: 1.6; }
     .feat dd { font-size: .9375rem; color: var(--text-sub); }
@@ -550,7 +551,8 @@
        ・outer … 設営サイズ [長さ, 幅, 高さ] cm、inner … 寝室 [幅, 奥行, 高さ] cm。不明なら null
        ・affiliate … 楽天アフィリエイトなどで発行した「画像リンクのHTML」をそのまま貼る欄。
            例：affiliate: `<a href="発行されたURL"><img src="発行された画像URL" alt=""></a>`
-           貼ると商品名の下に大きく表示され、寸法の図は「広さと重さ」に移る。
+           コードは書き換えず、画像も発行されたサイズのまま表示する。スマホで縮まない 300×300 がおすすめ
+           貼ると商品名の下に表示され、寸法の図は「広さと重さ」に移る。
            ページ上部の広告表記も自動で出る。スクリプトを使うタイプのコードは動かない
        ・文章の中を ==強調したい文== のように囲むと、マーカーが引かれる（説明・声・確認欄）
        ・photo … 自分で用意した実物写真のパス。affiliate が優先
@@ -1284,8 +1286,6 @@
     function initTents() {
       $("#tents").innerHTML = TENTS.map(tentHtml).join("");
       $("#adNote").hidden = !TENTS.some((t) => t.affiliate);
-      $$(".aff a").forEach((a) => { a.target = "_blank"; a.rel = "sponsored noopener"; });
-      $$(".aff img").forEach((i) => { if (!i.alt) i.alt = i.closest(".tent").querySelector("h3").textContent; });
       $("#cmpBody").innerHTML = TENTS.map((t, i) => `<tr>
         <th scope="row"><a href="#tent-${t.id}"><span class="rk">${i + 1}</span><span><span class="nm">${t.name}</span><small>${t.maker.replace(/（.*/, "")}</small></span></a></th>
         <td>${t.bestFor}</td><td>${yen(t.price)}</td>
