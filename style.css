@@ -71,6 +71,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 28px; border-radius: 8px; font-weight: 700; font-size: .9375rem; text-decoration: none; transition: background .2s; }
 .btn.main { background: var(--brand-red); color: #fff; }
 .btn.main:hover { background: var(--brand-red-dark); }
+.tent-next { margin-top: 32px; }
+.tent-next p { margin-bottom: 10px; }
 
 /* 印刷用シートのダウンロード */
 .sheet-dl { margin-top: 16px; padding: 16px; background: var(--voice); border-radius: 12px; }

@@ -1817,6 +1817,13 @@
       `;
     }
 
+    // テントの説明を読んだあとに進む、おすすめ10選へのボタン
+    const TENT_REVIEW_LINK = `
+          <div class="tent-next">
+            <p>広さ、重さ、価格を、10張り同じ項目で比べられます。</p>
+            <a href="tent-review.html" class="btn main">おすすめテント10選を見る</a>
+          </div>`;
+
     function renderTentTypesGuideHtml() {
       const tentTypes = [
         {
@@ -1919,6 +1926,8 @@
               </table>
             </div>
           </div>
+
+          ${TENT_REVIEW_LINK}
         </div>
       `;
     }
@@ -2004,6 +2013,8 @@
               </div>
             </div>
           </div>
+
+          ${TENT_REVIEW_LINK}
         </div>
       `;
     }
