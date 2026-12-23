@@ -13,7 +13,7 @@
     /* CAMP BASE デザインガイドライン v1.0 準拠
        枠は「比較表の線」「注意の箱」「ボタン」だけ。まとまりは見出しと余白で示す */
     :root {
-      --bg-base: #ffffff; --bg-card: #ffffff; --bg-soft: #f5f5f4;
+      --bg-soft: #f5f5f4; --voice: #fff8d9;
       --text-main: #1f1f1e; --text-sub: #57544e;
       --brand-red: #d93829; --brand-red-dark: #b52b1e; --brand-red-soft: #fdf2f0;
       --accent-green: #2d5a3f; --accent-green-soft: #eef5f0; --accent-amber: #d97706;
@@ -37,7 +37,12 @@
     /* ヘッダー */
     .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border-line); }
     .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 12px; }
-    .brand-logo { font-size: 1.2rem; font-weight: 800; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+    /* ヘッダーの道：読んだ分だけ車が進む */
+    .road { position: relative; height: 24px; margin: 0 auto; max-width: 1180px; pointer-events: none; }
+    .road svg { position: absolute; bottom: 3px; max-width: none; }
+    .road-car { left: 0; width: 40px; will-change: transform; }
+    .road-goal { right: 16px; width: 32px; }
+    .brand-logo { font-family: var(--en); font-size: 1.2rem; font-weight: 800; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
     .brand-sub { background: var(--brand-red); color: #fff; font-size: .72rem; padding: 2px 8px; border-radius: 999px; letter-spacing: .05em; }
     .header-nav { display: none; gap: 24px; }
     .header-nav a { text-decoration: none; font-size: .875rem; font-weight: 700; color: var(--text-sub); min-height: 44px; display: inline-flex; align-items: center; transition: color .2s; }
@@ -64,21 +69,22 @@
     .breadcrumb span { margin: 0 6px; }
 
     /* 導入 */
-    .hero { position: relative; color: #fff; background: #20201e; display: flex; align-items: flex-end; min-height: 400px; }
-    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
-    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,20,18,.88), rgba(20,20,18,.1) 85%); }
-    .hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 36px; }
+    .hero { position: relative; display: flex; align-items: flex-end; min-height: 620px; color: #fff; background: #20201e; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 57%; object-fit: cover; object-position: 50% 100%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #20201e 43%, rgb(32 32 30 / .3) 48%, rgb(32 32 30 / 0) 56%); }
+    .hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 180px; padding-bottom: 36px; }
     .hero h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.4; margin-bottom: 12px; word-break: auto-phrase; }
-    .hero p { max-width: 38em; font-size: .97rem; }
-    .en { display: block; font-family: var(--en); font-size: .6875rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-red); }
-    .hero .en { color: #fff; margin-bottom: 8px; }
+    .hero p { max-width: 44em; font-size: .97rem; margin-bottom: 20px; }
 
     .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 72px; }
     .side { display: none; }
     main { min-width: 0; }
-    .sec + .sec { margin-top: 72px; }
-    .sec > h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.45; margin: 2px 0 12px; }
-    .lead { color: var(--text-sub); margin-bottom: 24px; max-width: 44em; }
+    .sec + .sec { margin-top: 64px; }
+    .step-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; margin-bottom: 18px; }
+    .step-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; margin-bottom: 14px; }
+    .step-head .rank { color: var(--brand-red); min-width: 0; }
+    .sec h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.45; }
+    .lead { color: var(--text-sub); margin-bottom: 16px; max-width: 44em; }
     /* マーカー：この1色だけ。1つの見出しに1か所まで */
     mark { color: var(--text-main); font-weight: 700; background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 94%, transparent 94%) 0 0 / 100% 100% no-repeat; transition: background-size .6s ease-out .1s; }
     mark.wait { background-size: 0 100%; }
@@ -87,15 +93,16 @@
 
     /* 解説：線1本で区切るアコーディオン */
     .topics { border-top: 2px solid var(--text-main); }
-    .topic { border-bottom: 1px solid var(--border-line); }
-    .topic > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) 20px; gap: 14px; align-items: start; padding: 18px 0; transition: color .2s; }
+    .topic { border-bottom: 2px solid var(--border-line); }
+    .topic > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px 0; transition: color .2s; }
     .topic > summary::-webkit-details-marker { display: none; }
     .topic > summary:hover, .topic[open] > summary { color: var(--brand-red); }
     .topic .no { font-family: var(--en); font-weight: 800; font-size: 1.25rem; line-height: 1.45; color: var(--brand-red); min-width: 1em; }
     .topic .t { display: block; font-size: 1.0625rem; font-weight: 700; line-height: 1.6; word-break: auto-phrase; }
     .topic .s { display: block; font-size: .875rem; color: var(--text-sub); line-height: 1.65; margin-top: 2px; }
-    .topic > summary::after { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 7px 4px 0; transition: transform .25s; }
-    .topic[open] > summary::after { transform: rotate(225deg); margin-top: 12px; }
+    .topic > summary::after { content: "＋ 開く"; min-width: 84px; padding: 5px 10px; border: 1px solid var(--brand-red); border-radius: 8px; background: #fff; color: var(--brand-red); font-size: .8125rem; font-weight: 700; line-height: 1.5; text-align: center; white-space: nowrap; transition: background .2s, color .2s; }
+    .topic > summary:hover::after { background: var(--brand-red); color: #fff; }
+    .topic[open] > summary::after { content: "− 閉じる"; }
     .topic-body { padding: 4px 0 36px; }
     .topic[open] > .topic-body { animation: show .25s; }
     @keyframes show { from { opacity: 0; transform: translateY(-6px); } }
@@ -173,7 +180,6 @@
     .visual svg { max-width: 720px; }
     .size { display: grid; gap: 24px; }
     .size .visual { margin: 0; }
-    .break { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; margin-bottom: 32px; }
     .visual .photo { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
     .visual figcaption { font-size: .8125rem; color: var(--text-sub); margin-top: 8px; line-height: 1.7; }
     /* 商品内の区切り：背景は白のまま、見出しの線と余白で示す */
@@ -192,7 +198,8 @@
     .spec dt { font-size: .8125rem; color: var(--text-sub); line-height: 1.5; }
     .spec .big { font-family: var(--en); font-weight: 800; font-size: 1.125rem; line-height: 1.45; }
     .spec small { display: block; font-size: .75rem; color: var(--text-sub); line-height: 1.6; }
-    .cols { display: grid; gap: 28px; }
+    .cols { display: grid; gap: 16px; }
+    .cols > div { padding: 20px 22px; border-radius: 12px; background: var(--voice); }
     .cols h5 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
     .good h5 { color: var(--accent-green); }
     .bad h5 { color: #a34f04; }
@@ -205,6 +212,7 @@
     .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
     .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 50px; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: .9375rem; line-height: 1.4; text-decoration: none; border: 1px solid var(--accent-green); color: var(--accent-green); background: #fff; transition: background .2s, color .2s; }
     .btn:hover { background: var(--accent-green-soft); }
+    .hero .btn { display: inline-flex; padding: 8px 28px; border: 0; }
     .btn.main { grid-column: 1 / -1; background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
     .btn.main:hover { background: var(--brand-red-dark); }
     .empty { padding: 40px 0; }
@@ -213,14 +221,18 @@
     .more-list b { display: block; line-height: 1.5; }
     .more-list span { font-size: .8125rem; color: var(--text-sub); }
     .site-footer { background: var(--text-main); color: #e5e2dc; padding: 36px 0; text-align: center; font-size: .84rem; }
-    .site-footer b { font-family: var(--en); font-size: 1.1rem; color: #fff; display: block; }
+    .footer-brand { font-family: var(--en); font-weight: 800; font-size: 1.1rem; color: #fff; }
+    .site-footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
 
     @media (min-width: 768px) {
       .wrap { padding: 0 24px; }
-      .hero { min-height: 480px; }
+      .hero { min-height: 540px; }
+      .hero img { height: 100%; object-position: 50% 92%; }
+      .hero::after { background: linear-gradient(to top, rgb(20 20 18 / .85), rgb(20 20 18 / .35) 42%, rgb(20 20 18 / 0) 72%); }
       .hero h1 { font-size: 2.5rem; }
-      .en { font-size: .75rem; }
-      .sec > h2 { font-size: 1.75rem; }
+      .sec h2 { font-size: 1.75rem; }
+      .sec + .sec { margin-top: 80px; }
+      .step-img { aspect-ratio: 5 / 2; margin-bottom: 22px; }
       .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .diagram { grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; }
       .filter-row { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; }
@@ -234,8 +246,7 @@
       .spec { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .size { grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
       .size .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .break { aspect-ratio: 5 / 2; }
-      .cols { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .cols { grid-template-columns: 1fr 1fr; gap: 20px; }
       .cta { grid-template-columns: 1.6fr 1fr 1fr; }
       .btn.main { grid-column: auto; }
       .criteria { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
@@ -250,13 +261,133 @@
     }
     @media (min-width: 1160px) { .cmp table { min-width: 0; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+    /* ここから下は CAMP BASE 本体（calm.css・first.css）と共通 */
+    /* 大人向けの動き。style.css のあとに読み込む。この1枚と calm.js を外せば元に戻る */
+
+    /* 上部の車とゴールのテント */
+    .car-body { transform-box: fill-box; transform-origin: 50% 100%; }
+    .is-driving .car-body { animation: ride .34s ease-in-out infinite alternate; }
+    @keyframes ride { from { transform: translateY(.5px) rotate(-.6deg); } to { transform: translateY(-1.1px) rotate(.8deg); } }
+    .goal-door { transition: fill .8s; }
+    .goal-glow { opacity: 0; transition: opacity .8s; }
+    .is-arrived .goal-glow { opacity: 1; }
+
+    /* 車の後ろの空。読み進めると日が暮れる */
+    html { scroll-padding-top: 112px; }
+    .road { height: 36px; z-index: 1; }
+    .road::before { content: none; }
+    .sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; border-bottom: 2px dashed rgb(255 255 255 / .7); }
+    .site-header { border-bottom: 0; }
+    .sky { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; overflow: hidden; background: linear-gradient(#d5e3ea, #fbe3cd); }
+    .sky > * { position: absolute; inset: 0; }
+    .sky-day { background: linear-gradient(#b5d8ea, #e6f2f5); opacity: 0; }
+    .sky-dusk { background: linear-gradient(#8a7a9c, #e58f63 62%, #f9c27a); opacity: 0; }
+    .sky-night { background: radial-gradient(circle at 50% 50%, #f4ead2 0 .8px, transparent 1.2px) 0 0 / 83px 19px, radial-gradient(circle at 30% 70%, #f4ead2 0 .6px, transparent 1px) 21px 5px / 131px 27px, linear-gradient(#101d2d, #263d52); opacity: 0; }
+    .sky > b { inset: 0 auto auto 0; width: 16px; height: 16px; border-radius: 50%; }
+    .sun { background: #ffd25e; box-shadow: 0 0 12px 4px rgb(255 214 110 / .55); }
+    .moon { box-shadow: inset -4px -2px 0 0 #f7e8bd; transform: translateY(40px); }
+    .ground { top: auto !important; height: 10px; background: #87a07c; }
+    .ground.dark { background: #0f1b26; opacity: 0; }
+    .goal-door { fill: #dfe8df; }
+    .is-arrived .goal-door { fill: #ffc65c; }
+
+    /* 見出し横の線画。画面に入ると一筆書きで描かれる */
+    .line-art .ink { stroke-dasharray: none; }
+    .is-blank .ink { stroke-dasharray: 1 2; stroke-dashoffset: 1.03; visibility: hidden; }
+    .line-art.is-drawing .ink { stroke-dasharray: 1 2; animation: ink .75s calc(var(--i) * .15s) ease-in-out both running; }
+    @keyframes ink { from { stroke-dashoffset: 1.03; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; visibility: visible; } }
+    .is-blank :is(.route, .steam, .halo, .wick, .ember), .is-drawing :is(.route, .steam) { visibility: hidden; }
+    .line-art.is-drawing :is(.halo, .wick, .ember) { animation: warm .7s calc(var(--n) * .15s + .5s) ease-out backwards running !important; }
+    @keyframes warm { from { opacity: 0; } }
+    .line-art.is-drawing .leaf-sway { animation: none; }
+    .step-head:has(.line-art) { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .line-art { flex: none; align-self: center; width: 58px; height: 58px; overflow: visible; fill: none; stroke: var(--text-main); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .line-art .hot { stroke: var(--brand-red); }
+    .line-art .amber { fill: #f0912f; stroke: none; }
+    .line-art .halo { fill: #ffd98a; stroke: none; opacity: .4; }
+    .line-art .mv { animation: 6s ease-in-out infinite paused; }
+    .line-art.is-live .mv { animation-play-state: running; }
+    .line-art .route { stroke-dasharray: 1; animation-name: route; animation-duration: 7s; }
+    @keyframes route { 0% { stroke-dashoffset: 1; opacity: 1; } 45%, 88% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 97%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+    .line-art .flap { transform-origin: 48px 26px; animation-name: flap; animation-duration: 4.2s; }
+    @keyframes flap { 0%, 100% { transform: skewX(0); } 30% { transform: skewX(-9deg); } 55% { transform: skewX(-3deg); } 75% { transform: skewX(-7deg); } }
+    .line-art .steam { stroke-dasharray: .55 1; animation-name: steam; animation-duration: 4s; animation-timing-function: linear; }
+    .line-art .steam.b { animation-delay: -2s; }
+    @keyframes steam { 0% { stroke-dashoffset: .55; opacity: 0; } 25%, 60% { opacity: .75; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+    .line-art .leaf-sway { transform-origin: 54px 22px; animation-name: sway; animation-duration: 5s; }
+    @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 40% { transform: rotate(9deg); } 70% { transform: rotate(1deg); } }
+    .line-art .wick { transform-origin: 48px 62px; animation-name: wick; animation-duration: 2.3s; }
+    @keyframes wick { 0%, 100% { transform: scale(1); } 22% { transform: scale(.9, 1.12) skewX(3deg); } 47% { transform: scale(1.05, .92); } 71% { transform: scale(.94, 1.08) skewX(-4deg); } }
+    .line-art .breathe { animation-name: breathe; animation-duration: 2.3s; }
+    @keyframes breathe { 0%, 100% { opacity: .4; } 22% { opacity: .62; } 47% { opacity: .32; } 71% { opacity: .55; } }
+    .line-art .ember { animation-name: ember; animation-duration: 3.4s; }
+    .line-art .ember.b { animation-delay: -1.2s; } .line-art .ember.c { animation-delay: -2.3s; }
+    @keyframes ember { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+    /* 見出しの数字がめくれる */
+    .rank.is-flap { position: relative; color: transparent; perspective: 260px; }
+    .rank.is-flap i { position: absolute; left: 0; top: 0; min-width: 100%; height: 100%; background: #fff; color: var(--brand-red); font-style: normal; }
+    .rank .up { clip-path: inset(-6% -10% 50% -10%); }
+    .rank .down { clip-path: inset(50% -10% -6% -10%); }
+    .rank .turn-new { transform: rotateX(90deg); }
+    .is-turning .turn-old { animation: turn-old .3s .12s ease-in both; }
+    .is-turning .turn-new { animation: turn-new .42s .42s both; }
+    @keyframes turn-old { to { transform: rotateX(-90deg); color: #8f2419; } }
+    @keyframes turn-new { 0% { transform: rotateX(90deg); color: #f0705f; animation-timing-function: ease-out; } 62% { transform: rotateX(0); animation-timing-function: ease-out; } 80% { transform: rotateX(16deg); animation-timing-function: ease-in; } 100% { transform: rotateX(0); } }
+
+    /* ページの最後：夜の焚き火 */
+    .campfire { display: block; width: 100%; height: 340px; margin-top: 24px; background: #101d2d; }
+    .campfire + .site-footer { margin-top: 0; padding-top: 8px; background: #0b131c; }
+    .star { animation: twinkle 4.5s ease-in-out infinite alternate paused; }
+    .star:nth-of-type(3n) { animation-delay: -1.7s; } .star:nth-of-type(3n + 1) { animation-delay: -3.1s; animation-duration: 6s; }
+    @keyframes twinkle { from { opacity: .9; } to { opacity: .3; } }
+    .spark { opacity: 0; animation: spark 4s linear infinite paused; }
+    @keyframes spark { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .95; } 60% { opacity: .55; } 100% { transform: translate(var(--dx), -190px); opacity: 0; } }
+    .campfire.is-live :is(.star, .spark) { animation-play-state: running; }
+
+    @media (min-width: 1024px) { .side { top: 126px; max-height: calc(100vh - 144px); } }
+    @media (min-width: 768px) {
+      .line-art { width: 92px; height: 92px; }
+      .campfire { height: 440px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .car-body, .line-art .mv, .star, .spark { animation: none !important; }
+    }
+
+    /* はじめての人向けの入口。calm.css のあとに読み込む */
+    .first-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 20px 0; border-top: 1px solid var(--border-line); }
+    .first .lead { margin-bottom: 20px; }
+    .first-row:first-of-type { border-top: 2px solid var(--text-main); }
+    .first-row h3 { font-size: .9375rem; font-weight: 800; line-height: 1.6; color: var(--brand-red); }
+    .first-row p { font-size: .9375rem; line-height: 1.8; max-width: 42em; }
+    .first-row .first-key { margin-bottom: 6px; font-size: 1.1875rem; font-weight: 800; line-height: 1.5; }
+    .first-row > div > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 700; color: var(--accent-green); text-underline-offset: 4px; }
+    .first-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 6px; font-weight: 800; }
+    .first-row .first-price { font-size: 2rem; line-height: 1.3; }
+    .first-price span { font-size: .9375rem; font-weight: 700; color: var(--text-sub); }
+    .first-gear { margin: 4px 0 10px; font-size: .9375rem; line-height: 1.75; }
+    .first-gear > div { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); padding: 5px 0; }
+    .first-gear dt { font-weight: 800; }
+    .first-gear dd { margin: 0; }
+    .first-care { margin: 4px 0; padding: 0; list-style: none; font-size: .9375rem; line-height: 1.7; }
+    .first-care li { padding: 4px 0; }
+    @media (min-width: 768px) {
+      .first-row { grid-template-columns: 9em minmax(0, 1fr); gap: 24px; padding: 26px 0; }
+      .first-row h3 { font-size: 1rem; padding-top: 3px; }
+      .first-row .first-key { font-size: 1.3125rem; }
+      .first-row .first-price { font-size: 2.5rem; }
+    }
+
+    .first-gear > div { grid-template-columns: 5.2em minmax(0, 1fr); }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="index.html" class="brand-logo font-manrope">CAMP BASE <span class="brand-sub">GEAR</span></a>
+      <a href="index.html" class="brand-logo">CAMP BASE <span class="brand-sub">GEAR</span></a>
       <nav class="header-nav" aria-label="ページ内の移動">
+        <a href="#sec-first">まずこれだけ</a>
         <a href="#sec-guides">基本と選び方</a>
         <a href="#sec-compare">比較表</a>
         <a href="#sec-recommend">おすすめ10選</a>
@@ -275,9 +406,9 @@
   <div class="hero" id="top">
     <img src="image/tent-guide/hero-night.jpg" alt="星空の下で明かりがともるテント" />
     <div class="wrap">
-      <span class="en">Gear guide / Tent</span>
-      <h1>家族のテント選び。<br />基本から、おすすめ10選まで</h1>
+      <h1>家族のテントを、<br />失敗しないで選ぼう。</h1>
       <p>4人家族なら、寝室の幅が270cm以上あるテントが目安です。どうしてその広さが必要なのかを先に知っておくと、10張りの違いが見えてきます。</p>
+      <a href="#sec-first" class="btn main">まずこれだけ見る</a>
     </div>
   </div>
 
@@ -287,9 +418,50 @@
     <div class="page">
       <aside class="side" aria-label="目次"><nav class="toc" data-toc></nav></aside>
       <main>
-        <section class="sec" id="sec-guides">
-          <span class="en">Guide</span>
-          <h2>選ぶ前に知っておきたいこと</h2>
+        <section class="sec first" id="sec-first">
+          <h2>テント選びは、まずこれだけ</h2>
+          <p class="lead">細かい数字は後回しで大丈夫です。<mark>広さ・形・雨への強さ・置き場所</mark>の4つが合えば、大きな失敗は避けられます。</p>
+          <div class="first-row">
+            <h3>どの広さ</h3>
+            <div>
+              <p class="first-price">幅270cm以上<span>4人家族の寝室の目安</span></p>
+              <p>メーカーが書いている人数は、すき間なく並んだときの最大値です。実際の人数より1〜2人多いモデルを選びましょう。</p>
+              <a href="#sec-select">人数ごとの広さ</a>
+            </div>
+          </div>
+          <div class="first-row">
+            <h3>どの形</h3>
+            <div>
+              <p class="first-key">リビングもほしいなら、2ルーム</p>
+              <dl class="first-gear">
+                <div><dt>2ルーム</dt><dd>1張りで寝室とリビングがそろう。そのぶん重く、広い区画が必要</dd></div>
+                <div><dt>ドーム型</dt><dd>設営と撤収が短く、荷物も少ない。日よけのタープは別に用意</dd></div>
+              </dl>
+              <a href="#sec-merit">形ごとの違い</a>
+            </div>
+          </div>
+          <div class="first-row">
+            <h3>雨への強さ</h3>
+            <div>
+              <p class="first-key">耐水圧は、1,500mm以上</p>
+              <p>一般的な強い雨に耐えられる目安は1,500〜2,000mmです。床も1,500mm以上あると、地面からの浸水を防げます。</p>
+            </div>
+          </div>
+          <div class="first-row">
+            <h3>買う前に測る</h3>
+            <div>
+              <ul class="first-care">
+                <li><b>キャンプ場の区画。</b>大きい2ルームは、8m×8mほどの区画でもロープの分まで考えて選びます。</li>
+                <li><b>車の荷室。</b>しまったときの長さは、65〜75cm前後が目安です。</li>
+              </ul>
+              <a href="#sec-compare">10張りを同じ項目で比べる</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec step" id="sec-guides">
+          <img class="step-img" src="image/tent-guide/forest-tents.jpg" alt="" loading="lazy" />
+          <div class="step-head"><span class="rank" aria-hidden="true">1</span><h2>選ぶ前に知っておきたいこと</h2></div>
           <p class="lead">気になる項目だけ開いて読めます。時間がなければ、4の「選び方」だけでも十分です。</p>
           <div class="topics">
             <details class="topic" id="sec-basic">
@@ -487,9 +659,9 @@
           </div>
         </section>
 
-        <section class="sec" id="sec-compare">
-          <span class="en">Compare</span>
-          <h2>おすすめ10張りを同じ項目で比べる</h2>
+        <section class="sec step" id="sec-compare">
+          <img class="step-img" src="image/tent-guide/meadow.jpg" alt="" loading="lazy" />
+          <div class="step-head"><span class="rank" aria-hidden="true">2</span><h2>おすすめ10張りを同じ項目で比べる</h2></div>
           <p class="lead">3本のYouTube動画で紹介された28張りの口コミを調べ、「初めての1張りとして失敗しにくいか」で順位をつけました。名前を押すと、くわしい説明に移動します。</p>
           <p class="hint">横にスクロールできます →</p>
           <div class="scroll cmp" tabindex="0" role="region" aria-label="10張りの比較表">
@@ -501,10 +673,9 @@
           <p class="note" style="margin-top:12px;">「4人で寝る幅」は、公式の寝室幅を4で割った1人分の幅です。<mark>60cmを大きく超えるほど、荷物や寝返りに余裕があります</mark>。「—」は公式ページで数字を確認できなかった項目です。価格と仕様は2026年12月に調べたもので、変わることがあります。</p>
         </section>
 
-        <section class="sec" id="sec-recommend">
-          <img class="break" src="image/tent-guide/scene-bubbles.jpg" alt="木陰でシャボン玉を吹く子どもたち" loading="lazy" />
-          <span class="en">Recommend</span>
-          <h2>家族向けテントおすすめ10選</h2>
+        <section class="sec step" id="sec-recommend">
+          <img class="step-img" src="image/tent-guide/scene-bubbles.jpg" alt="" loading="lazy" />
+          <div class="step-head"><span class="rank" aria-hidden="true">3</span><h2>家族向けおすすめ10選</h2></div>
           <p class="lead">それぞれ「どんなテントか」はメーカー公式の説明をもとに、かみくだいて書いています。「使った人の声」はレビューやブログから集めたものです。<mark>編集部が10張りを実際に使って比べたものではありません</mark>。</p>
           <div class="filter" aria-label="おすすめテントの絞り込み">
             <div class="filter-row"><span class="filter-label">季節・天気</span>
@@ -521,14 +692,13 @@
           <div class="empty" id="empty" hidden><p>この条件に合うテントはありません。季節か人数のどちらかを「すべて」に戻してみてください。</p></div>
         </section>
 
-        <section class="sec" id="sec-faq">
-          <span class="en">FAQ</span>
-          <h2>よくある質問</h2>
+        <section class="sec step" id="sec-faq">
+          <img class="step-img" src="image/tent-guide/scene-gear.jpg" alt="" loading="lazy" />
+          <div class="step-head"><span class="rank" aria-hidden="true">4</span><h2>よくある質問</h2></div>
           <div class="topics" id="faq"></div>
         </section>
 
-        <section class="sec" id="gear-index">
-          <span class="en">Next</span>
+        <section class="sec step" id="gear-index">
           <h2>これから公開する解説</h2>
           <p class="lead">次のテーマを準備しています。</p>
           <div class="more-list" id="gear"></div>
@@ -542,7 +712,11 @@
     <div tabindex="0" role="region" aria-label="拡大した図"><img src="image/tent-guide/select-points.jpg" alt="" loading="lazy" /></div>
   </dialog>
 
-  <footer class="site-footer"><div class="wrap"><b>CAMP BASE</b>ファミリーキャンプの道具選び・設営ガイド</div></footer>
+  <footer class="site-footer"><div class="wrap">
+    <p class="footer-brand">CAMP BASE</p>
+    <p>ファミリーキャンプの道具選びガイド。使った人の声は公開されているレビューやブログを要約し、出典を載せています。</p>
+    <p><a href="index.html">家族キャンプの準備ガイドへ</a></p>
+  </div></footer>
 
   <script>
     /* =========================================================
@@ -1348,6 +1522,12 @@
       $("#criteria").innerHTML = CRITERIA.map((c) => `<div><h3>${c.title}</h3><p class="pt">${c.summary}</p><p>${mk(c.detail)}</p></div>`).join("");
       $("#faq").innerHTML = FAQ_ITEMS.map((f) => `<details class="topic"><summary><span class="no">Q</span><span><span class="t">${f.q}</span></span></summary><div class="topic-body"><p><strong>${f.shortA}</strong></p><p style="margin-top:8px;">${mk(f.detail)}</p></div></details>`).join("");
       $("#gear").innerHTML = GEAR.map((g) => `<div><b>${g.name}</b><span>${g.sub}</span></div>`).join("");
+      /* 解説の項目へのリンクは、開いてから移動する */
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href^="#sec-"]');
+        const d = a && $(a.getAttribute("href"));
+        if (d && d.matches("details")) d.open = true;
+      });
       document.addEventListener("click", (e) => {
         if (!e.target.closest("[data-close]")) return;
         const d = e.target.closest("details");
@@ -1356,7 +1536,7 @@
     }
 
     function initToc() {
-      const items = [["sec-guides", "選ぶ前に知っておきたいこと"], ["sec-compare", "10張りの比較表"], ["sec-recommend", "おすすめ10選"], ...TENTS.map((t, i) => [`tent-${t.id}`, `${i + 1}位 ${t.name.replace(/（.*/, "")}`, 1]), ["sec-faq", "よくある質問"]];
+      const items = [["sec-first", "まずこれだけ"], ["sec-guides", "1. 選ぶ前に知っておきたいこと"], ["sec-compare", "2. 10張りの比較表"], ["sec-recommend", "3. おすすめ10選"], ...TENTS.map((t, i) => [`tent-${t.id}`, `${i + 1}位 ${t.name.replace(/（.*/, "")}`, 1]), ["sec-faq", "4. よくある質問"]];
       $$("[data-toc]").forEach((n) => { n.innerHTML = items.map(([id, l, sub]) => `<a href="#${id}"${sub ? ' class="sub"' : ""}>${l}</a>`).join(""); });
       const mark = () => {
         let cur = "";
@@ -1381,6 +1561,261 @@
     }
 
     initTents(); initGuides(); initToc(); initMarks();
+    /* 読み込めない写真は、壊れた画像の印を出さずに隠す */
+    document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.hidden = true; }, true);
+  </script>
+  <script>
+    /* ここから下は CAMP BASE 本体（script.js・calm.js）と共通の動き */
+    function initRoad() {
+      document.querySelector(".site-header").insertAdjacentHTML("beforeend", `
+        <div class="road" aria-hidden="true">
+          <svg class="road-car" viewBox="0 0 60 42"><path fill="#b5673a" d="M14 10h20v8H14z"/><path fill="#ffcf4a" d="M20 5h17v6H20z"/><path fill="#d93829" d="M4 34V26c0-2 2-4 4-4l6-6c1-1 2-2 4-2h18c2 0 4 1 5 3l5 7h4c4 0 6 3 6 6v4z"/><path fill="#dff2fa" d="M18 18h9v7H13zM30 18h7l5 7H30z"/><path fill="#ffe27a" d="M52 26h4v4h-4z"/><g fill="#26302b"><circle cx="16" cy="35" r="6"/><circle cx="44" cy="35" r="6"/></g><g fill="#fff"><circle cx="16" cy="35" r="2.4"/><circle cx="44" cy="35" r="2.4"/></g></svg>
+          <svg class="road-goal" viewBox="-60 -66 120 66"><path fill="#2b7a4b" d="M0-58 56 0H-56z"/><path fill="#1f5c38" d="M0-58 56 0H22z"/><path fill="#fff3cf" d="M0-36 17 0H-17z"/><path fill="#1f5c38" d="M0-36 17 0H8z"/><path stroke="#4a3524" stroke-width="3" stroke-linecap="round" d="M-4-64 2-54M4-64-2-54"/></svg>
+        </div>`);
+      const road = document.querySelector(".road");
+      const car = road.querySelector(".road-car");
+      let queued = false;
+      const drive = () => {
+        queued = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+        car.style.transform = `translateX(${12 + progress * (road.clientWidth - 104)}px)`;
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(drive); } };
+      addEventListener("scroll", queue, { passive: true });
+      addEventListener("resize", queue, { passive: true });
+      // 項目の開閉や写真の読み込みでページの長さが変わっても、位置を合わせる
+      if ("ResizeObserver" in window) new ResizeObserver(queue).observe(document.body);
+      drive();
+    }
+    document.addEventListener("DOMContentLoaded", initRoad);
+
+    // 大人向けの動き。script.js のあとに読み込む。calm.css とこの1枚を外せば元に戻る
+    document.addEventListener("DOMContentLoaded", () => {
+      const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+      // 画面に入っているものだけ動かす
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        en.target.classList.toggle("is-live", en.isIntersecting);
+        if (en.target.onLive) en.target.onLive(en.isIntersecting);
+      }));
+
+      /* ---------- 上部の車 ---------- */
+      const road = document.querySelector(".road");
+      const carEl = road.querySelector(".road-car");
+      const wheel = (x) => `<g transform="translate(${x} 35)"><g class="wheel"><circle r="6" fill="#26302b"/><circle r="3.4" fill="#fff"/><path stroke="#26302b" stroke-width="1.3" d="M-3.4 0h6.8M0-3.4v6.8"/></g></g>`;
+      const oldWheels = [...carEl.children].slice(-2);
+      oldWheels.forEach((g) => g.remove());
+      carEl.innerHTML = `<g class="car-body">${carEl.innerHTML}</g>${wheel(16)}${wheel(44)}`;
+      const wheels = carEl.querySelectorAll(".wheel");
+      const goal = road.querySelector(".road-goal");
+      goal.style.overflow = "visible";
+      goal.children[2].setAttribute("class", "goal-door");
+      goal.insertAdjacentHTML("afterbegin", `<defs><radialGradient id="goalGlow"><stop offset="0" stop-color="#ffc65c" stop-opacity=".75"/><stop offset="1" stop-color="#ffc65c" stop-opacity="0"/></radialGradient></defs><ellipse class="goal-glow" cx="0" cy="-22" rx="82" ry="58" fill="url(#goalGlow)"/>`);
+
+      // 車の後ろの空。読み進めると、朝 → 昼 → 夕焼け → 夜
+      road.insertAdjacentHTML("beforebegin", `
+        <div class="sky" aria-hidden="true">
+          <i class="sky-day"></i><i class="sky-dusk"></i><i class="sky-night"></i>
+          <b class="sun"></b><b class="moon"></b>
+          <i class="ground"></i><i class="ground dark"></i>
+        </div>`);
+      const sky = road.previousElementSibling;
+      const [day, dusk, night, sun, moon, , dark] = sky.children;
+      const ramp = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+      const paintSky = (p) => {
+        day.style.opacity = ramp(p, .06, .24);
+        dusk.style.opacity = ramp(p, .5, .68);
+        night.style.opacity = dark.style.opacity = ramp(p, .76, .9);
+        const s = ramp(p, 0, .8), m = ramp(p, .8, .95);
+        sun.style.transform = `translate(${((.1 + .76 * s) * sky.clientWidth).toFixed(1)}px, ${(31 - 27 * Math.sin(Math.PI * (.12 + .88 * s))).toFixed(1)}px)`;
+        moon.style.transform = `translate(${(.72 * sky.clientWidth).toFixed(1)}px, ${(30 - 25 * m).toFixed(1)}px)`;
+      };
+
+      let parked, waiting = false;
+      const roll = () => {
+        waiting = false;
+        const x = parseFloat(carEl.style.transform.slice(11)) || 0;
+        if (!still.matches) wheels.forEach((w) => w.setAttribute("transform", `rotate(${(x / 4) * 57.3})`));
+        const max = document.documentElement.scrollHeight - innerHeight;
+        paintSky(max > 0 ? ramp(scrollY, 0, max) : 0);
+        road.classList.toggle("is-arrived", scrollY >= document.documentElement.scrollHeight - innerHeight - 4);
+      };
+      addEventListener("scroll", () => {
+        road.classList.add("is-driving");
+        clearTimeout(parked);
+        parked = setTimeout(() => road.classList.remove("is-driving"), 180);
+        if (!waiting) { waiting = true; requestAnimationFrame(roll); }
+      }, { passive: true });
+
+      new ResizeObserver(() => { if (!waiting) { waiting = true; requestAnimationFrame(roll); } }).observe(document.body);
+      roll();
+
+      /* ---------- 見出し横の線画（96×96） ---------- */
+      const ART = {
+        "sec-guides": `<path d="M48 22 14 76h68zM48 22l-4-7M48 22l4-7M23 62 8 78M73 62l15 16"/><path d="M48 26v50M48 26 62 76"/><path class="mv flap hot" fill="#fff" d="M48 26c-3 16-8 34-16 50h16z"/>`,
+        "sec-compare": `<path d="M25 46 8 74h34zM67 24 44 74h46z"/><path class="hot" d="M8 84h34M8 80v8M42 80v8M48 84h40M48 80v8M88 80v8"/>`,
+        "sec-recommend": `<circle class="mv breathe halo" cx="48" cy="54" r="35"/><path d="M34 26c0-20 28-20 28 0M36 26h24l5 8H31zM34 34h28v34H34zM31 68h34l3 12H28z"/><path class="mv wick amber" d="M48 63c-8 0-9-8-4-13 1 2 2 3 3 3-1-5 1-9 4-11 0 5 5 7 5 13 0 5-3 8-8 8z"/>`,
+        "sec-faq": `<path d="M12 16h72v48H46L30 80V64H12z"/><path class="hot" d="M39 34c0-13 19-13 19-1 0 8-10 7-10 14M48 54v1"/>`
+      };
+      // 見出しの数字。日めくりのように、ひとつ前の数字からめくれる
+      const settle = (rank) => { rank.classList.remove("is-flap", "is-turning"); rank.querySelectorAll("i").forEach((i) => i.remove()); };
+      const loadFlap = (rank) => {
+        const now = rank.textContent, old = now - 1;
+        rank.classList.add("is-flap");
+        rank.insertAdjacentHTML("beforeend", `<i class="up">${now}</i><i class="down">${old}</i><i class="up turn-old">${old}</i><i class="down turn-new">${now}</i>`);
+      };
+      const flip = (rank) => {
+        rank.classList.add("is-turning");
+        rank.querySelector(".turn-new").addEventListener("animationend", () => settle(rank));
+      };
+      // 印刷するときは、描き終わった状態にする
+      addEventListener("beforeprint", () => {
+        document.querySelectorAll(".rank.is-flap").forEach(settle);
+        document.querySelectorAll(".line-art").forEach((svg) => { pen.unobserve(svg); svg.classList.remove("is-blank", "is-drawing"); });
+      });
+
+      // 画面に入ったときに、一度だけ描く。描き終わったら、いつもの小さな動きに移る
+      const pen = new IntersectionObserver((entries) => entries.forEach(({ target: svg, isIntersecting }) => {
+        if (!isIntersecting) return;
+        pen.unobserve(svg);
+        svg.classList.replace("is-blank", "is-drawing");
+        flip(svg.parentElement.querySelector(".rank"));
+        setTimeout(() => svg.classList.remove("is-drawing"), 1300 + 150 * svg.querySelectorAll(".ink").length);
+      }), { rootMargin: "-90px 0px -14% 0px", threshold: .6 });
+      Object.entries(ART).forEach(([id, art]) => {
+        const head = document.querySelector(`#${id} .step-head`);
+        head.insertAdjacentHTML("beforeend", `<svg class="line-art" viewBox="0 0 96 96" aria-hidden="true">${art}</svg>`);
+        const svg = head.lastElementChild;
+        io.observe(svg);
+        if (still.matches) return;
+        // 一筆ずつ描けるように、ひと続きの線ごとに分ける
+        svg.querySelectorAll("path:not(.route):not(.steam):not(.amber)").forEach((el) => {
+          if (el.closest(".amber")) return;
+          el.getAttribute("d").split(/(?=M)/).forEach((d) => {
+            const one = el.cloneNode();
+            one.setAttribute("d", d);
+            el.before(one);
+          });
+          el.remove();
+        });
+        const strokes = svg.querySelectorAll("path:not(.route):not(.steam):not(.amber), circle:not(.halo):not(.ember)");
+        strokes.forEach((el, i) => {
+          el.setAttribute("pathLength", "1");
+          el.classList.add("ink");
+          el.style.setProperty("--i", i);
+        });
+        svg.style.setProperty("--n", strokes.length);
+        svg.classList.add("is-blank");
+        loadFlap(head.querySelector(".rank"));
+        pen.observe(svg);
+      });
+
+      /* ---------- 項目の開閉 ---------- */
+      // 上からするっと広がり、写真が少し遅れて現れる。目次から開いたときは、すぐ全部見せる
+      const moving = new WeakMap();
+      document.addEventListener("click", (e) => {
+        const summary = e.target.closest(".topic > summary");
+        if (!summary || still.matches || !summary.animate) return;
+        const box = summary.parentElement;
+        if (moving.has(box)) { e.preventDefault(); return; }
+        e.preventDefault();
+        const opening = !box.open;
+        const from = box.offsetHeight;
+        if (opening) box.open = true;
+        // 画面の外まで動かすと速すぎて見えないので、見えている高さまでにする
+        const seen = Math.max(200, innerHeight - box.getBoundingClientRect().top + 40);
+        const shut = summary.offsetHeight + 2;
+        const steps = opening ? [from, Math.min(box.offsetHeight, from + seen)] : [Math.min(from, shut + seen), shut];
+        box.style.overflow = "hidden";
+        if (opening) {
+          [...box.querySelectorAll("img")].filter((img) => img.getClientRects().length && img.getBoundingClientRect().top < innerHeight).slice(0, 8).forEach((img, i) =>
+            img.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 200 + i * 90, easing: "cubic-bezier(.2, .7, .3, 1)", fill: "backwards" }));
+        }
+        const a = box.animate([{ height: `${steps[0]}px` }, { height: `${steps[1]}px` }], { duration: opening ? 480 : 280, easing: "cubic-bezier(.25, .8, .3, 1)", fill: "forwards" });
+        moving.set(box, a);
+        a.finished.catch(() => {}).then(() => {
+          if (!opening) box.open = false;
+          a.cancel();
+          box.style.overflow = "";
+          moving.delete(box);
+        });
+      });
+
+      /* ---------- 夜の焚き火 ---------- */
+      // いつも同じ景色になるよう、決まった種から散らす
+      let seed = 7;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const stars = Array.from({ length: 64 }, () => `<circle class="star" cx="${(rnd() * 1280).toFixed()}" cy="${(rnd() ** 1.4 * 215).toFixed()}" r="${(0.6 + rnd() * 1.1).toFixed(1)}" fill="#f4ead2"/>`).join("");
+      const pine = (x, y, h) => {
+        const w = h * 0.2;
+        let d = `M${x} ${y - h}`;
+        for (let i = 1; i <= 6; i++) d += `L${(x + w * i / 6 + 1).toFixed(1)} ${(y - h + h * .9 * i / 6).toFixed(1)}L${(x + w * i / 6 * .5).toFixed(1)} ${(y - h + h * .9 * i / 6 - 2).toFixed(1)}`;
+        d += `L${x + 2} ${y}L${x - 2} ${y}`;
+        for (let i = 6; i >= 1; i--) d += `L${(x - w * i / 6 * .5).toFixed(1)} ${(y - h + h * .9 * i / 6 - 2).toFixed(1)}L${(x - w * i / 6 - 1).toFixed(1)} ${(y - h + h * .9 * i / 6).toFixed(1)}`;
+        return d + "z";
+      };
+      const forest = (y, min, max, step) => { let d = ""; for (let x = -10; x < 1300; x += step * (0.6 + rnd() * .8)) d += pine(+x.toFixed(), y + 6, min + rnd() * (max - min)); return d; };
+      const near = [[318, 210], [366, 150], [408, 184], [872, 196], [914, 146], [962, 218], [1050, 160], [1120, 200], [1205, 170], [60, 190], [130, 150], [210, 200], [262, 140]].map(([x, h]) => pine(x, 362, h)).join("");
+      const chair = (x, dir) => `<g transform="translate(${x} 384) scale(${dir} 1)"><path fill="#0a121b" d="M-26-50c-1-3 4-4 5-1l10 28 26 1c3 0 3 4 0 4l-29 1z"/><path fill="none" stroke="#0a121b" stroke-width="2.6" stroke-linecap="round" d="M-13-20 12 0M14-20-14 0M-20-34H8"/><path fill="none" stroke="#e08a3c" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" d="M-10-24l25 1M9-34h-8"/></g>`;
+      const sparks = Array.from({ length: 12 }, (_, i) => `<circle class="spark" cx="${(626 + rnd() * 28).toFixed()}" cy="${(330 + rnd() * 20).toFixed()}" r="${(0.9 + rnd()).toFixed(1)}" fill="#ffb65a" style="--dx:${(rnd() * 90 - 35).toFixed()}px;animation-delay:-${(i * .53).toFixed(2)}s;animation-duration:${(3.4 + rnd() * 3).toFixed(1)}s"/>`).join("");
+      document.querySelector(".site-footer").insertAdjacentHTML("beforebegin", `
+        <svg class="campfire" viewBox="0 0 1280 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="夜のキャンプ場。テントの前で焚き火が静かに燃えている">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#101d2d"/><stop offset=".55" stop-color="#1f3448"/><stop offset=".82" stop-color="#3f5160"/></linearGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#ffa347" stop-opacity=".62"/><stop offset=".4" stop-color="#f0812f" stop-opacity=".24"/><stop offset="1" stop-color="#f0812f" stop-opacity="0"/></radialGradient>
+            <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9994f"/><stop offset="1" stop-color="#f3bd6b"/></linearGradient>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h1280v440H0z"/>${stars}
+          <path fill="#2a4052" d="M0 268c90-30 150-64 240-50s140 40 230 8 150-60 250-34 150 50 260 22 190-44 300-6v232H0z"/>
+          <path fill="#1b2e3d" d="${forest(312, 34, 74, 19)}M0 306h1280v134H0z"/>
+          <path fill="#111f2b" d="${near}M0 352c220-12 420-8 640-4s430-6 640 2v90H0z"/>
+          <g transform="translate(772 372)"><path fill="#6b4a2c" d="M0-104 92 0H-70z"/><path fill="url(#canvas)" d="M0-104 34 0H-70z"/><path fill="#3a2919" d="M0-104 34 0h58z" opacity=".55"/><path fill="#ffe0a0" d="M-6-70 10 0h-46z"/><path stroke="#2c2016" stroke-width="2" d="M-6-70-14 0"/><path stroke="#0a121b" stroke-width="1.4" d="M-44-38-100 4M58-38l52 42"/></g>
+          <path fill="#0b131c" d="M0 384c200-20 420-16 640-10s440-12 640 2v64H0z"/>
+          <ellipse id="fireLight" cx="640" cy="336" rx="300" ry="104" fill="url(#glow)"/>
+          ${chair(536, 1)}
+          <g id="flames" transform="translate(640 380)"><path fill="#e4572b"/><path fill="#f79433"/><path fill="#ffd676"/></g>
+          <g stroke-linecap="round"><path stroke="#1c120b" stroke-width="10" d="M612 388l54-14M668 389l-54-15"/><path stroke="#7a4524" stroke-width="2" d="M622 381l38-10M658 382l-36-10"/></g>
+          <path fill="none" stroke="#26313a" stroke-width="5" stroke-linecap="round" d="M598 392c22 8 62 8 84 0"/>
+          ${sparks}
+        </svg>`);
+
+      // 炎の輪郭を毎回なめらかに描き直す。上にいくほど大きくゆれる
+      const scene = document.querySelector(".campfire");
+      const layers = scene.querySelectorAll("#flames path"), light = scene.querySelector("#fireLight");
+      const tongue = (t, x, w, h, p) => {
+        const N = 9, L = [], R = [];
+        const tall = h * (1 + .09 * Math.sin(t * 2.7 + p) + .06 * Math.sin(t * 4.9 + p * 2));
+        for (let i = 0; i <= N; i++) {
+          const u = i / N, half = w * Math.pow(1 - u, .85) * Math.pow(u + .12, .4) * 1.35;
+          const lean = u * u * w * (.42 * Math.sin(t * 2.1 + p - u * 2.6) + .2 * Math.sin(t * 4.3 + p * 3 - u * 5));
+          const lick = u * (1 - u) * w * .5;
+          L.push([x + lean - half + lick * Math.sin(t * 3.7 + p - u * 7), -u * tall]);
+          R.push([x + lean + half + lick * Math.sin(t * 3.3 + p * 1.7 - u * 7 + 2), -u * tall]);
+        }
+        const pts = [...L, ...R.reverse().slice(1)];
+        let d = `M${pts[0][0].toFixed(1)} 0`;
+        for (let i = 1; i < pts.length - 1; i++) {
+          const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+          d += `Q${ax.toFixed(1)} ${ay.toFixed(1)} ${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2).toFixed(1)}`;
+        }
+        return d + `L${pts[pts.length - 1][0].toFixed(1)} 0z`;
+      };
+      const draw = (t) => {
+        layers[0].setAttribute("d", tongue(t, 0, 27, 98, 0) + tongue(t, -17, 15, 58, 2.1) + tongue(t, 18, 15, 66, 4.2));
+        layers[1].setAttribute("d", tongue(t * 1.1, 0, 19, 68, .8) + tongue(t * 1.1, 13, 9, 40, 3.6));
+        layers[2].setAttribute("d", tongue(t * 1.2, -1, 11, 38, 1.5));
+        light.setAttribute("opacity", (.88 + .08 * Math.sin(t * 3.1) + .05 * Math.sin(t * 7.3)).toFixed(3));
+      };
+      draw(1.2);
+      let frame = 0;
+      const loop = (ms) => { draw(ms / 1000); frame = requestAnimationFrame(loop); };
+      scene.onLive = (on) => {
+        cancelAnimationFrame(frame);
+        if (on && !still.matches) frame = requestAnimationFrame(loop);
+      };
+      io.observe(scene);
+    });
   </script>
 </body>
 </html>
