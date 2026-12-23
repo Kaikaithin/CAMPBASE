@@ -820,10 +820,11 @@
         type: "ドーム型2ルーム",
         seasons: ["summer", "rain"],
         peopleTags: ["mid", "large"],
-        affiliate: "",
+        affiliate: "<a href=\"https://hb.afl.rakuten.co.jp/ichiba/5b61a435.a0505371.5b61a436.3d8759f8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcoleman%2Fcol1097%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\"><img src=\"https://hbb.afl.rakuten.co.jp/hgb/5b61a435.a0505371.5b61a436.3d8759f8/?me_id=1435021&item_id=10000973&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fcoleman%2Fcabinet%2F7%2F1%2F712029423901.jpg%3F_ex%3D300x300&s=300x300&t=pict\" border=\"0\" style=\"margin:2px\" alt=\"\" title=\"\"></a>",
         thumb: "",
         photo: "image/tent-guide/coleman-toughscreen.jpg",
         photoNote: "",
+        affiliateNote: "写真はTANカラーです。",
         bestFor: "夏に出かけることが多い、小さな子どものいる家族",
         tagline: "夏の朝の、暑さとまぶしさを減らせる",
         about: "光をさえぎる生地を使った「ダークルーム」の2ルームです。",
@@ -1511,7 +1512,9 @@
     function tentHtml(t, i) {
       const plan = planSvg(t);
       const planFig = plan ? `<figure class="visual">${plan}<figcaption>寸法をもとに描いた、上から見た広さの図です。${t.inner ? "寝室には大人4人を並べました。寝室の位置は目安です。" : "寝室の寸法は確認できていません。"}</figcaption></figure>` : "";
-      const photo = t.affiliate ? `<figure class="visual aff">${t.affiliate}<figcaption>画像を押すと、楽天市場の商品ページに移動します（広告）</figcaption></figure>` : t.photo ? `<figure class="visual"><img class="photo" src="${t.photo}" alt="${t.maker} ${t.photoNote ? "のテント" : t.name}" loading="lazy" />${t.photoNote ? `<figcaption>${t.photoNote}</figcaption>` : ""}</figure>` : "";
+      /* 広告の画像を読み込めないときだけ、手持ちの写真を代わりに出す */
+      const own = (spare) => t.photo ? `<figure class="visual"${spare ? " hidden" : ""}><img class="photo" src="${t.photo}" alt="${t.maker} ${t.photoNote ? "のテント" : t.name}" loading="lazy" />${t.photoNote ? `<figcaption>${t.photoNote}</figcaption>` : ""}</figure>` : "";
+      const photo = t.affiliate ? `<figure class="visual aff">${t.affiliate}<figcaption>${t.affiliateNote || ""}画像を押すと、楽天市場の商品ページに移動します（広告）</figcaption></figure>${own(true)}` : own(false);
       return `<article class="tent ${i < 3 ? "top3" : ""}" id="tent-${t.id}">
         <header class="tent-head">
           <span class="rank">${i + 1}<small>位</small></span>
@@ -1651,7 +1654,9 @@
     document.addEventListener("error", (e) => { if (e.target.tagName !== "IMG") return;
       e.target.hidden = true;
       /* 広告の画像を読み込めないときは、枠ごと隠す */
-      const aff = e.target.closest(".aff"); if (aff) aff.hidden = true; }, true);
+      const aff = e.target.closest(".aff"); if (!aff) return;
+      aff.hidden = true;
+      if (aff.nextElementSibling.matches(".visual")) aff.nextElementSibling.hidden = false; }, true);
   </script>
   <script>
     /* ここから下は CAMP BASE 本体（script.js・calm.js）と共通の動き */
