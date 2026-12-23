@@ -212,6 +212,9 @@
     .spec dt { font-size: .8125rem; font-weight: 700; color: var(--accent-green); line-height: 1.5; margin-bottom: 4px; }
     .spec .big { font-family: var(--en); font-weight: 800; font-size: 1.125rem; line-height: 1.45; }
     .spec small { display: block; margin-top: 2px; font-size: .75rem; color: var(--text-sub); line-height: 1.6; }
+    /* 身長170cmの人と比べる小さな図 */
+    .spec svg { width: auto; height: 56px; margin-top: 8px; }
+    .spec + .note { margin-top: 10px; font-size: .75rem; }
     .cols { display: grid; gap: 16px; }
     .cols > div { padding: 20px 22px; border-radius: 12px; background: var(--voice); }
     .cols h5 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
@@ -770,7 +773,7 @@
         peopleTags: [
           "mid"
         ],
-        affiliate: "",
+        affiliate: "<a href=\"https://hb.afl.rakuten.co.jp/ichiba/5b619ccc.3ea0ee06.5b619ccd.152813f7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsnowpeak-official%2Ftp-259%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\"><img src=\"https://hbb.afl.rakuten.co.jp/hgb/5b619ccc.3ea0ee06.5b619ccd.152813f7/?me_id=1421232&item_id=10001411&pc=https%3A%2F%2Fimage.rakuten.co.jp%2Fsnowpeak-official%2Fcabinet%2F09899554%2F11403621%2Fimgrc0178344326.jpg%3F_ex%3D300x300&s=300x300&t=pict\" border=\"0\" style=\"margin:2px\" alt=\"\" title=\"\"></a>",
         thumb: "",
         photo: "",
         photoNote: "",
@@ -1464,24 +1467,51 @@
 
     const perPerson = (t) => t.inner ? Math.round(t.inner[0] / 4) : null;
 
+    /* 身長170cmの人と比べる小さな図（単位はcm）。同じ項目なら、どのテントも同じ縮尺 */
+    const person = (x, y) => `<g transform="translate(${x} ${y})" fill="#d93829"><circle cy="-157" r="13"/><rect x="-20" y="-140" width="40" height="76" rx="13"/><rect x="-16" y="-84" width="14" height="84" rx="6"/><rect x="2" y="-84" width="14" height="84" rx="6"/></g>`;
+    const scaleFig = (w, h, label, body) => `<svg viewBox="-3 -3 ${w + 6} ${h + 6}" preserveAspectRatio="xMinYMax meet" role="img" aria-label="${label}">${body}</svg>`;
+    const scaleShape = 'fill="#dbe9e0" stroke="#2d5a3f" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"';
+    function outerFig(t) {
+      const [L, , H] = t.outer, x = 60, g = 215, r = x + L;
+      const d = t.type === "ドーム型"
+        ? `M${x} ${g}C${x + L * .15} ${g - H * 1.333} ${r - L * .15} ${g - H * 1.333} ${r} ${g}z`
+        : `M${x} ${g}C${x + L * .03} ${g - H * .8} ${x + L * .1} ${g - H} ${x + L * .24} ${g - H}H${r - L * .24}C${r - L * .1} ${g - H} ${r - L * .03} ${g - H * .8} ${r} ${g}z`;
+      return scaleFig(745, g, `身長170cmの人と、長さ${L}cm、高さ${H}cmのテントを横から比べた図`, `<path d="${d}" ${scaleShape}/>${person(22, g)}`);
+    }
+    function innerFig(t) {
+      if (!t.inner) return "";
+      const [w, d] = t.inner;
+      return scaleFig(340, 250, `幅${w}cm、奥行${d}cmの寝室に、身長170cmの人が1人寝たところを上から見た図`, `<rect y="${250 - d}" width="${w}" height="${d}" ${scaleShape}/>${person(42, 250 - (d - 170) / 2)}`);
+    }
+    function packFig(t) {
+      let y = 172;
+      const bags = [t.pack, t.packNote || ""].filter((s) => s.includes("×")).map((s) => {
+        const n = s.match(/\d+/g).map(Number);
+        const [l, h] = s.includes("直径") ? [n[1], n[0]] : [n[0], n[2]];
+        y -= h;
+        return `<rect x="56" y="${y}" width="${l}" height="${h}" rx="7" ${scaleShape}/>`;
+      }).join("");
+      return scaleFig(140, 172, `身長170cmの人と、しまったテント（${t.pack}）を並べた図`, `${bags}${person(22, 172)}`);
+    }
+
     function specHtml(t) {
-      const item = (k, v, n) => `<div><dt>${k}</dt><dd><span class="big">${v}</span>${n ? `<small>${n}</small>` : ""}</dd></div>`;
-      return `<dl class="spec">
+      const item = (k, v, n, fig = "") => `<div><dt>${k}</dt><dd><span class="big">${v}</span>${n ? `<small>${n}</small>` : ""}${fig}</dd></div>`;
+      return `<div><dl class="spec">
         ${item("価格の目安", t.price, t.priceNote)}
-        ${item("寝室（幅×奥行）", t.inner ? `${t.inner[0]}×${t.inner[1]}cm` : t.innerAlt || "確認できず", t.inner ? `4人で寝ると1人約${perPerson(t)}cm${t.innerNote ? `。${t.innerNote}` : ""}` : t.innerNote)}
+        ${item("寝室（幅×奥行）", t.inner ? `${t.inner[0]}×${t.inner[1]}cm` : t.innerAlt || "確認できず", t.inner ? `4人で寝ると1人約${perPerson(t)}cm${t.innerNote ? `。${t.innerNote}` : ""}` : t.innerNote, innerFig(t))}
         ${item("重さ", t.kg, t.kgNote)}
         ${item("天井の高さ", `${t.outer[2]}cm`, t.outer[2] >= 190 ? "いちばん高い所で、大人が立てる" : t.outer[2] >= 170 ? "背の高い人は、少しかがむ高さ" : "中では腰をかがめて動く高さ")}
-        ${item("設営サイズ", `${t.outer[0]}×${t.outer[1]}cm`, t.outerNote || "ロープを張る分も必要です")}
+        ${item("設営サイズ", `${t.outer[0]}×${t.outer[1]}cm`, t.outerNote || "ロープを張る分も必要です", outerFig(t))}
         ${item("雨への強さ（耐水圧）", t.water, t.waterNote || "目安は1,500〜2,000mm以上")}
         ${item("定員", t.capacity)}
-        ${item("しまうサイズ", t.pack, t.packNote)}
-      </dl>`;
+        ${item("しまうサイズ", t.pack, t.packNote, packFig(t))}
+      </dl><p class="note">赤い人は身長170cmです。縮尺は項目ごとに違い、テントと袋の形は略図です。</p></div>`;
     }
 
     function tentHtml(t, i) {
       const plan = planSvg(t);
       const planFig = plan ? `<figure class="visual">${plan}<figcaption>寸法をもとに描いた、上から見た広さの図です。${t.inner ? "寝室には大人4人を並べました。寝室の位置は目安です。" : "寝室の寸法は確認できていません。"}</figcaption></figure>` : "";
-      const photo = t.affiliate ? `<div class="visual aff">${t.affiliate}</div>` : t.photo ? `<figure class="visual"><img class="photo" src="${t.photo}" alt="${t.maker} ${t.photoNote ? "のテント" : t.name}" loading="lazy" />${t.photoNote ? `<figcaption>${t.photoNote}</figcaption>` : ""}</figure>` : "";
+      const photo = t.affiliate ? `<figure class="visual aff">${t.affiliate}<figcaption>画像を押すと、楽天市場の商品ページに移動します（広告）</figcaption></figure>` : t.photo ? `<figure class="visual"><img class="photo" src="${t.photo}" alt="${t.maker} ${t.photoNote ? "のテント" : t.name}" loading="lazy" />${t.photoNote ? `<figcaption>${t.photoNote}</figcaption>` : ""}</figure>` : "";
       return `<article class="tent ${i < 3 ? "top3" : ""}" id="tent-${t.id}">
         <header class="tent-head">
           <span class="rank">${i + 1}<small>位</small></span>
@@ -1618,7 +1648,10 @@
 
     initTents(); initGuides(); initToc(); initMarks();
     /* 読み込めない写真は、壊れた画像の印を出さずに隠す */
-    document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.hidden = true; }, true);
+    document.addEventListener("error", (e) => { if (e.target.tagName !== "IMG") return;
+      e.target.hidden = true;
+      /* 広告の画像を読み込めないときは、枠ごと隠す */
+      const aff = e.target.closest(".aff"); if (aff) aff.hidden = true; }, true);
   </script>
   <script>
     /* ここから下は CAMP BASE 本体（script.js・calm.js）と共通の動き */
