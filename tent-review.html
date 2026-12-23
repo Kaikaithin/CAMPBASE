@@ -202,6 +202,12 @@
     /* 発行された画像は引き伸ばさない */
     .aff { text-align: center; }
     .aff img { display: inline-block; }
+    /* 「画像とテキスト」で発行したものは横624px。HTMLは変えず、せまい画面では縦に並べる */
+    .aff table { width: auto; margin: 0 auto; }
+    .aff td { padding: 0; border: 0; }
+    .aff td > div { max-width: 100%; }
+    .aff br { display: none; }
+    @media (max-width: 767px) { .aff :is(table, tbody, tr, td) { display: block; width: auto !important; max-width: 100%; } .aff td td { max-width: 308px !important; margin: 0 auto; } }
     .feat { display: grid; gap: 18px; margin-top: 20px; }
     .feat dt { font-weight: 700; line-height: 1.6; }
     .feat dd { font-size: .9375rem; color: var(--text-sub); }
@@ -763,6 +769,8 @@
        ・thumb … 比較表の順位と名前の間に出す小さな写真のパス（正方形に切り抜き）。空なら photo、それも空なら線画を表示
        ・affiliate と photo がどちらも空なら、商品名の下に寸法の図を表示
     ========================================================= */
+    /* AmazonアソシエイトのトラッキングID（例：xxxx-22）。入れると、全部のAmazonボタンに付く */
+    const AMAZON_TAG = "";
     const TENTS = [
       {
         id: "landnest-shelter",
@@ -895,7 +903,7 @@
           ["寝室の寸法（販売ページ）", "https://yocabito.jp/c/outdoor/6000000035579"],
           ["編集部が12張りを建てた比較（CAMP HACK）", "https://camphack.nap-camp.com/424"]
         ],
-        amazonUrl: "https://www.amazon.co.jp/s?k=QUICKCAMP%20%E3%82%AF%E3%83%BC%E3%83%B4%E3%82%A1%20KURVE",
+        amazonUrl: "https://www.amazon.co.jp/dp/B0BHD6D791",
         rakutenUrl: "https://search.rakuten.co.jp/search/mall/QUICKCAMP%20%E3%82%AF%E3%83%BC%E3%83%B4%E3%82%A1%20KURVE/",
         pros: [
           "Yahoo!ショッピングの購入者レビュー13件で平均4.46（星5が8件・星2が1件）。トンネル型が==初めてでも2人で30分ほどで建てられた==との声（Yahoo!ショッピング）。",
@@ -1168,7 +1176,7 @@
         peopleTags: [
           "mid"
         ],
-        affiliate: "",
+        affiliate: "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td><div style=\"border:1px solid #95a5a6;border-radius:.75rem;background-color:#FFFFFF;width:624px;margin:0px;padding:5px;text-align:center;overflow:hidden;\"><table><tr><td style=\"width:300px\"><a href=\"https://hb.afl.rakuten.co.jp/ichiba/5b61e077.d77dcb4d.5b61e078.0d5fff6f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fesportveryfast%2Fcp-0169%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIzMDB4MzAwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\"><img src=\"https://hbb.afl.rakuten.co.jp/hgb/5b61e077.d77dcb4d.5b61e078.0d5fff6f/?me_id=1341143&item_id=10002183&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fesportveryfast%2Fcabinet%2Fmatsusho_02%2Fcp-0169_1.jpg%3F_ex%3D300x300&s=300x300&t=picttext\" border=\"0\" style=\"margin:2px\" alt=\"\" title=\"\"></a></td><td style=\"vertical-align:top;width:308px;display: block;\"><p style=\"font-size:12px;line-height:1.4em;text-align:left;margin:0px;padding:2px 6px;word-wrap:break-word\"><a href=\"https://hb.afl.rakuten.co.jp/ichiba/5b61e077.d77dcb4d.5b61e078.0d5fff6f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fesportveryfast%2Fcp-0169%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIzMDB4MzAwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\">ogawa キャンパル テント 5人用 全天候型テント トンネル型テント ファミリーキャンプ アウトドア キャンプ CAMPAL JAPAN テント 5人用 アポロン 2788</a></p><div style=\"margin:15px;\"><a href=\"https://hb.afl.rakuten.co.jp/ichiba/5b61e077.d77dcb4d.5b61e078.0d5fff6f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fesportveryfast%2Fcp-0169%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIzMDB4MzAwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\"><img src=\"https://static.affiliate.rakuten.co.jp/makelink/rl.svg\" style=\"float:left;max-height:27px;width:auto;margin-top:5px\" ></a><a href=\"https://hb.afl.rakuten.co.jp/ichiba/5b61e077.d77dcb4d.5b61e078.0d5fff6f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fesportveryfast%2Fcp-0169%2F%3Fscid%3Daf_pc_bbtn&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIzMDB4MzAwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ==\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\"><div style=\"float:right;width:50%;height:32px;background-color:#bf0000;color:#fff!important;font-size:14px;font-weight:500;line-height:32px;margin-left:1px;padding: 0 12px;border-radius:16px;cursor:pointer;text-align:center;\"> 楽天で購入 </div></a></div></td></tr></table></div><br><p style=\"color:#000000;font-size:12px;line-height:1.4em;margin:5px;word-wrap:break-word\"></p></td></tr></table>",
         thumb: "",
         photo: "",
         photoNote: "",
@@ -1513,6 +1521,7 @@
       const plan = planSvg(t);
       const planFig = plan ? `<figure class="visual">${plan}<figcaption>寸法をもとに描いた、上から見た広さの図です。${t.inner ? "寝室には大人4人を並べました。寝室の位置は目安です。" : "寝室の寸法は確認できていません。"}</figcaption></figure>` : "";
       /* 広告の画像を読み込めないときだけ、手持ちの写真を代わりに出す */
+      const amazonHref = (u) => AMAZON_TAG ? `${u}${u.includes("?") ? "&" : "?"}tag=${encodeURIComponent(AMAZON_TAG)}` : u;
       const own = (spare) => t.photo ? `<figure class="visual"${spare ? " hidden" : ""}><img class="photo" src="${t.photo}" alt="${t.maker} ${t.photoNote ? "のテント" : t.name}" loading="lazy" />${t.photoNote ? `<figcaption>${t.photoNote}</figcaption>` : ""}</figure>` : "";
       const photo = t.affiliate ? `<figure class="visual aff">${t.affiliate}<figcaption>${t.affiliateNote || ""}画像を押すと、楽天市場の商品ページに移動します（広告）</figcaption></figure>${own(true)}` : own(false);
       return `<article class="tent ${i < 3 ? "top3" : ""}" id="tent-${t.id}">
@@ -1540,7 +1549,7 @@
         <p class="caution"><b>買う前に確認</b>${mk(t.caution)}</p>
         <div class="cta">
           <a class="btn main" href="${t.officialUrl}" target="_blank" rel="noopener noreferrer">公式ページで写真と在庫を見る</a>
-          <a class="btn" href="${t.amazonUrl}" target="_blank" rel="noopener noreferrer">Amazonで探す</a>
+          <a class="btn" href="${amazonHref(t.amazonUrl)}" target="_blank" rel="${AMAZON_TAG ? "nofollow sponsored noopener" : "noopener noreferrer"}">${t.amazonUrl.includes("/dp/") ? "Amazonで見る" : "Amazonで探す"}</a>
           <a class="btn" href="${t.rakutenUrl}" target="_blank" rel="noopener noreferrer">楽天市場で探す</a>
         </div>
       </article>`;
@@ -1548,7 +1557,8 @@
 
     function initTents() {
       $("#tents").innerHTML = TENTS.map(tentHtml).join("");
-      $("#adNote").hidden = !TENTS.some((t) => t.affiliate);
+      $("#adNote").hidden = !AMAZON_TAG && !TENTS.some((t) => t.affiliate);
+      if (AMAZON_TAG) $("#adNote").append("Amazonのアソシエイトとして、CAMP BASEは適格販売により収入を得ています。");
       $("#cmpBody").innerHTML = TENTS.map((t, i) => `<tr>
         <th scope="row"><a href="#tent-${t.id}"><span class="rk">${i + 1}</span><span class="thumb">${t.thumb || t.photo ? `<img src="${t.thumb || t.photo}" alt="" />` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 2.5 19h19zM12 11l-4 8M12 11l4 8"/></svg>`}</span><span><span class="nm">${t.name}</span><small>${t.maker.replace(/（.*/, "")}</small></span></a></th>
         <td>${t.bestFor}</td><td>${yen(t.price)}</td>
@@ -1654,7 +1664,7 @@
     document.addEventListener("error", (e) => { if (e.target.tagName !== "IMG") return;
       e.target.hidden = true;
       /* 広告の画像を読み込めないときは、枠ごと隠す */
-      const aff = e.target.closest(".aff"); if (!aff) return;
+      const aff = e.target.src.includes("//hbb.afl.") && e.target.closest(".aff"); if (!aff) return;
       aff.hidden = true;
       if (aff.nextElementSibling.matches(".visual")) aff.nextElementSibling.hidden = false; }, true);
   </script>
