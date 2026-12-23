@@ -1,31 +1,3 @@
-const TOPIC_ICONS = {
-      calendar: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
-      child: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>`,
-      tent: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20L12 4l9 16H3z"/><path d="M12 4v16"/></svg>`,
-      clock: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
-      checklist: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><polyline points="8 11 10.5 13.5 16 8"/><line x1="8" y1="17" x2="16" y2="17"/></svg>`,
-      bed: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v11"/><path d="M21 11v7"/><path d="M3 14h18"/><path d="M7 14v-3h4v3"/><path d="M11 11h7a3 3 0 0 1 3 3"/></svg>`,
-      chair: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v10h12"/><path d="M6 14l-2 6"/><path d="M18 14l2 6"/></svg>`,
-      pan: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="13" r="6"/><line x1="15.5" y1="10.5" x2="21" y2="8"/></svg>`,
-      meal: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16a8 8 0 0 1-16 0z"/><line x1="3" y1="13" x2="21" y2="13"/><line x1="9" y1="8" x2="9" y2="10"/><line x1="15" y1="8" x2="15" y2="10"/></svg>`,
-      flame: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 3 5 5.5 5 9a5 5 0 0 1-10 0c0-2 1-4 2.5-5.5C9.5 8 10.5 9 12 9c0-2.5-.5-4 0-6z"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`,
-      globe: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18z"/></svg>`,
-      basket: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1.5 9h-13L4 10z"/><path d="M8 10l3-5"/><path d="M16 10l-3-5"/></svg>`,
-      leaf: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 19 5c0 8-5 14-14 14z"/><line x1="5" y1="19" x2="13" y2="11"/></svg>`,
-      spark: `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 14.5 9.5 21 12 14.5 14.5 12 21 9.5 14.5 3 12 9.5 9.5 12 3"/></svg>`,
-      flag: `<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="4" x2="5" y2="21"/><path d="M5 5h12l-2.5 4L17 13H5"/></svg>`,
-      stars: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><circle cx="18.5" cy="17.5" r="1"/><circle cx="6.5" cy="18.5" r="1"/></svg>`,
-      alert: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L3 20h18L12 4z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r="0.8"/></svg>`,
-      firstaid: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M9 6V4h6v2"/><line x1="12" y1="10" x2="12" y2="15"/><line x1="9.5" y1="12.5" x2="14.5" y2="12.5"/></svg>`,
-      compass: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15 9 13 13 9 15 11 11 15 9"/></svg>`,
-      thermo: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V6a2 2 0 0 0-4 0v8.8a4 4 0 1 0 4 0z"/></svg>`,
-      umbrella: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0H3z"/><path d="M12 12v6a2 2 0 0 1-4 0"/></svg>`,
-      info: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.8"/></svg>`,
-      check: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 16 9.5"/></svg>`,
-      car: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l2-5h10l2 5"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>`,
-      sun: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21"/><line x1="3" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21" y2="12"/></svg>`
-    };
-
     // --- 家族とキャンプ ①〜⑥ 完全データ（各ボックス要約小見出し＋⑥撤収7項目構成） ---
     const FAMILY_STEPS = [
       {
@@ -33,28 +5,27 @@ const TOPIC_ICONS = {
         num: "①",
         shortLabel: "① 家族キャンプの準備",
         title: "① 家族キャンプの準備",
-        image: "image/step1/step1-3.jpg",
-        lead: "はじめてなら、近場・1泊・区画サイトで十分。予定は詰め込まないのがいちばんのコツです。",
+        image: "image/web/step1-step1-3.webp",
+        lead: "はじめてなら、<mark>近場・1泊・区画サイトで十分</mark>。予定は詰め込まないのがいちばんのコツです。",
         topics: [
           {
-            icon: "calendar",
             title: "家族キャンプの計画の立て方",
             summary: "日程・目的・サイトの種類を決める",
             visualLayout: {
-              intro: "まずは次の3つを決めよう！",
+              intro: "<mark>まずは次の3つ</mark>を決めよう！",
               cards: [
                 {
-                  image: "image/step1/step1-5.png",
+                  image: "image/web/step1-step1-5.webp",
                   title: "① 日程・エリア",
                   caption: "自宅から1〜1.5時間以内がおすすめ"
                 },
                 {
-                  image: "image/step1/step1-2.jpg",
+                  image: "image/web/step1-step1-2.webp",
                   title: "② キャンプの目的",
                   caption: "川遊び・釣り・温泉など"
                 },
                 {
-                  image: "image/step1/step1-4.png",
+                  image: "image/web/step1-step1-4.webp",
                   title: "③ サイトの種類",
                   caption: "オートサイト・フリーサイトなど"
                 }
@@ -64,31 +35,22 @@ const TOPIC_ICONS = {
             }
           },
           {
-            icon: "child",
             title: "子供の年齢に合わせた準備",
             summary: "0歳〜小学生、年齢ごとの持ち物",
             isAgePrepWidget: true,
             detail: "大人の持ち物を小さくするだけでは不十分。年齢・発達段階・生活習慣に合わせて「衣類・寝具・食事・安全・遊び」を変えるのが成功のコツです。"
           },
           {
-            icon: "tent",
             title: "キャンプ場の選び方",
             summary: "トイレ・地面・管理人で選ぶ",
             isCampsiteGuide: true,
             detail: "景色や料金だけでなく「子どもが安全に過ごせるか」「親が無理なく見守れるか」を基準に選ぶのがファミリーキャンプ成功の鍵です。"
           },
           {
-            icon: "clock",
             title: "当日の段取り",
             summary: "到着から寝るまでの時間配分",
             isScheduleTipsGuide: true,
             detail: "子ども連れのキャンプは時間通りに進まないもの。単なる時刻表よりも「いつ・何を済ませておくか」の段取りを押さえることで、当日のバタバタを防げます。"
-          },
-          {
-            icon: "checklist",
-            title: "初心者向け持ち物チェックリスト",
-            summary: "ページ下のリストの使い方",
-            detail: "ページ一番下の「家族キャンプ 持ち物チェックリスト」で『必須』『あると便利』『オプション』ごとにチェックしながら準備を進められます。"
           }
         ]
       },
@@ -97,32 +59,28 @@ const TOPIC_ICONS = {
         num: "②",
         shortLabel: "② 家族向けキャンプ用品",
         title: "② 家族向けキャンプ用品",
-        image: "image/step2/rentalset-4.605f8863.jpg",
-        lead: "最初はレンタルで十分。買うなら、寝心地に直結する寝袋とマットからがおすすめです。",
+        image: "image/web/step2-rentalset-4-605f8863.webp",
+        lead: "最初はレンタルで十分。買うなら、寝心地に直結する<mark>寝袋とマットから</mark>がおすすめです。",
         topics: [
           {
-            icon: "tent",
             title: "ファミリー向けテントの種類",
             summary: "4つの形のちがい",
             isTentTypesGuide: true,
             detail: "ファミリーキャンプで使うテントには、いくつかの形状があります。家族の人数やキャンプの過ごし方に合わせて選びましょう。"
           },
           {
-            icon: "checklist",
             title: "ファミリー向けテントの選び方",
             summary: "人数に合うサイズと、見るべき数字",
             isTentSelectionGuide: true,
             detail: "テントを選ぶときは、見た目や価格だけでなく、広さ・設営のしやすさ・雨への強さ・通気性なども確認する必要があります。"
           },
           {
-            icon: "bed",
             title: "子供が快適に寝られる寝具",
             summary: "寝袋とマットの組み合わせ",
             isKidsBeddingGuide: true,
             detail: "地面の硬さや冷え、日中との気温差に備えて、寝る場所の作り方や季節に合った寝具を準備しましょう。"
           },
           {
-            icon: "chair",
             title: "ファミリー向けテーブル・チェア",
             summary: "高さと幅の目安",
             isTableChairGuide: true,
@@ -135,15 +93,14 @@ const TOPIC_ICONS = {
         num: "③",
         shortLabel: "③ 家族で楽しむキャンプ飯",
         title: "③ 家族で楽しむキャンプ飯",
-        image: "image/step3/キャンプ飯.jpg",
-        lead: "凝った料理より、すぐ食べられて子どもが手伝えるもの。下ごしらえは家で済ませておきます。",
+        image: "image/web/step3-camp-meal.webp",
+        lead: "凝った料理より、<mark>すぐ食べられて子どもが手伝えるもの</mark>。下ごしらえは家で済ませておきます。",
         topics: [
           {
-            icon: "pan",
             title: "子供と一緒に作れる料理",
             summary: "はさむ・のせるだけの4品",
             isMealCardsTopic: true,
-            intro: "火から離れたテーブルで「挟む・のせる・包む・混ぜる」など、子どもが楽しく参加できるメニューをまとめました。",
+            intro: "火から離れたテーブルで「挟む・のせる・包む・混ぜる」など、<mark>子どもが楽しく参加できる</mark>メニューをまとめました。",
             sourceNote: "※参考レシピサイト：DELISH KITCHEN、クラシル、おさらいキッチン",
             cards: [
               {
@@ -152,7 +109,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/recipes/154422613685305747",
                 title: "ボリューム満点！ポークチャップホットサンド",
-                image: "image/step3/1.jpg",
+                image: "image/web/step3-1.webp",
                 desc: "ケチャップとソースで炒めた豚肉・玉ねぎ・チーズやレタスを食パンに挟んでこんがり焼くだけ。食べ応え満点で子どもも大満足です。",
                 tip: "具材は事前に炒めて保存袋に入れておくと、現地では挟んで焼くだけで完成します。"
               },
@@ -162,7 +119,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/recipes/216149284129604767",
                 title: "簡単に作れる！ベーコンとコーンのピザトースト",
-                image: "image/step3/2.jpg",
+                image: "image/web/step3-2.webp",
                 desc: "食パンにトマトソース・コーン・ウインナー・ピザ用チーズをのせて焼くだけ。子どもがトッピングを担当すると楽しく作れます。",
                 tip: "フライパンで焼く場合は弱めの中火で蓋をして、チーズがとろけたら完成です。"
               },
@@ -172,7 +129,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "おさらいキッチンでレシピを探す",
                 recipeUrl: "https://www.osarai-kitchen.com/nhk/%e3%82%b4%e3%83%bc%ef%bc%81%e3%82%b4%e3%83%bc%ef%bc%81%e3%82%ad%e3%83%83%e3%83%81%e3%83%b3%e6%88%a6%e9%9a%8a%e3%82%af%e3%83%83%e3%82%af%e3%83%ab%e3%83%b3/%e3%83%81%e3%82%ad%e3%83%b3%e3%81%a8%e3%81%98%e3%82%83%e3%81%8c%e3%81%84%e3%82%82%e3%81%ae%e3%83%8f%e3%83%bc%e3%83%96%e3%82%bd%e3%83%86%e3%83%bc/",
                 title: "チキンとじゃがいものハーブソテー",
-                image: "image/step3/28688850_s.jpg",
+                image: "image/web/step3-28688850_s.webp",
                 desc: "一口大に切った鶏肉とじゃがいもに下味をつけてフライパンで香ばしく焼き上げるだけ。シンプルながらご飯にもパンにも合います。",
                 tip: "じゃがいもは薄めや小さめに切ると火が通りやすく、子どもも食べやすくなります。"
               },
@@ -182,18 +139,17 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/recipes/144707415361716493",
                 title: "とろ〜りチョコ＆マシュマロのスモアトースト",
-                image: "image/step3/3.jpg",
+                image: "image/web/step3-3.webp",
                 desc: "刻んだチョコレートとマシュマロをパンにのせてこんがり焼くだけ。外は香ばしく中はとろっとしたおやつが手軽に作れます。",
                 tip: "焼き立ては熱いので、少し落ち着かせてから切り分けると安全です。"
               }
             ]
           },
           {
-            icon: "meal",
             title: "簡単な朝食メニュー",
             summary: "洗い物が少ない4品",
             isMealCardsTopic: true,
-            intro: "撤収の朝は「短時間・洗い物少なめ・前日仕込みOK」が鉄則。人気の定番朝ごはんをキャンプ向けにアレンジしました。",
+            intro: "撤収の朝は「<mark>短時間・洗い物少なめ・前日仕込みOK</mark>」が鉄則。人気の定番朝ごはんをキャンプ向けにアレンジしました。",
             sourceNote: "※参考レシピサイト：DELISH KITCHEN、クラシル、Cookpad",
             cards: [
               {
@@ -202,7 +158,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "Cookpadでレシピを探す",
                 recipeUrl: "https://cookpad.com/jp/recipes/25041732?ref=search&search_term=%E3%82%AB%E3%83%BC%E3%83%88%E3%83%B3%E3%83%89%E3%83%83%E3%82%AF",
                 title: "香ばしく仕上がる！牛乳パックのカートンドッグ",
-                image: "image/step3/4.jpg",
+                image: "image/web/step3-4.webp",
                 desc: "切れ目を入れたパンにソーセージやチーズ・野菜を挟み、アルミホイルで包んで牛乳パックに入れて焼き上げる定番朝ごはんです。",
                 tip: "チーズはソーセージの下に挟むと、ホイルにくっつきにくくきれいに仕上がります。"
               },
@@ -212,7 +168,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/curations/15856",
                 title: "ハムとチーズのホットサンド",
-                image: "image/step3/bew443rxj9.jpg",
+                image: "image/web/step3-bew443rxj9.webp",
                 desc: "ハムとチーズなど、生ものが少ない具なら朝でも安心。具を変えれば毎回ちがう味になります。",
                 tip: "焦げやすいので、ときどき開けて焼き色を確認しましょう。"
               },
@@ -222,7 +178,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/recipes/144242880926450153",
                 title: "バター香る！ふわふわフレンチトースト",
-                image: "image/step3/5.jpg",
+                image: "image/web/step3-5.webp",
                 desc: "卵・牛乳・砂糖を混ぜた液を染み込ませたパンをバターでじっくり焼くだけ。仕上げにはちみつや粉砂糖をかけると特別感が出ます。",
                 tip: "前日の夜に卵液へ浸して保冷しておくと、朝はフライパンで焼くだけで時短になります。保冷バックがない場合は朝作りましょう"
               },
@@ -232,18 +188,17 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/recipes/166857716650738156",
                 title: "ホクホクジューシー！ジャーマンチーズポテト",
-                image: "image/step3/6.jpg",
+                image: "image/web/step3-6.webp",
                 desc: "じゃがいもとベーコンを炒めて、マスタードとマヨネーズで味つけ。前の晩の残りのじゃがいもでも作れます。",
                 tip: "黒こしょうやパセリを少し添えると、残り物でもぐっと華やかな味になります。"
               }
             ]
           },
           {
-            icon: "flame",
             title: "家族で楽しむ焚き火料理",
             summary: "ホイルとスキレットで作る4品",
             isMealCardsTopic: true,
-            intro: "焚き火やスキレット・ホイルで作りやすい家族向けメニューにまとめました。",
+            intro: "<mark>焚き火やスキレット・ホイルで作りやすい</mark>家族向けメニューにまとめました。",
             sourceNote: "※参考レシピサイト：hinata",
             cards: [
               {
@@ -262,7 +217,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "hinataでレシピを見る",
                 recipeUrl: "https://hinata.me/article/796990916213086058",
                 title: "スキレットでマシュマロディップ",
-                image: "image/step3/article_pc_image02.jpg",
+                image: "image/web/step3-article_pc_image02.webp",
                 desc: "スキレットに板チョコを割り入れ、その上にマシュマロをたっぷりのせて弱火の場所で加熱。軽く焦げ目がついたらクラッカーにつけて楽しむ定番スイーツです。",
                 tip: "火にかけすぎると硬くなってしまうため、熾火や遠火の弱火で溶け具合を見ながら焼きましょう。"
               },
@@ -272,7 +227,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "hinataでレシピを見る",
                 recipeUrl: "https://hinata.me/article/796990916213086058",
                 title: "りんごとさつまいものホイル焼き",
-                image: "image/step3/article_pc_3__2_.jpg",
+                image: "image/web/step3-article_pc_3__2_.webp",
                 desc: "5mm程度に薄切りしたりんごとさつまいもをアルミホイルに交互に並べ、バター・砂糖・レモン汁・シナモンを加えて包み、弱火で約15分焼き上げます。",
                 tip: "加熱中にりんごから甘い果汁がたくさん出るため、ホイルの端をしっかり折り返して包むのがポイントです。"
               },
@@ -282,18 +237,17 @@ const TOPIC_ICONS = {
                 recipeLabel: "hinataでレシピを見る",
                 recipeUrl: "https://hinata.me/article/796990916213086058",
                 title: "まるっと豪快ローストチキン",
-                image: "image/step3/article_pc_GettyImages-495962860.jpg",
+                image: "image/web/step3-article_pc_gettyimages-495962860.webp",
                 desc: "塩コショウとにんにくを擦り込んだ丸鶏のお腹に玉ねぎ・ローズマリーを詰め、じゃがいもやにんじんと一緒にダッチオーブンで約1時間じっくり焼き上げるごちそうです。",
                 tip: "鶏の下ごしらえと漬け込みまで自宅で済ませてクーラーボックスで持参すると、現地では焼くだけで楽しめます。"
               }
             ]
           },
           {
-            icon: "globe",
             title: "世界のアウトドア料理",
             summary: "慣れてきたら挑戦したい4品",
             isMealCardsTopic: true,
-            intro: "キャンプのフライパンやテーブルで作りやすい世界料理4品をピックアップしました。",
+            intro: "キャンプの<mark>フライパンやテーブルで作りやすい</mark>世界料理4品をピックアップしました。",
             sourceNote: "※参考レシピサイト：DELISH KITCHEN、クラシル",
             cards: [
               {
@@ -302,7 +256,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/recipes/118952980689977766",
                 title: "フライパンひとつで！簡単シーフードパエリア",
-                image: "image/step3/photo-1534080564583-6be75777b70a.jpg",
+                image: "image/web/step3-photo-1534080564583-6be75777b70a.webp",
                 desc: "お米とシーフードミックス・カラーピーマンなどを調味料と一緒に炊き上げるだけ。彩りがよく、家族で取り分けやすい一品です。",
                 tip: "炊き上がり前にチーズやレモンを添えると、味の変化も楽しめます。"
               },
@@ -312,7 +266,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/curations/6993",
                 title: "具材を包んで楽しい！お手軽タコス",
-                image: "image/step3/axsishcxf9.jpg",
+                image: "image/web/step3-axsishcxf9.webp",
                 desc: "タコミートやひき肉炒め・レタス・トマト・チーズをトルティーヤに巻いて食べるスタイル。自分で具材を選べるので子どもにも好評です。",
                 tip: "こぼれやすいので、トルティーヤを半分に折るか小さめサイズにすると食べやすくなります。"
               },
@@ -322,7 +276,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/recipes/397215754832839033",
                 title: "フライパンで焼く！手作りフラットブレッド",
-                image: "image/step3/8.jpg",
+                image: "image/web/step3-8.webp",
                 desc: "小麦粉・塩・オリーブオイル・水などを混ぜて伸ばした生地をフライパンで焼くだけ。カレーや炒め物と合わせて楽しめます。",
                 tip: "生地を薄めに伸ばすと中まで火が通りやすく、もちっと香ばしく焼き上がります。"
               },
@@ -332,7 +286,7 @@ const TOPIC_ICONS = {
                 recipeLabel: "DELISH KITCHENでレシピを探す",
                 recipeUrl: "https://delishkitchen.tv/recipes/529708549022942337",
                 title: "手軽で可愛い！チョコ＆マシュマロスモア",
-                image: "image/step3/9.jpg",
+                image: "image/web/step3-9.webp",
                 desc: "ビスケットにマシュマロと板チョコをのせて温め、サンドする定番スイーツ。食後のデザートタイムがぐっと盛り上がります。",
                 tip: "チョコレートは割りやすいサイズにしておくと、均等に溶けやすくなります。"
               }
@@ -345,30 +299,37 @@ const TOPIC_ICONS = {
         num: "④",
         shortLabel: "④ 親子で楽しむ体験・遊び",
         title: "④ 親子で楽しむ体験・遊び",
-        image: "image/step4/TOP.jpg",
-        lead: "特別な道具がなくても、葉っぱ探しや星空で子どもは十分楽しめます。",
+        image: "image/web/step4-top.webp",
+        lead: "特別な道具がなくても、<mark>葉っぱ探しや星空で子どもは十分</mark>楽しめます。",
         topics: [
           {
-            icon: "leaf",
             title: "自然と触れ合う遊び",
             summary: "道具がほとんどいらない遊び",
             isPlayCategoryTopic: true,
-            intro: "自然の中には、普段の生活ではなかなか出会えない発見がたくさんあります。周囲を散策しながら、植物や生き物を探してみましょう。",
+            intro: "自然の中には、普段の生活ではなかなか<mark>出会えない発見</mark>がたくさんあります。周囲を散策しながら、植物や生き物を探してみましょう。",
             cards: [
               {
                 badge: "道具ほぼ不要",
                 prep: "準備：ほぼ不要",
                 age: "目安：幼児〜小学生",
                 title: "自然探索・宝探し",
-                image: "image/step4/step4-1.jpg",
-                desc: "葉っぱ、松ぼっくり、きれいな石などを探す遊び。「一番大きな葉っぱを見つけよう」「丸い石を探そう」などお題を決めるとゲーム感覚で楽しめます。"
+                image: "image/web/step4-step4-1.webp",
+                desc: "葉っぱ、松ぼっくり、きれいな石などを探す遊び。「一番大きな葉っぱを見つけよう」「丸い石を探そう」などお題を決めるとゲーム感覚で楽しめます。",
+                download: {
+                  title: "自然探検シート（春・夏・秋・冬）",
+                  note: "見つけたものにチェックを入れるシートです。A4で4枚、印刷して使えます。",
+                  image: "image/web/nature-sheet.webp",
+                  file: "files/nature-sheet.pdf",
+                  filename: "自然探検シート_春夏秋冬.pdf",
+                  size: "PDF・約1MB"
+                }
               },
               {
                 badge: "観察・調べる体験",
                 prep: "準備：虫網・虫かご・図鑑",
                 age: "目安：幼児〜小学生",
                 title: "虫取り・生き物観察",
-                image: "image/step4/step4-7.jpg",
+                image: "image/web/step4-step4-7.webp",
                 desc: "虫網や虫かごを使って昆虫を探してみましょう。捕まえるだけでなく、図鑑などで名前や特徴を調べてから元の場所へ逃がす体験もおすすめです。"
               },
               {
@@ -376,24 +337,23 @@ const TOPIC_ICONS = {
                 prep: "準備：着替え・タオル・ライフジャケット",
                 age: "目安：年齢・水辺の環境による",
                 title: "川遊び・水遊び",
-                image: "image/step4/step4-6.jpg",
+                image: "image/web/step4-step4-6.webp",
                 desc: "水辺で水をすくったり、平らな石で水切りに挑戦したり。夏場は水鉄砲や水遊びグッズを使うのも楽しめます（※必ず大人が付き添いましょう）。"
               }
             ]
           },
           {
-            icon: "spark",
             title: "親子で作る・挑戦する",
             summary: "一緒に作る・手伝う遊び",
             isPlayCategoryTopic: true,
-            intro: "子どもにとって、何かを自分の手で作ったり、普段は大人がやっている作業に参加したりすることも特別な体験になります。",
+            intro: "子どもにとって、何かを自分の手で作ったり、普段は<mark>大人がやっている作業に参加</mark>したりすることも特別な体験になります。",
             cards: [
               {
                 badge: "思い出を形に",
                 prep: "準備：画用紙・のり・ペンなど",
                 age: "目安：幼児〜小学生",
                 title: "自然素材を使った工作",
-                image: "image/step4/step4-5.jpg",
+                image: "image/web/step4-step4-5.webp",
                 desc: "拾った葉っぱや木の実、枝などを使って、絵やオブジェを作ります。自宅に持ち帰って飾れる、キャンプの思い出を形に残せる遊びです。"
               },
               {
@@ -401,7 +361,7 @@ const TOPIC_ICONS = {
                 prep: "準備：食材・調理道具",
                 age: "目安：年齢に合わせて作業を分担",
                 title: "キャンプ飯づくり",
-                image: "image/step4/キャンプ飯.jpg",
+                image: "image/web/step4-camp-meal.webp",
                 desc: "野菜を洗う、食材を並べる、ピザのトッピングをするなど、子どもができる作業を任せてみましょう。自分で作った料理は食べる楽しみも増します。"
               },
               {
@@ -409,7 +369,7 @@ const TOPIC_ICONS = {
                 prep: "準備：焚き火台・マシュマロ・焼き串",
                 age: "目安：大人が常に付き添う",
                 title: "焚き火・焼きマシュマロ",
-                image: "image/step4/OIP.jpg",
+                image: "image/web/step4-oip.webp",
                 desc: "焚き火を囲んで火の様子や薪の燃え方を観察したり、マシュマロを焼いたり。火の暖かさと安全な距離の取り方を学ぶ機会にもなります。"
               },
               {
@@ -417,24 +377,23 @@ const TOPIC_ICONS = {
                 prep: "準備：ロープ・ペグなど",
                 age: "目安：小学生〜",
                 title: "ロープ結び・テント設営のお手伝い",
-                image: "image/step4/step4-8.jpg",
+                image: "image/web/step4-step4-8.webp",
                 desc: "ロープの結び方を練習したり、ペグを並べたり、簡単な設営作業に参加してもらいます。「自分もキャンプの一員だ」と感じられる体験です。"
               }
             ]
           },
           {
-            icon: "flag",
             title: "体を動かして遊ぶ",
             summary: "広場で体を動かす遊び",
             isPlayCategoryTopic: true,
-            intro: "広いキャンプ場では、普段より思い切り体を動かして遊ぶこともできます。ただし、周囲のキャンパーや車の通行の邪魔にならない場所を選びましょう。",
+            intro: "広いキャンプ場では、普段より思い切り体を動かして遊ぶこともできます。ただし、周囲のキャンパーや車の通行の<mark>邪魔にならない場所を選び</mark>ましょう。",
             cards: [
               {
                 badge: "定番の屋外スポーツ",
                 prep: "準備：ラケット・シャトル・フリスビー",
                 age: "目安：小学生〜",
                 title: "バドミントン・フリスビー",
-                image: "image/step1/step1-9.jpg",
+                image: "image/web/step1-step1-9.webp",
                 desc: "親子で気軽に楽しめる定番の外遊び。広いスペースがあれば、ラリー回数を数えるなど年齢に合わせてルールを変えて遊べます。"
               },
               {
@@ -442,7 +401,7 @@ const TOPIC_ICONS = {
                 prep: "準備：モルックセット",
                 age: "目安：小学生〜（ルール調整で幼児もOK）",
                 title: "モルック",
-                image: "image/step4/step4-9.jpg",
+                image: "image/web/step4-step4-9.webp",
                 desc: "木の棒を投げて数字の書かれたピンを倒すゲーム。力よりも狙い方や作戦が大切なので、大人と子どもが対等に楽しめます。"
               },
               {
@@ -450,7 +409,7 @@ const TOPIC_ICONS = {
                 prep: "準備：シャボン玉セット",
                 age: "目安：幼児〜",
                 title: "シャボン玉",
-                image: "image/step4/step4-2.jpg",
+                image: "image/web/step4-step4-2.webp",
                 desc: "大きなシャボン玉を作ったり、風に乗ってどこまで飛ばせるか競争したり。設営の合間でも小さな子どもが参加しやすい遊びです。"
               },
               {
@@ -458,24 +417,23 @@ const TOPIC_ICONS = {
                 prep: "準備：スラックラインセット",
                 age: "目安：小学生〜",
                 title: "スラックライン",
-                image: "image/step4/step4-3.jpg",
+                image: "image/web/step4-step4-3.webp",
                 desc: "木などの間に張った専用ベルトの上を歩くバランス遊び。親が手を支えながら難易度を調整して挑戦できます（※施設の許可・保護カバー必須）。"
               }
             ]
           },
           {
-            icon: "stars",
             title: "夜のキャンプを楽しむ",
             summary: "星空・ライト・カードゲーム",
             isPlayCategoryTopic: true,
-            intro: "日が暮れてからも、キャンプならではの楽しみがあります。暗くなった自然の中で、昼間とは違う雰囲気を親子で味わってみましょう。",
+            intro: "日が暮れてからも、キャンプならではの楽しみがあります。暗くなった自然の中で、<mark>昼間とは違う雰囲気</mark>を親子で味わってみましょう。",
             cards: [
               {
                 badge: "自然のプラネタリウム",
                 prep: "準備：レジャーシート・星座早見盤など",
                 age: "目安：幼児〜",
                 title: "星空観察",
-                image: "image/step4/step4-4.jpg",
+                image: "image/web/step4-step4-4.webp",
                 desc: "夜空を見上げて星座や月を探してみましょう。星座早見盤やスマホアプリを使えば、星の名前や季節の星座を調べながら楽しめます。"
               },
               {
@@ -483,7 +441,7 @@ const TOPIC_ICONS = {
                 prep: "準備：懐中電灯・ランタン",
                 age: "目安：幼児〜（必ず大人と一緒に）",
                 title: "ランタン探検",
-                image: "image/step4/step4-10.jpg",
+                image: "image/web/step4-step4-10.webp",
                 desc: "ランタンや懐中電灯を持って、キャンプサイトの周辺を短く散策。虫の声や風の音など、昼間には気づかなかった音や景色を探してみましょう。"
               },
               {
@@ -491,17 +449,16 @@ const TOPIC_ICONS = {
                 prep: "準備：カード・ボードゲーム",
                 age: "目安：ゲームの難易度による",
                 title: "カードゲーム・ボードゲーム",
-                image: "image/step4/step4-11.jpg",
+                image: "image/web/step4-step4-11.webp",
                 desc: "雨の日や寝る前にも楽しめる遊び。トランプやUNO、コンパクトなボードゲームなど、テント内でも持ち運びやすいものがおすすめです。"
               }
             ]
           },
           {
-            icon: "child",
             title: "年齢に合わせて遊びを選ぶ",
             summary: "年齢ごとの遊びの早見表",
             isPlayAgeTableTopic: true,
-            intro: "同じ遊びでも、子どもの年齢によって楽しみ方は変わります。まずは興味を持って参加できるものから選びましょう。",
+            intro: "同じ遊びでも、子どもの年齢によって楽しみ方は変わります。まずは<mark>興味を持って参加できるものから</mark>選びましょう。",
             rows: [
               { age: "2〜3歳", plays: "シャボン玉、葉っぱ集め、砂遊び、自然観察" },
               { age: "4〜6歳", plays: "宝探し、虫取り、自然工作、簡単な料理のお手伝い" },
@@ -511,7 +468,6 @@ const TOPIC_ICONS = {
             note: "※年齢はあくまで目安です。子どもの興味や発達、遊び場の環境に合わせて調整してください。"
           },
           {
-            icon: "alert",
             title: "遊ぶ前の準備と注意点",
             summary: "遊ぶ前に決めておく6つのこと",
             isPlaySafetyTopic: true,
@@ -525,11 +481,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "spark",
             title: "親子でチャレンジ",
             summary: "4つのチャレンジ",
             isChallengeTabTopic: true,
-            intro: "キャンプ場で実際に挑戦して達成感を味わえる4つの体験ミッションです。"
+            intro: "キャンプ場で実際に挑戦して<mark>達成感を味わえる</mark>4つの体験ミッションです。"
           }
         ]
       },
@@ -538,15 +493,14 @@ const TOPIC_ICONS = {
         num: "⑤",
         shortLabel: "⑤ 子供の安全・トラブル対策",
         title: "⑤ 子供の安全・トラブル対策",
-        image: "image/step6/6-1.jpg",
-        lead: "出発前に、親子でルールを決めておくだけで防げる事故がほとんどです。",
+        image: "image/web/step4-step4-10.webp",
+        lead: "出発前に、親子で<mark>ルールを決めておくだけで防げる事故がほとんど</mark>です。",
         topics: [
           {
-            icon: "flame",
             title: "焚き火と刃物",
             summary: "火と刃物のルール",
             isSafetyDetailTopic: true,
-            intro: "キャンプでは焚き火や料理など、火や刃物を扱う機会があります。子どもが興味を持ちやすいものだからこそ、安全な使い方を教えておきましょう。",
+            intro: "キャンプでは焚き火や料理など、火や刃物を扱う機会があります。子どもが興味を持ちやすいものだからこそ、<mark>安全な使い方を教えて</mark>おきましょう。",
             gridCols: "is-2col",
             blocks: [
               {
@@ -576,11 +530,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "firstaid",
             title: "虫刺されとケガ",
             summary: "虫刺されとケガ",
             isSafetyDetailTopic: true,
-            intro: "キャンプ場では蚊やブヨ、ハチ、マダニなどに遭遇することがあります。虫刺されや転倒などのケガを防ぐため、事前に準備しておきましょう。",
+            intro: "キャンプ場では蚊やブヨ、ハチ、マダニなどに遭遇することがあります。虫刺されや転倒などの<mark>ケガを防ぐため、事前に準備</mark>しておきましょう。",
             gridCols: "is-3col",
             blocks: [
               {
@@ -619,11 +572,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "compass",
             title: "迷子にならないために",
             summary: "はぐれないための約束",
             isSafetyDetailTopic: true,
-            intro: "キャンプ場は広く、似たようなテントが並んでいることもあります。子どもが一人で移動して迷子にならないよう、事前に親子でルールを決めておきましょう。",
+            intro: "キャンプ場は広く、似たようなテントが並んでいることもあります。子どもが一人で移動して迷子にならないよう、<mark>事前に親子でルールを決めて</mark>おきましょう。",
             gridCols: "is-2col",
             blocks: [
               {
@@ -651,11 +603,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "thermo",
             title: "熱中症と寒さ",
             summary: "暑さと寒さ",
             isSafetyDetailTopic: true,
-            intro: "キャンプでは屋外で長時間過ごすため、暑さや寒さへの対策が必要です。子どもは遊びに夢中になると、体調の変化に気づきにくいことがあります。",
+            intro: "キャンプでは屋外で長時間過ごすため、暑さや寒さへの対策が必要です。子どもは遊びに夢中になると、<mark>体調の変化に気づきにくい</mark>ことがあります。",
             gridCols: "is-2col",
             blocks: [
               {
@@ -683,11 +634,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "umbrella",
             title: "雨の日",
             summary: "雨・雷・強風のとき",
             isSafetyDetailTopic: true,
-            intro: "キャンプ中に雨が降ると、外遊びができなくなったり、テント内が濡れたりすることがあります。雨が降ったときの備えと安全判断を確認しておきましょう。",
+            intro: "キャンプ中に雨が降ると、外遊びができなくなったり、テント内が濡れたりすることがあります。雨が降ったときの<mark>備えと安全判断</mark>を確認しておきましょう。",
             gridCols: "is-2col",
             blocks: [
               {
@@ -721,15 +671,14 @@ const TOPIC_ICONS = {
         num: "⑥",
         shortLabel: "⑥ 撤収・帰宅",
         title: "⑥ 撤収・帰宅",
-        image: "image/step5/5-1.jpg",
-        lead: "撤収は思ったより時間がかかります。前の晩に半分片付けておくと、朝がかなり楽になります。",
+        image: "image/web/step5-5-1.webp",
+        lead: "撤収は思ったより時間がかかります。<mark>前の晩に半分片付けておく</mark>と、朝がかなり楽になります。",
         topics: [
           {
-            icon: "clock",
             title: "撤収の前の晩",
             summary: "前の晩にやっておくこと",
             isSafetyDetailTopic: true,
-            intro: "翌朝の撤収をスムーズにするため、前日の夜のうちにできる片付けと準備を済ませておきましょう。",
+            intro: "翌朝の撤収をスムーズにするため、<mark>前日の夜のうちに</mark>できる片付けと準備を済ませておきましょう。",
             gridCols: "is-2col",
             blocks: [
               {
@@ -759,12 +708,11 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "calendar",
             title: "朝の時間割",
             summary: "11時チェックアウトの場合の時間割",
             isScheduleOverviewTopic: true,
-            intro: "チェックアウト時間から逆算したモデルスケジュールです。チェックアウトの15〜30分前には基本的な片付けを終えられるよう、時間に余裕を持たせましょう。",
-            scheduleTitle: "⏱ チェックアウト11:00の場合のモデルスケジュール",
+            intro: "チェックアウト時間から逆算したモデルスケジュールです。チェックアウトの<mark>15〜30分前には基本的な片付けを</mark>終えられるよう、時間に余裕を持たせましょう。",
+            scheduleTitle: "チェックアウト11:00の場合のモデルスケジュール",
             scheduleRows: [
               { time: "6:30〜7:00", action: "起床・寝具の湿気を飛ばす" },
               { time: "7:00〜8:00", action: "朝食・食器の片付け" },
@@ -781,11 +729,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "tent",
             title: "テントと道具の片付け",
             summary: "片付ける順番",
             isTeardownStepsTopic: true,
-            intro: "撤収の順番と効率化のコツ、さらに作業中に子どもを危険から守る安全ルールを確認しながら進めましょう。",
+            intro: "撤収の順番と効率化のコツ、さらに作業中に<mark>子どもを危険から守る</mark>安全ルールを確認しながら進めましょう。",
             steps: [
               { num: "1", text: "寝袋・マットを広げて湿気を飛ばす" },
               { num: "2", text: "テント内の荷物を外に出す" },
@@ -812,11 +759,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "umbrella",
             title: "雨の日の撤収",
             summary: "雨の日の撤収",
             isSafetyDetailTopic: true,
-            intro: "雨の日は無理に現地ですべて乾かそうとせず、他の荷物へ水分を移さない工夫と帰宅後の乾燥を前提に手早く撤収します。",
+            intro: "雨の日は無理に現地ですべて乾かそうとせず、他の荷物へ水分を移さない工夫と<mark>帰宅後の乾燥を前提に</mark>手早く撤収します。",
             gridCols: "is-2col",
             blocks: [
               {
@@ -842,11 +788,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "check",
             title: "ゴミと忘れ物の確認",
             summary: "帰る前の最終チェック",
             isSafetyDetailTopic: true,
-            intro: "キャンプ場を出る前に、サイト全体と共有施設にゴミや忘れ物がないか家族全員で確認しましょう。",
+            intro: "キャンプ場を出る前に、サイト全体と共有施設にゴミや忘れ物がないか<mark>家族全員で確認</mark>しましょう。",
             gridCols: "is-2col",
             blocks: [
               {
@@ -873,11 +818,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "car",
             title: "車への積み込みと帰り道",
             summary: "車の積み方と帰り道",
             isSafetyDetailTopic: true,
-            intro: "荷物の安全な積み込み方と、出発前の子どもの身支度・帰宅中の体調管理を確認しましょう。",
+            intro: "<mark>荷物の安全な積み込み方</mark>と、出発前の子どもの身支度・帰宅中の体調管理を確認しましょう。",
             gridCols: "is-2col",
             blocks: [
               {
@@ -906,11 +850,10 @@ const TOPIC_ICONS = {
             ]
           },
           {
-            icon: "sun",
             title: "帰ってからの手入れ",
             summary: "帰ってからの手入れ",
             isMaintenanceTableTopic: true,
-            intro: "帰宅後に使った道具をきれいにして保管しておくことで、カビやサビを防ぎ、次回も気持ちよくキャンプを始められます。",
+            intro: "帰宅後に使った道具をきれいにして保管しておくことで、<mark>カビやサビを防ぎ</mark>、次回も気持ちよくキャンプを始められます。",
             rows: [
               { item: "テント・タープ", care: "汚れを落とし、裏面や縫い目も乾燥させる" },
               { item: "寝袋", care: "洗濯表示に従って手入れし、湿気を飛ばして保管する" },
@@ -1039,58 +982,20 @@ const TOPIC_ICONS = {
       const voices = STEP_VOICES[stepId];
       if (!voices || !voices.length) return "";
       return `
-        <div class="voice-box">
-          <p class="voice-box-title">実際に行った人の声</p>
+        <div class="voices">
+          <h3 class="bar">実際に行った人の失敗と対策</h3>
           <ul class="voice-items">
-            ${voices
-              .map(
-                (v) => `
-              <li class="voice-item">
+            ${voices.map((v) => `
+              <li>
                 <p class="voice-text">${v.text}</p>
-                <p class="voice-fix"><strong>対策</strong>${v.fix}</p>
-                <a class="voice-src" href="${v.url}" target="_blank" rel="noopener noreferrer">${v.src} ↗</a>
-              </li>
-            `
-              )
-              .join("")}
+                <p class="voice-fix"><b>対策</b>${v.fix}</p>
+                <a class="voice-src" href="${v.url}" target="_blank" rel="noopener noreferrer">${v.src}</a>
+              </li>`).join("")}
           </ul>
-          <p class="voice-note">公開されている体験談を、CAMP BASEが短くまとめて紹介しています。</p>
+          <p class="note">公開されている体験談を、CAMP BASEが短くまとめて紹介しています。</p>
         </div>
       `;
     }
-
-    // --- 家族キャンプ 持ち物チェックリスト ---
-    const CHECKLIST_DATA = [
-      {
-        priority: "必須",
-        badgeClass: "badge-must",
-        items: [
-          { id: "fc1", label: "テント（家族の人数＋1〜2人用）＋グランドシート" },
-          { id: "fc2", label: "寝袋・厚手インフレーターマット（人数分）" },
-          { id: "fc3", label: "LEDランタン（メイン用＋子供用ライト）" },
-          { id: "fc4", label: "子供の着替え（1〜2セット多め）・防寒着" }
-        ]
-      },
-      {
-        priority: "あると便利",
-        badgeClass: "badge-useful",
-        items: [
-          { id: "fc5", label: "ローテーブル＆家族分のチェア" },
-          { id: "fc6", label: "クーラーボックス（飲み物用・食材用）" },
-          { id: "fc7", label: "虫よけスプレー・常備薬・絆創膏セット" },
-          { id: "fc8", label: "ウェットティッシュ・キッチンペーパー" }
-        ]
-      },
-      {
-        priority: "オプション",
-        badgeClass: "badge-opt",
-        items: [
-          { id: "fc9", label: "焚き火台・耐熱グローブ・マシュマロ串" },
-          { id: "fc10", label: "外遊び道具（シャボン玉・虫取り網・ボール）" },
-          { id: "fc11", label: "ボードゲーム・カードゲーム（雨天・夜用）" }
-        ]
-      }
-    ];
 
     // --- 子どもとキャンプするときに気を付けること（公的機関情報ベース） ---
     const SAFETY_TOP10 = [
@@ -1258,30 +1163,6 @@ const TOPIC_ICONS = {
       }
     ];
 
-    // --- Auto-Sliding Promo & News Banners Data ---
-    const PROMO_BANNERS = [
-      {
-        badge: "SPECIAL FEATURE",
-        badgeClass: "promo-badge-feature",
-        date: "人気記事",
-        title: "失敗しない！親子で作る「15分キャンプ飯」レシピ集",
-        desc: "下ごしらえ済み食材で洗い物も最小限。ホットサンドや焚き火デザートなど子どもが喜ぶメニューを厳選。",
-        linkText: "キャンプ飯ガイドを見る",
-        href: "#step-3",
-        image: "image/step3/キャンプ飯.jpg"
-      },
-      {
-        badge: "SAFETY CAMPAIGN",
-        badgeClass: "promo-badge-campaign",
-        date: "安全啓発ガイド",
-        title: "出発前にチェック！子どもと守るキャンプ安全10ヶ条",
-        desc: "火気・水辺・迷子・食中毒対策まで、公的機関の安全基準をもとにわかりやすくまとめました。",
-        linkText: "安全ガイドを確認する",
-        href: "#safety-guidelines",
-        image: "image/step6/6-1.jpg"
-      }
-    ];
-
     let toastTimer = null;
     function showToast(message) {
       const toastEl = document.getElementById("toastNotice");
@@ -1294,180 +1175,85 @@ const TOPIC_ICONS = {
       }, 2800);
     }
 
-    function initPromoCarousel() {
-      const track = document.getElementById("promoTrack");
-      const dotsContainer = document.getElementById("promoDots");
-      const prevBtn = document.getElementById("promoPrevBtn");
-      const nextBtn = document.getElementById("promoNextBtn");
-      const viewport = document.getElementById("promoViewport");
-      if (!track || !dotsContainer) return;
+    // 「① 家族キャンプの準備」→「家族キャンプの準備」
+    const plainTitle = (step) => step.title.replace(/^[①-⑥]\s*/, "");
 
-      track.innerHTML = PROMO_BANNERS.map(
-        (b) => `
-        <div class="promo-slide">
-          <div class="promo-banner-card">
-            <img
-              class="promo-banner-thumb"
-              src="${b.image}"
-              alt="${b.title}"
-              loading="lazy"
-              onerror="this.src='https://placehold.co/300x300/252523/ffffff?text=CAMP+BASE'"
-            />
-            <div class="promo-banner-content">
-              <div>
-                <div class="promo-meta-row">
-                  <span class="promo-badge font-manrope ${b.badgeClass}">${b.badge}</span>
-                  <span class="promo-date">${b.date}</span>
-                </div>
-                <h3 class="promo-banner-title" style="margin-top:4px;">${b.title}</h3>
-                <p class="promo-banner-desc" style="margin-top:3px;">${b.desc}</p>
-              </div>
-              <a href="${b.href}" class="promo-banner-link">${b.linkText} &rarr;</a>
-            </div>
+    function renderTocHtml() {
+      const first = document.getElementById("first-camp")
+        ? `<div class="toc-group" data-toc-group="first-camp"><a href="#first-camp" class="toc-link">はじめての1回</a></div>`
+        : "";
+      return first + FAMILY_STEPS.map(
+        (step, i) => `
+        <div class="toc-group" data-toc-group="${step.id}">
+          <a href="#${step.id}" class="toc-link">${i + 1}. ${plainTitle(step)}</a>
+          <div class="toc-topics">
+            ${step.topics.map((t, n) => `<a href="#${step.id}-topic-${n}">${t.title}</a>`).join("")}
           </div>
-        </div>
-      `
-      ).join("");
-
-      let currentIndex = 0;
-      let autoTimer = null;
-
-      function getVisibleCount() {
-        return window.innerWidth >= 768 ? 2 : 1;
-      }
-
-      function getMaxIndex() {
-        return Math.max(0, PROMO_BANNERS.length - getVisibleCount());
-      }
-
-      function renderDots() {
-        const maxIdx = getMaxIndex();
-        dotsContainer.innerHTML = "";
-        for (let i = 0; i <= maxIdx; i++) {
-          const dot = document.createElement("button");
-          dot.type = "button";
-          dot.className = "promo-dot" + (i === currentIndex ? " is-active" : "");
-          dot.setAttribute("aria-label", `バナー ${i + 1} を表示`);
-          dot.addEventListener("click", () => {
-            goToSlide(i);
-            restartAutoSlide();
-          });
-          dotsContainer.appendChild(dot);
-        }
-      }
-
-      function goToSlide(index) {
-        const maxIdx = getMaxIndex();
-        if (index > maxIdx) {
-          currentIndex = 0;
-        } else if (index < 0) {
-          currentIndex = maxIdx;
-        } else {
-          currentIndex = index;
-        }
-        const stepPercent = 100 / getVisibleCount();
-        track.style.transform = `translateX(-${currentIndex * stepPercent}%)`;
-        renderDots();
-      }
-
-      function startAutoSlide() {
-        stopAutoSlide();
-        autoTimer = setInterval(() => {
-          goToSlide(currentIndex + 1);
-        }, 4200);
-      }
-
-      function stopAutoSlide() {
-        if (autoTimer) {
-          clearInterval(autoTimer);
-          autoTimer = null;
-        }
-      }
-
-      function restartAutoSlide() {
-        stopAutoSlide();
-        startAutoSlide();
-      }
-
-      if (prevBtn) {
-        prevBtn.addEventListener("click", () => {
-          goToSlide(currentIndex - 1);
-          restartAutoSlide();
-        });
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-          goToSlide(currentIndex + 1);
-          restartAutoSlide();
-        });
-      }
-
-      if (viewport) {
-        viewport.addEventListener("mouseenter", stopAutoSlide);
-        viewport.addEventListener("mouseleave", startAutoSlide);
-      }
-
-      window.addEventListener("resize", () => {
-        goToSlide(currentIndex);
-      });
-
-      goToSlide(0);
-      startAutoSlide();
+        </div>`
+      ).join("") + `
+        <div class="toc-group" data-toc-group="safety-guidelines">
+          <a href="#safety-guidelines" class="toc-link">子どもの安全</a>
+        </div>`;
     }
 
-    function renderSidebarToc() {
-      const tocList = document.getElementById("sideTocList");
-      if (!tocList) return;
+    // 目次は1種類。広い画面では左に常設、狭い画面ではヘッダーの「目次」から開く
+    function initNavigation() {
+      const side = document.getElementById("sideTocList");
+      const sheet = document.getElementById("tocSheet");
+      const sheetBody = document.getElementById("tocSheetBody");
+      const openBtn = document.getElementById("openTocBtn");
+      side.innerHTML = sheetBody.innerHTML = renderTocHtml();
 
-      const stepLinks = FAMILY_STEPS.map(
-        (step) => `
-        <a href="#${step.id}" class="toc-link" data-toc-target="${step.id}">
-          <span>${step.shortLabel}</span>
-        </a>
-      `
-      ).join("");
-
-      tocList.innerHTML = `
-        ${stepLinks}
-        <div class="toc-divider"></div>
-        <a href="#checklist" class="toc-link" data-toc-target="checklist">
-          <span>持ち物チェックリスト</span>
-        </a>
-        <a href="#safety-guidelines" class="toc-link" data-toc-target="safety-guidelines">
-          <span>子どもの安全</span>
-        </a>
-      `;
-
-      const observedIds = [...FAMILY_STEPS.map((s) => s.id), "checklist", "safety-guidelines"];
-      const links = Array.from(tocList.querySelectorAll(".toc-link"));
-
-      function setActiveLink(id) {
-        links.forEach((link) => {
-          link.classList.toggle("is-active", link.getAttribute("data-toc-target") === id);
+      const ids = [...(document.getElementById("first-camp") ? ["first-camp"] : []), ...FAMILY_STEPS.map((s) => s.id), "safety-guidelines"];
+      let current;
+      function update() {
+        const line = window.innerHeight * 0.35;
+        let id = null;
+        ids.forEach((x) => {
+          // 目次に出していない章は、現在地の候補にしない
+          if (!document.querySelector(`[data-toc-group="${x}"]`)) return;
+          if (document.getElementById(x).getBoundingClientRect().top <= line) id = x;
+        });
+        if (id === current) return;
+        current = id;
+        document.querySelectorAll("[data-toc-group]").forEach((g) => {
+          const on = g.dataset.tocGroup === (id || ids[0]);
+          g.classList.toggle("is-current", on);
+          const a = g.querySelector(".toc-link");
+          if (on && id) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
         });
       }
 
-      function updateSideTocOnScroll() {
-        const triggerLine = window.innerHeight * 0.35;
-        let currentId = observedIds[0];
-
-        observedIds.forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) {
-            const rect = el.getBoundingClientRect();
-            if (rect.top <= triggerLine) {
-              currentId = id;
-            }
-          }
-        });
-
-        setActiveLink(currentId);
+      // 項目へのリンクは、開いた状態で見せる
+      function revealTarget(hash) {
+        const el = hash.length > 1 && document.getElementById(hash.slice(1));
+        if (!el) return null;
+        if (el.tagName === "DETAILS") el.open = true;
+        for (let p = el.parentElement.closest("details"); p; p = p.parentElement.closest("details")) p.open = true;
+        return el;
       }
 
-      window.addEventListener("scroll", updateSideTocOnScroll, { passive: true });
-      window.addEventListener("resize", updateSideTocOnScroll, { passive: true });
-      updateSideTocOnScroll();
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const el = revealTarget(a.getAttribute("href"));
+        if (el && sheet.open) {
+          e.preventDefault();
+          sheet.close();
+          el.scrollIntoView();
+        }
+      });
+      openBtn.addEventListener("click", () => {
+        sheet.showModal();
+        sheet.querySelector(".is-current")?.scrollIntoView({ block: "center" });
+      });
+      document.getElementById("closeTocBtn").addEventListener("click", () => sheet.close());
+      sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update, { passive: true });
+      update();
+      if (location.hash) revealTarget(location.hash)?.scrollIntoView();
     }
 
     const AGE_PREP_DATA = [
@@ -1577,11 +1363,11 @@ const TOPIC_ICONS = {
 
       return `
         <div class="topic-detail">
-          <p class="visual-intro">年齢によって「必要な安全対策」と「楽しめる体験」が変わります。まずは年齢別の重要ポイントを確認しましょう。</p>
+          <p class="visual-intro">年齢によって「必要な安全対策」と「楽しめる体験」が変わります。<mark>まずは年齢別の重要ポイント</mark>を確認しましょう。</p>
           <div class="age-summary-grid">${summaryCards}</div>
 
           <div class="age-planner-box" id="agePlannerWidget">
-            <p class="age-planner-title">🎒 年齢別・持ち物準備インタラクティブリスト</p>
+            <p class="age-planner-title">年齢別の準備</p>
             <p class="age-planner-sub">お子さまの年齢を選ぶと、優先して準備すべき専用アイテムに切り替わります（チェックは自動保存）。</p>
             <div>
               <span class="age-control-label">お子さまの年齢を選択：</span>
@@ -1675,13 +1461,13 @@ const TOPIC_ICONS = {
       return `
         <div class="topic-detail">
           <p class="visual-intro">
-            子連れで大事なのは、景色より<strong>「トイレ」と「車からの近さ」</strong>です。
+            子連れで大事なのは、景色より<mark>「トイレ」と「車からの近さ」</mark>です。
           </p>
 
 
           <div class="site-step-block" id="site-guide-step1">
             <div class="site-step-header">
-              <span class="site-step-pill font-manrope">STEP 1</span>
+              <span class="site-step-pill">1</span>
               <h4 class="site-step-title">まずは「サイトの種類」を決める</h4>
             </div>
             <p class="site-step-role">
@@ -1729,13 +1515,13 @@ const TOPIC_ICONS = {
 
           <div class="site-step-block" id="site-guide-step2">
             <div class="site-step-header">
-              <span class="site-step-pill font-manrope">STEP 2</span>
+              <span class="site-step-pill">2</span>
               <h4 class="site-step-title">子連れキャンプで「絶対に外せない」3大チェックポイント</h4>
             </div>
 
             <div class="site-hero3-grid">
               <div class="site-hero3-card">
-                <span class="site-hero3-num font-manrope">CHECK 01｜最重要</span>
+                <span class="site-hero3-num font-manrope">1. 最重要</span>
                 <h5 class="site-hero3-title">トイレ・水回りの清潔さ</h5>
                 <p class="site-hero3-why">
                   理由：トイレが遠い・暗いと子どもが我慢してしまい、夜の移動も危険になるため。
@@ -1748,7 +1534,7 @@ const TOPIC_ICONS = {
               </div>
 
               <div class="site-hero3-card">
-                <span class="site-hero3-num font-manrope">CHECK 02｜安全最優先</span>
+                <span class="site-hero3-num font-manrope">2. 安全最優先</span>
                 <h5 class="site-hero3-title">危険箇所の有無と管理体制</h5>
                 <p class="site-hero3-why">
                   理由：設営や調理中に少し目を離した隙の転落・水難・飛び出し事故を防ぐため。
@@ -1761,7 +1547,7 @@ const TOPIC_ICONS = {
               </div>
 
               <div class="site-hero3-card">
-                <span class="site-hero3-num font-manrope">CHECK 03｜快適さ直結</span>
+                <span class="site-hero3-num font-manrope">3. 快適さ直結</span>
                 <h5 class="site-hero3-title">地面の状態（芝生・砂利・土）</h5>
                 <p class="site-hero3-why">
                   理由：転んだ時のケガ防止・夜の底冷え・雨天時の泥汚れに直結するため。
@@ -1775,10 +1561,10 @@ const TOPIC_ICONS = {
             </div>
 
             <div class="ground-compare-box">
-              <p class="ground-compare-heading">📷 写真で比べる！地面タイプ別の特徴（芝生 vs 砂利 vs 土）</p>
+              <p class="ground-compare-heading">写真で比べる！地面タイプ別の特徴（芝生 vs 砂利 vs 土）</p>
               <div class="ground-compare-grid">
                 <div class="ground-card">
-                  <img class="ground-card-img" src="image/step1/step1-6.jpg" alt="芝生サイト" loading="lazy" />
+                  <img class="ground-card-img" src="image/web/step1-step1-6.webp" alt="芝生サイト" loading="lazy" />
                   <div class="ground-card-body">
                     <div class="ground-card-head">
                       <h6 class="ground-card-title">① 芝生サイト</h6>
@@ -1788,7 +1574,7 @@ const TOPIC_ICONS = {
                   </div>
                 </div>
                 <div class="ground-card">
-                  <img class="ground-card-img" src="image/step1/step1-7.jpg" alt="砂利サイト" loading="lazy" />
+                  <img class="ground-card-img" src="image/web/step1-step1-7.webp" alt="砂利サイト" loading="lazy" />
                   <div class="ground-card-body">
                     <div class="ground-card-head">
                       <h6 class="ground-card-title">② 砂利サイト</h6>
@@ -1798,7 +1584,7 @@ const TOPIC_ICONS = {
                   </div>
                 </div>
                 <div class="ground-card">
-                  <img class="ground-card-img" src="image/step1/step1-8.jpg" alt="土サイト" loading="lazy" />
+                  <img class="ground-card-img" src="image/web/step1-step1-8.webp" alt="土サイト" loading="lazy" />
                   <div class="ground-card-body">
                     <div class="ground-card-head">
                       <h6 class="ground-card-title">③ 土（林間）サイト</h6>
@@ -1815,7 +1601,7 @@ const TOPIC_ICONS = {
             <summary>もっと詳しく：お風呂・遊び場・予約条件／キャンプ場のタイプ比較</summary>
           <div class="site-step-block" id="site-guide-step3">
             <div class="site-step-header">
-              <span class="site-step-pill font-manrope">STEP 3</span>
+              <span class="site-step-pill">3</span>
               <h4 class="site-step-title">余裕があればあわせて確認したい4項目</h4>
             </div>
             <div class="site-sub-list">
@@ -1838,9 +1624,9 @@ const TOPIC_ICONS = {
             </div>
           </div>
 
-          <div class="site-step-block" id="site-guide-step4" style="margin-bottom: 14px;">
+          <div class="site-step-block" id="site-guide-step4">
             <div class="site-step-header">
-              <span class="site-step-pill font-manrope">STEP 4</span>
+              <span class="site-step-pill">4</span>
               <h4 class="site-step-title">キャンプ場のタイプ別比較（どこを予約する？）</h4>
             </div>
             <div class="site-compare-wrap">
@@ -1896,7 +1682,7 @@ const TOPIC_ICONS = {
       return `
         <div class="topic-detail">
           <p class="visual-intro">
-            子ども連れだと、時間どおりには進みません。<strong>「暗くなる前に何を終わらせるか」</strong>だけ決めておけば大丈夫です。
+            子ども連れだと、時間どおりには進みません。<mark>「暗くなる前に何を終わらせるか」</mark>だけ決めておけば大丈夫です。
           </p>
 
           <div class="timing-table-box">
@@ -1939,7 +1725,7 @@ const TOPIC_ICONS = {
 
           <div class="smooth7-grid">
             <div class="smooth7-card">
-              <img class="smooth7-img" src="image/step1/step1-11.jpg" alt="早めの到着" loading="lazy" />
+              <img class="smooth7-img" src="image/web/step1-step1-11.webp" alt="早めの到着" loading="lazy" />
               <div class="smooth7-body">
                 <div>
                   <div class="smooth7-head">
@@ -1955,7 +1741,7 @@ const TOPIC_ICONS = {
             </div>
 
             <div class="smooth7-card">
-              <img class="smooth7-img" src="image/step1/step1-9.jpg" alt="設営中の過ごし方" loading="lazy" />
+              <img class="smooth7-img" src="image/web/step1-step1-9.webp" alt="設営中の過ごし方" loading="lazy" />
               <div class="smooth7-body">
                 <div>
                   <div class="smooth7-head">
@@ -1971,7 +1757,7 @@ const TOPIC_ICONS = {
             </div>
 
             <div class="smooth7-card">
-              <img class="smooth7-img" src="image/step1/step1-1.jpg" alt="夕食・照明準備" loading="lazy" />
+              <img class="smooth7-img" src="image/web/step1-step1-1.webp" alt="夕食・照明準備" loading="lazy" />
               <div class="smooth7-body">
                 <div>
                   <div class="smooth7-head">
@@ -1987,7 +1773,7 @@ const TOPIC_ICONS = {
             </div>
 
             <div class="smooth7-card">
-              <img class="smooth7-img" src="image/step1/step1-12.webp" alt="早めの防寒" loading="lazy" />
+              <img class="smooth7-img" src="image/web/step1-step1-12.webp" alt="早めの防寒" loading="lazy" />
               <div class="smooth7-body">
                 <div>
                   <div class="smooth7-head">
@@ -2036,7 +1822,7 @@ const TOPIC_ICONS = {
         {
           num: "1",
           title: "ドーム型テント",
-          image: "image/step2/step2-1.jpg",
+          image: "image/web/step2-step2-1.webp",
           summary: "複数のポールを交差させて立ち上げる、最もオーソドックスなテントです。構造がシンプルで設営しやすく、初心者にも扱いやすいのが特徴です。",
           merits: ["設営が比較的簡単", "風に対して安定しやすい", "種類が豊富で価格帯も選びやすい"],
           demerits: ["寝室中心の構造のため、リビングスペースは別にタープが必要になることが多い"],
@@ -2045,7 +1831,7 @@ const TOPIC_ICONS = {
         {
           num: "2",
           title: "2ルームテント",
-          image: "image/step2/step2-2.jpg",
+          image: "image/web/step2-step2-2.webp",
           summary: "寝室とリビングスペースが一体になった大型テントです。タープを別に張らなくても、テント内で食事やくつろぎの時間を過ごせます。",
           merits: ["リビングと寝室を1つのテントで確保できる", "雨や風、虫を防ぎながら過ごしやすい", "荷物を置くスペースを取りやすい"],
           demerits: ["サイズが大きく、収納時や持ち運び時にかさばりやすい", "慣れるまでは設営・撤収に時間がかかることがある"],
@@ -2054,7 +1840,7 @@ const TOPIC_ICONS = {
         {
           num: "3",
           title: "トンネル型テント",
-          image: "image/step2/step2-3.jpg",
+          image: "image/web/step2-step2-3.webp",
           summary: "アーチ状のポールを並べてトンネルのように立ち上げるテントです。天井が高く、室内空間を広く使いやすい構造です。",
           merits: ["室内が広く、圧迫感が少ない", "家族全員で動きやすい", "レイアウトの自由度が高い"],
           demerits: ["横風の影響を受けやすいため、ペグやロープでしっかり固定する必要がある", "設営スペースを広めに確保する必要がある"],
@@ -2063,7 +1849,7 @@ const TOPIC_ICONS = {
         {
           num: "4",
           title: "ワンポールテント（ティピー型）",
-          image: "image/step2/step2-4.jpg",
+          image: "image/web/step2-step2-4.webp",
           summary: "中央に1本のポールを立てて設営する円すい形のテントです。見た目がおしゃれで、設営手順がわかりやすいのが特徴です。",
           merits: ["ポールの本数が少なく、設営がシンプル", "天井が高く開放感がある", "デザイン性が高い"],
           demerits: ["端の部分は天井が低くなり、デッドスペースができやすい", "中央にポールがあるため、レイアウトに工夫が必要"],
@@ -2074,7 +1860,7 @@ const TOPIC_ICONS = {
       return `
         <div class="topic-detail">
           <p class="visual-intro">
-            ファミリーキャンプで使うテントには、いくつかの形状があります。家族の人数やキャンプの過ごし方に合わせて選びましょう。
+            ファミリーキャンプで使うテントには、いくつかの形状があります。<mark>家族の人数やキャンプの過ごし方</mark>に合わせて選びましょう。
           </p>
           <div class="tent-types-grid">
             ${tentTypes
@@ -2089,8 +1875,7 @@ const TOPIC_ICONS = {
                   </div>
                   <p class="sleep-compact-summary">${t.summary}</p>
                   <button type="button" class="sleep-expand-btn" data-sleep-toggle aria-expanded="false">
-                    <span>詳しく見る</span>
-                    <span class="font-manrope">&#9660;</span>
+                    詳しく見る
                   </button>
                   <div class="sleep-detail-panel">
                     <div class="tent-pros-cons">
@@ -2113,7 +1898,7 @@ const TOPIC_ICONS = {
           </div>
 
           <div class="tent-compare-section">
-            <h4 class="tent-sub-heading">📊 ファミリー向けテントの種類比較</h4>
+            <h4 class="tent-sub-heading">ファミリー向けテントの種類比較</h4>
             <div class="site-compare-wrap">
               <table class="site-compare-table">
                 <thead>
@@ -2142,7 +1927,7 @@ const TOPIC_ICONS = {
       return `
         <div class="topic-detail">
           <p class="visual-intro">
-            テントを選ぶときは、<strong>「広さ・設営のしやすさ・雨への強さ・通気性」</strong>を確認しましょう。
+            テントを選ぶときは、<mark>「広さ・設営のしやすさ・雨への強さ・通気性」</mark>を確認しましょう。
           </p>
 
           <div class="tent-guide-block">
@@ -2171,37 +1956,37 @@ const TOPIC_ICONS = {
             </h4>
             <div class="tent-terms-grid">
               <div class="tent-term-card">
-                <img class="tent-term-img" src="image/step2/step2-5.jpg" alt="雨粒を弾くテント生地・耐水圧のイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Water+Resistance'" />
+                <img class="tent-term-img" src="image/web/step2-step2-5.webp" alt="雨粒を弾くテント生地・耐水圧のイメージ" loading="lazy" />
                 <div class="tent-term-body">
-                  <h5 class="tent-term-title">☔ 耐水圧（1,500mm〜2,000mmが目安）</h5>
+                  <h5 class="tent-term-title">耐水圧（1,500mm〜2,000mmが目安）</h5>
                   <p class="tent-term-desc">生地がどれくらいの水圧に耐えられるかを示す数値。高すぎると通気性が落ちて結露しやすくなるためバランスが大切です。</p>
                 </div>
               </div>
               <div class="tent-term-card">
-                <img class="tent-term-img" src="image/step2/step2-6.jpg" alt="風通しの良いテント・ベンチレーションのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Ventilation'" />
+                <img class="tent-term-img" src="image/web/step2-step2-6.webp" alt="風通しの良いテント・ベンチレーションのイメージ" loading="lazy" />
                 <div class="tent-term-body">
-                  <h5 class="tent-term-title">🌬️ ベンチレーション（換気口）＆メッシュ</h5>
+                  <h5 class="tent-term-title">ベンチレーション（換気口）＆メッシュ</h5>
                   <p class="tent-term-desc">虫を防ぎながら風を通す仕組み。夏場の蒸れ防止だけでなく、朝晩の結露軽減にも役立ちます。</p>
                 </div>
               </div>
               <div class="tent-term-card">
-                <img class="tent-term-img" src="image/step2/step2-7.jpg" alt="テント前室の屋根付きスペースのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Tent+Vestibule'" />
+                <img class="tent-term-img" src="image/web/step2-step2-7.webp" alt="テント前室の屋根付きスペースのイメージ" loading="lazy" />
                 <div class="tent-term-body">
-                  <h5 class="tent-term-title">👟 前室（ぜんしつ）の有無と広さ</h5>
+                  <h5 class="tent-term-title">前室（ぜんしつ）の有無と広さ</h5>
                   <p class="tent-term-desc">寝室の入り口前にある屋根付きスペース。靴やクーラーボックスを雨や夜露から守り、寝室への砂持ち込みも防ぎます。</p>
                 </div>
               </div>
               <div class="tent-term-card">
-                <img class="tent-term-img" src="image/step2/step2-8.jpg" alt="二重構造のインナーテントのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Inner+Tent'" />
+                <img class="tent-term-img" src="image/web/step2-step2-8.webp" alt="二重構造のインナーテントのイメージ" loading="lazy" />
                 <div class="tent-term-body">
-                  <h5 class="tent-term-title">⛺ インナーテント（二重構造）</h5>
+                  <h5 class="tent-term-title">インナーテント（二重構造）</h5>
                   <p class="tent-term-desc">外側のフライシートの内側に吊り下げて使う寝室部分。断熱性が高まり、虫の侵入や結露の水滴も防ぎます。</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="tent-guide-block" style="margin-bottom: 0;">
+          <div class="tent-guide-block">
             <h4 class="tent-guide-heading">
               <span class="tent-guide-num font-manrope">3</span>
               <span>素材の特徴（ポリエステル vs TC素材）</span>
@@ -2227,7 +2012,7 @@ const TOPIC_ICONS = {
       return `
         <div class="topic-detail">
           <p class="visual-intro">
-            快適な睡眠のためには、体を温める<strong>「シュラフ（寝袋）」</strong>と、地面の硬さや冷気を和らげる<strong>「マット」</strong>の2つが重要です。
+            快適な睡眠のためには、体を温める<mark>「シュラフ（寝袋）」と、地面の硬さや冷気を和らげる「マット」の2つ</mark>が重要です。
           </p>
 
           <div class="tent-guide-block">
@@ -2237,24 +2022,24 @@ const TOPIC_ICONS = {
             </h4>
             <div class="tent-material-grid">
               <div class="tent-material-card has-photo">
-                <img class="tent-material-img" src="image/step2/step2-9.jpg" alt="親子でゆったり眠れる封筒型シュラフのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x260/eeebe3/57544e?text=Envelope+Sleeping+Bag'" />
+                <img class="tent-material-img" src="image/web/step2-step2-9.webp" alt="親子でゆったり眠れる封筒型シュラフのイメージ" loading="lazy" />
                 <div class="tent-material-body">
                   <span class="tent-material-badge">子連れ定番</span>
-                  <h5 class="tent-material-title" style="margin-top:6px;">封筒型シュラフ（化繊中綿）</h5>
+                  <h5 class="tent-material-title">封筒型シュラフ（化繊中綿）</h5>
                   <p class="tent-material-desc">布団のようにゆったり寝返りでき、同じ製品同士を連結して親子で一緒に眠れます。自宅の洗濯機で洗えるタイプが安心です。</p>
                 </div>
               </div>
               <div class="tent-material-card has-photo">
-                <img class="tent-material-img" src="image/step2/step2-10.jpg" alt="防寒性に優れたマミー型シュラフのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x260/eeebe3/57544e?text=Mummy+Sleeping+Bag'" />
+                <img class="tent-material-img" src="image/web/step2-step2-10.webp" alt="防寒性に優れたマミー型シュラフのイメージ" loading="lazy" />
                 <div class="tent-material-body">
                   <span class="tent-material-badge is-tc">秋冬・防寒重視</span>
-                  <h5 class="tent-material-title" style="margin-top:6px;">マミー型シュラフ</h5>
+                  <h5 class="tent-material-title">マミー型シュラフ</h5>
                   <p class="tent-material-desc">頭から足まで体にフィットし暖かい空気を逃がしません。寒い時期や小学生以上の子どもに向いています。</p>
                 </div>
               </div>
             </div>
             <div class="tent-check-box">
-              <p class="tent-check-box-title">🛏️ 地面の硬さ・底冷えを防ぐ3種類のマット</p>
+              <p class="tent-check-box-title">地面の硬さ・底冷えを防ぐ3種類のマット</p>
               <ul class="tent-term-list">
                 <li><strong>フォームマット（銀マット）：</strong>広げるだけですぐ使え、パンクの心配がない初心者向け定番。</li>
                 <li><strong>インフレーターマット：</strong>バルブを開くと自動で膨らみ、クッション性と断熱性に優れたファミリー人気No.1。</li>
@@ -2268,7 +2053,7 @@ const TOPIC_ICONS = {
               <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               <span>CAMP BASE おすすめ3パターン</span>
             </p>
-            <ul class="tent-term-list" style="margin-top:6px;">
+            <ul class="tent-term-list">
               <li><strong>① 小さな子ども向け：</strong> 連結できる封筒型シュラフ ＋ 幅広マット（添い寝・寝返りも安心）</li>
               <li><strong>② 家族で快適に寝たい人向け：</strong> 化繊の封筒型 ＋ インフレーターマット（寝心地と手入れの良さ両立）</li>
               <li><strong>③ 寒い時期も行きたい人向け：</strong> 気温に合ったマミー型 ＋ 断熱性の高い厚手マット（底冷え・防寒重視）</li>
@@ -2282,7 +2067,7 @@ const TOPIC_ICONS = {
       return `
         <div class="topic-detail">
           <p class="visual-intro">
-            テーブルとチェアは<strong>「天板の高さ」と「座面高」の差が25〜30cm前後</strong>になる組み合わせを選ぶと、子どもも大人も食事しやすくなります。
+            テーブルとチェアは<mark>「天板の高さ」と「座面高」の差が25〜30cm前後</mark>になる組み合わせを選ぶと、子どもも大人も食事しやすくなります。
           </p>
 
           <div class="tent-guide-block">
@@ -2312,7 +2097,7 @@ const TOPIC_ICONS = {
             </h4>
             <div class="ground-compare-grid">
               <div class="ground-card">
-                <img class="ground-card-img" src="image/step2/step2-11.png" alt="ハイスタイルのキャンプテーブル・チェアのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=High+Style'" />
+                <img class="ground-card-img" src="image/web/step2-step2-11.webp" alt="ハイスタイルのキャンプテーブル・チェアのイメージ" loading="lazy" />
                 <div class="ground-card-body">
                   <div class="ground-card-head">
                     <h5 class="ground-card-title">ハイスタイル</h5>
@@ -2322,7 +2107,7 @@ const TOPIC_ICONS = {
                 </div>
               </div>
               <div class="ground-card">
-                <img class="ground-card-img" src="image/step2/step2-12.png" alt="ロースタイルでくつろぐキャンプのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Low+Style'" />
+                <img class="ground-card-img" src="image/web/step2-step2-12.webp" alt="ロースタイルでくつろぐキャンプのイメージ" loading="lazy" />
                 <div class="ground-card-body">
                   <div class="ground-card-head">
                     <h5 class="ground-card-title">ロースタイル</h5>
@@ -2332,7 +2117,7 @@ const TOPIC_ICONS = {
                 </div>
               </div>
               <div class="ground-card">
-                <img class="ground-card-img" src="image/step2/step2-13.png" alt="ミドルスタイルのキャンプテーブル・チェアのイメージ" loading="lazy" onerror="this.src='https://placehold.co/600x250/eeebe3/57544e?text=Middle+Style'" />
+                <img class="ground-card-img" src="image/web/step2-step2-13.webp" alt="ミドルスタイルのキャンプテーブル・チェアのイメージ" loading="lazy" />
                 <div class="ground-card-body">
                   <div class="ground-card-head">
                     <h5 class="ground-card-title">ミドルスタイル</h5>
@@ -2343,7 +2128,7 @@ const TOPIC_ICONS = {
               </div>
             </div>
             <div class="bed-season-warn">
-              <strong>⚠️ 安全ポイント：</strong> キッズチェアは「足が地面や足置きに届くか」「折りたたみ部分に指を挟まないか」「耐荷重・安定感」を必ず確認しましょう。
+              <strong>安全ポイント：</strong> キッズチェアは「足が地面や足置きに届くか」「折りたたみ部分に指を挟まないか」「耐荷重・安定感」を必ず確認しましょう。
             </div>
           </div>
         </div>
@@ -2372,7 +2157,6 @@ const TOPIC_ICONS = {
                     card.recipeUrl
                       ? `<a href="${card.recipeUrl}" target="_blank" rel="noopener noreferrer" class="meal-recipe-link">
                           <span>${card.recipeLabel || "レシピを見る"}</span>
-                          <span aria-hidden="true">&#8599;</span>
                         </a>`
                       : ""
                   }
@@ -2385,6 +2169,42 @@ const TOPIC_ICONS = {
           ${topic.sourceNote ? `<p class="tent-compare-note">${topic.sourceNote}</p>` : ""}
         </div>
       `;
+    }
+
+    function renderDownloadHtml(d) {
+      return `
+        <div class="sheet-dl">
+          <img src="${d.image}" alt="春・夏・秋・冬のシートの見本" width="1280" height="445" loading="lazy" />
+          <strong>${d.title}</strong>
+          <p>${d.note}</p>
+          <a class="btn main" href="${d.file}" download="${d.filename}">ダウンロード<small>${d.size}</small></a>
+        </div>
+      `;
+    }
+
+    // 公開サイトでは普通のリンクとして保存される。claude.ai のプレビューでは専用の保存機能を使う
+    function initDownloads() {
+      if (!window.claude?.use) return;
+      const ready = window.claude.use("downloads").catch(() => null);
+      document.addEventListener("click", async (e) => {
+        const link = e.target.closest(".sheet-dl a[download]");
+        if (!link) return;
+        e.preventDefault();
+        if (link.getAttribute("aria-busy") === "true") return;
+        link.setAttribute("aria-busy", "true");
+        try {
+          const downloads = await ready;
+          if (!downloads) throw { code: "unavailable" };
+          const res = await fetch(link.getAttribute("href"));
+          if (!res.ok) throw { code: "unavailable" };
+          await downloads.save({ filename: link.download, data: await res.blob() });
+          showToast("シートを保存しました");
+        } catch (err) {
+          if (err.code !== "declined") showToast("ここでは保存できませんでした。パソコンのブラウザで開いてお試しください");
+        } finally {
+          link.removeAttribute("aria-busy");
+        }
+      });
     }
 
     function renderPlayCategoryTopicHtml(topic) {
@@ -2403,6 +2223,7 @@ const TOPIC_ICONS = {
                   </div>
                   <h4 class="meal-dish-title">${card.title}</h4>
                   <p class="meal-dish-desc">${card.desc}</p>
+                  ${card.download ? renderDownloadHtml(card.download) : ""}
                   <div class="play-meta-badges">
                     <span class="play-meta-pill">${card.prep}</span>
                     <span class="play-meta-pill is-age">${card.age}</span>
@@ -2439,13 +2260,13 @@ const TOPIC_ICONS = {
     function renderPlaySafetyTopicHtml(topic) {
       return `
         <div class="topic-detail">
-          <div class="extra4-box" style="background: var(--brand-red-soft); border-color: #f4c6c1;">
-            <p class="extra4-heading" style="color: var(--brand-red-dark);">⚠️ 親子で思いきり遊ぶための6つの安全・準備ルール</p>
+          <div class="extra4-box">
+            <p class="extra4-heading">親子で思いきり遊ぶための6つの安全・準備ルール</p>
             <div class="extra4-grid">
               ${topic.rules
                 .map(
                   (r, i) => `
-                <div class="extra4-item" style="border-color: #f4c6c1;">
+                <div class="extra4-item">
                   <p class="extra4-title">${i + 1}. ${r.title}</p>
                   <p class="extra4-desc">${r.desc}</p>
                 </div>
@@ -2464,23 +2285,23 @@ const TOPIC_ICONS = {
           <p class="visual-intro">${topic.intro}</p>
           <div class="challenge-4-grid">
             <div class="challenge-mini-card">
-              <span class="challenge-mini-tag">CHALLENGE 1</span>
-              <h5 class="challenge-mini-title">🔥 火起こしチャレンジ</h5>
+              <span class="challenge-mini-tag">チャレンジ1</span>
+              <h5 class="challenge-mini-title">火起こしチャレンジ</h5>
               <p class="challenge-mini-desc">細い小枝から中くらいの薪へ火を育てる手順を学び、大人と一緒に焚き火起こしに挑戦！</p>
             </div>
             <div class="challenge-mini-card">
-              <span class="challenge-mini-tag">CHALLENGE 2</span>
-              <h5 class="challenge-mini-title">🍳 キャンプ飯チャレンジ</h5>
+              <span class="challenge-mini-tag">チャレンジ2</span>
+              <h5 class="challenge-mini-title">キャンプ飯チャレンジ</h5>
               <p class="challenge-mini-desc">普段家では作らないパエリアやタコスなど、世界のアウトドア料理づくりに親子で挑戦！</p>
             </div>
             <div class="challenge-mini-card">
-              <span class="challenge-mini-tag">CHALLENGE 3</span>
-              <h5 class="challenge-mini-title">🎨 自然工作チャレンジ</h5>
+              <span class="challenge-mini-tag">チャレンジ3</span>
+              <h5 class="challenge-mini-title">自然工作チャレンジ</h5>
               <p class="challenge-mini-desc">拾った枝・松ぼっくり・落ち葉を組み合わせて、世界に1つだけのキャンプ記念オブジェを制作！</p>
             </div>
             <div class="challenge-mini-card">
-              <span class="challenge-mini-tag">CHALLENGE 4</span>
-              <h5 class="challenge-mini-title">🔦 夜の探検チャレンジ</h5>
+              <span class="challenge-mini-tag">チャレンジ4</span>
+              <h5 class="challenge-mini-title">夜の探検チャレンジ</h5>
               <p class="challenge-mini-desc">ランタンを持って夜のサイト周辺を観察。昼間とは違う虫の声や星空・星座を探してみよう！</p>
             </div>
           </div>
@@ -2504,7 +2325,7 @@ const TOPIC_ICONS = {
                 <ul class="safety-topic-list">
                   ${blk.items.map((item) => `<li>${item}</li>`).join("")}
                 </ul>
-                ${blk.note ? `<p class="safety-topic-note">💡 ${blk.note}</p>` : ""}
+                ${blk.note ? `<p class="safety-topic-note">${blk.note}</p>` : ""}
               </div>
             `
               )
@@ -2542,7 +2363,7 @@ const TOPIC_ICONS = {
             </table>
           </div>
           <div class="tent-check-box">
-            <p class="tent-check-box-title">✨ スケジュール調整の注意点・ポイント</p>
+            <p class="tent-check-box-title">スケジュール調整の注意点・ポイント</p>
             <ul class="tent-term-list">
               ${topic.points.map((pt) => `<li>${pt}</li>`).join("")}
             </ul>
@@ -2561,20 +2382,17 @@ const TOPIC_ICONS = {
                 <span class="safety-topic-badge">8ステップ</span>
                 <h4 class="safety-topic-box-title">撤収の順番（1〜8）</h4>
               </div>
-              <div style="display:flex;flex-direction:column;gap:6px;">
+              <ol class="teardown-steps">
                 ${topic.steps
                   .map(
                     (st) => `
-                  <div style="display:flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #d4e7dc;border-radius:8px;padding:7px 10px;">
-                    <span class="smooth7-num font-manrope" style="width:22px;height:22px;font-size:0.75rem;background:var(--accent-green);">${st.num}</span>
-                    <span style="font-size:0.92rem;font-weight:700;color:var(--text-main);">${st.text}</span>
-                  </div>
+                  <li>${st.text}</li>
                 `
                   )
                   .join("")}
-              </div>
+              </ol>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="safety-topic-stack">
               <div class="safety-topic-box">
                 <div class="safety-topic-box-head">
                   <span class="safety-topic-badge is-amber">効率化のコツ</span>
@@ -2678,162 +2496,38 @@ const TOPIC_ICONS = {
       const root = document.getElementById("familySectionsRoot");
       if (!root) return;
 
-      root.innerHTML = FAMILY_STEPS.map((step) => {
-        const ecHtml = step.ecProducts
-          ? `
-            <div class="ec-showcase">
-              <h3 class="ec-showcase-head">🛒 家族向けおすすめキャンプ用品（EC・メーカー連携例）</h3>
-              <div class="ec-grid">
-                ${step.ecProducts
-                  .map(
-                    (p) => `
-                  <div class="ec-product-card">
-                    <img class="ec-product-img" src="${p.image}" alt="${p.name}" loading="lazy" />
-                    <div class="ec-product-body">
-                      <span class="ec-tag">${p.tag}</span>
-                      <h4 class="ec-name">${p.name}</h4>
-                      <p class="ec-desc">${p.desc}</p>
-                      <button type="button" class="ec-link-btn" data-ec-item="${p.name}">詳細・取扱サイトを見る</button>
-                    </div>
-                  </div>
-                `
-                  )
-                  .join("")}
-              </div>
+      root.innerHTML = FAMILY_STEPS.map((step, stepIdx) => {
+        return `
+          <section class="sec step" id="${step.id}">
+            <img class="step-img" src="${step.image}" alt="" loading="lazy" />
+            <div class="step-head">
+              <span class="rank" aria-hidden="true">${stepIdx + 1}</span>
+              <h2>${plainTitle(step)}</h2>
             </div>
-          `
-          : "";
+            <p class="lead">${step.lead}</p>
 
-        const pillarsHtml = step.playPillars
-          ? `
-            <div class="play-pillar-grid">
-              ${step.playPillars
+            <div class="topics">
+              ${step.topics
                 .map(
-                  (pl) => `
-                <div class="play-pillar-card">
-                  <span class="play-pillar-num font-manrope">${pl.num}</span>
-                  <h3 class="play-pillar-title">${pl.title}</h3>
-                  <p class="play-pillar-desc">${pl.desc}</p>
-                </div>
+                  (t, idx) => `
+                <details class="topic" id="${step.id}-topic-${idx}">
+                  <summary>
+                    <span class="no">${idx + 1}</span>
+                    <span><span class="t">${t.title}</span>${t.summary ? `<span class="s">${t.summary}</span>` : ""}</span>
+                  </summary>
+                  ${renderTopicContent(t)}
+                  <button type="button" class="close-btn" data-close-accordion>この項目を閉じる</button>
+                </details>
               `
                 )
                 .join("")}
             </div>
-          `
-          : "";
-
-        return `
-          <article class="family-card" id="${step.id}">
-            <div class="family-card-media">
-              <img class="family-card-img" src="${step.image}" alt="${step.title}" loading="lazy" />
-              <span class="step-badge font-manrope">STEP ${step.num}</span>
-              ${step.hasExperienceBadge ? `<span class="diff-badge">★ 体験型コンテンツ付き</span>` : ""}
-            </div>
-            <div class="family-card-body">
-              <h2 class="family-card-title">${step.title}</h2>
-              <p class="family-card-lead">${step.lead}</p>
-              ${renderVoicesHtml(step.id)}
-
-              <div class="topic-list">
-                ${step.topics
-                  .map(
-                    (t, idx) => `
-                  <details class="topic-item" id="${step.id}-topic-${idx}">
-                    <summary class="topic-summary">
-                      <span class="topic-title-wrap">
-                        <span class="topic-icon-box">${TOPIC_ICONS[t.icon] || TOPIC_ICONS.info}</span>
-                        <span class="topic-heading-group">
-                          <span class="topic-main-title">${t.title}</span>
-                          ${t.summary ? `<span class="topic-sub-summary">${t.summary}</span>` : ""}
-                        </span>
-                      </span>
-                      <span class="topic-arrow font-manrope">&#9660;</span>
-                    </summary>
-                    ${renderTopicContent(t)}
-                    <div style="padding: 0 12px 14px;">
-                      <div class="accordion-close-bar" style="margin-top: 4px;">
-                        <button type="button" class="accordion-close-btn" data-close-accordion>
-                          <span>この項目を閉じる</span>
-                          <span class="font-manrope">&#9650;</span>
-                        </button>
-                      </div>
-                    </div>
-                  </details>
-                `
-                  )
-                  .join("")}
-              </div>
-
-              ${ecHtml}
-            </div>
-          </article>
+            ${renderVoicesHtml(step.id)}
+          </section>
         `;
       }).join("");
 
-      root.querySelectorAll("[data-ec-item]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const itemName = btn.getAttribute("data-ec-item");
-          showToast(`「${itemName}」のショップページ（サンプル）を表示しました`);
-        });
-      });
-
       initAgePrepWidget();
-    }
-
-    function renderChecklist() {
-      const root = document.getElementById("checklistRoot");
-      const progressEl = document.getElementById("checklistProgress");
-      if (!root) return;
-
-      const storageKey = "camp_base_family_checklist_v1";
-      let savedState = {};
-      try {
-        savedState = JSON.parse(localStorage.getItem(storageKey) || "{}");
-      } catch (e) {
-        savedState = {};
-      }
-
-      const allItems = CHECKLIST_DATA.flatMap((g) => g.items);
-
-      function updateProgress() {
-        const doneCount = allItems.filter((item) => savedState[item.id]).length;
-        if (progressEl) {
-          progressEl.textContent = `${doneCount} / ${allItems.length} 完了`;
-        }
-      }
-
-      root.innerHTML = CHECKLIST_DATA.map(
-        (group) => `
-        <div class="check-group">
-          <span class="priority-badge ${group.badgeClass}">${group.priority}</span>
-          ${group.items
-            .map((item) => {
-              const isChecked = !!savedState[item.id];
-              return `
-                <label class="check-row ${isChecked ? "is-checked" : ""}">
-                  <input type="checkbox" data-check-id="${item.id}" ${isChecked ? "checked" : ""} />
-                  <span>${item.label}</span>
-                </label>
-              `;
-            })
-            .join("")}
-        </div>
-      `
-      ).join("");
-
-      root.querySelectorAll("input[type='checkbox']").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const id = cb.getAttribute("data-check-id");
-          savedState[id] = cb.checked;
-          cb.closest(".check-row").classList.toggle("is-checked", cb.checked);
-          try {
-            localStorage.setItem(storageKey, JSON.stringify(savedState));
-          } catch (e) {}
-          updateProgress();
-        });
-      });
-
-      updateProgress();
     }
 
     function renderSafetyGuidelines() {
@@ -2845,7 +2539,7 @@ const TOPIC_ICONS = {
         const top10Item = (item) => `
           <div class="safety-top10-item">
             <div class="safety-rank-wrap">
-              <span class="safety-rank-num font-manrope ${item.rank <= 3 ? "is-top3" : ""}">${item.rank}</span>
+              <span class="safety-rank-num">${item.rank}</span>
               <span class="safety-rank-text">${item.text}</span>
             </div>
             <span class="safety-reason-tag">${item.reason}</span>
@@ -2862,10 +2556,10 @@ const TOPIC_ICONS = {
       if (phasesRoot) {
         phasesRoot.innerHTML = SAFETY_PHASES.map(
           (p) => `
-          <details class="safety-phase-card">
-            <summary class="safety-phase-summary">
-              <span><span class="safety-phase-badge">${p.phase}</span>${p.title}</span>
-              <span class="topic-arrow font-manrope">&#9660;</span>
+          <details class="topic">
+            <summary>
+              <span class="no">${p.phase.split(". ")[0]}</span>
+              <span><span class="t">${p.phase.split(". ")[1]}</span><span class="s">${p.title}</span></span>
             </summary>
             <div class="safety-phase-body">
               ${p.blocks
@@ -2881,14 +2575,7 @@ const TOPIC_ICONS = {
                 )
                 .join("")}
             </div>
-            <div style="padding: 0 12px 12px;">
-              <div class="accordion-close-bar" style="margin-top: 2px;">
-                <button type="button" class="accordion-close-btn" data-close-accordion>
-                  <span>この項目を閉じる</span>
-                  <span class="font-manrope">&#9650;</span>
-                </button>
-              </div>
-            </div>
+            <button type="button" class="close-btn" data-close-accordion>この項目を閉じる</button>
           </details>
         `
         ).join("");
@@ -2927,163 +2614,59 @@ const TOPIC_ICONS = {
             const isOpen = card.classList.toggle("is-open");
             sleepBtn.setAttribute("aria-expanded", String(isOpen));
             sleepBtn.innerHTML = isOpen
-              ? `<span>閉じる</span><span class="font-manrope">&#9650;</span>`
-              : `<span>詳しく見る</span><span class="font-manrope">&#9660;</span>`;
+              ? "閉じる"
+              : "詳しく見る";
           }
         }
       });
     }
 
-    function initStepTopicDrawer() {
-      const drawer = document.getElementById("stepDrawer");
-      const backdrop = document.getElementById("stepDrawerBackdrop");
-      const openBtn = document.getElementById("openStepDrawerBtn");
-      const closeBtn = document.getElementById("closeStepDrawerBtn");
-      const bodyEl = document.getElementById("stepDrawerBody");
-      if (!drawer || !backdrop || !openBtn || !closeBtn || !bodyEl) return;
-
-      bodyEl.innerHTML = FAMILY_STEPS.map(
-        (step) => `
-        <div class="drawer-step-group" data-drawer-group="${step.id}">
-          <a href="#${step.id}" class="drawer-step-heading" data-drawer-target="${step.id}">
-            <span>${step.title}</span>
-          </a>
-          <ul class="drawer-topic-list">
-            ${step.topics
-              .map(
-                (t, idx) => `
-              <li>
-                <a href="#${step.id}-topic-${idx}" class="drawer-topic-link" data-drawer-topic="${step.id}-topic-${idx}">
-                  ・${t.title}
-                </a>
-              </li>
-            `
-              )
-              .join("")}
-          </ul>
-        </div>
-      `
-      ).join("");
-
-      function updateDrawerHighlight(scrollIntoDrawer = false) {
-        const triggerLine = window.innerHeight * 0.35;
-        let activeStepId = FAMILY_STEPS[0].id;
-
-        FAMILY_STEPS.forEach((step) => {
-          const stepEl = document.getElementById(step.id);
-          if (stepEl) {
-            const rect = stepEl.getBoundingClientRect();
-            if (rect.top <= triggerLine) {
-              activeStepId = step.id;
-            }
-          }
-        });
-
-        let activeTopicId = null;
-        const activeStepObj = FAMILY_STEPS.find((s) => s.id === activeStepId);
-        if (activeStepObj) {
-          activeStepObj.topics.forEach((_, idx) => {
-            const tid = `${activeStepId}-topic-${idx}`;
-            const tEl = document.getElementById(tid);
-            if (tEl) {
-              const rect = tEl.getBoundingClientRect();
-              if (rect.top <= triggerLine + 60) {
-                activeTopicId = tid;
-              }
-            }
-          });
-          if (!activeTopicId) {
-            activeTopicId = `${activeStepId}-topic-0`;
-          }
-        }
-
-        bodyEl.querySelectorAll(".drawer-step-group").forEach((grp) => {
-          const isMatch = grp.getAttribute("data-drawer-group") === activeStepId;
-          grp.classList.toggle("is-current", isMatch);
-        });
-
-        bodyEl.querySelectorAll(".drawer-step-heading").forEach((hd) => {
-          const isMatch = hd.getAttribute("data-drawer-target") === activeStepId;
-          hd.classList.toggle("is-current", isMatch);
-          const oldBadge = hd.querySelector(".drawer-now-badge");
-          if (isMatch && !oldBadge) {
-            const badge = document.createElement("span");
-            badge.className = "drawer-now-badge";
-            badge.textContent = "閲覧中";
-            hd.appendChild(badge);
-          } else if (!isMatch && oldBadge) {
-            oldBadge.remove();
-          }
-        });
-
-        let currentTopicLinkEl = null;
-        bodyEl.querySelectorAll(".drawer-topic-link").forEach((lnk) => {
-          const isMatch = lnk.getAttribute("data-drawer-topic") === activeTopicId;
-          lnk.classList.toggle("is-current", isMatch);
-          if (isMatch) currentTopicLinkEl = lnk;
-        });
-
-        if (scrollIntoDrawer && currentTopicLinkEl) {
-          currentTopicLinkEl.scrollIntoView({ block: "center", behavior: "smooth" });
-        }
-      }
-
-      window.addEventListener("scroll", () => updateDrawerHighlight(false), { passive: true });
-      updateDrawerHighlight(false);
-
-      function setDrawerOpen(isOpen) {
-        if (isOpen) {
-          updateDrawerHighlight(false);
-        }
-        drawer.classList.toggle("is-open", isOpen);
-        backdrop.classList.toggle("is-open", isOpen);
-        drawer.setAttribute("aria-hidden", String(!isOpen));
-        backdrop.setAttribute("aria-hidden", String(!isOpen));
-        openBtn.setAttribute("aria-expanded", String(isOpen));
-        if (isOpen) {
-          openBtn.classList.remove("is-intro-blink");
-          setTimeout(() => updateDrawerHighlight(true), 120);
-        }
-      }
-
-
-      openBtn.addEventListener("click", () => setDrawerOpen(true));
-      closeBtn.addEventListener("click", () => setDrawerOpen(false));
-      backdrop.addEventListener("click", () => setDrawerOpen(false));
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-          setDrawerOpen(false);
-        }
-      });
-
-      bodyEl.addEventListener("click", (e) => {
-        const topicLink = e.target.closest("[data-drawer-topic]");
-        if (topicLink) {
-          const targetId = topicLink.getAttribute("data-drawer-topic");
-          const detailsEl = document.getElementById(targetId);
-          if (detailsEl && detailsEl.tagName === "DETAILS") {
-            detailsEl.setAttribute("open", "");
-          }
-          setDrawerOpen(false);
-          setTimeout(() => updateDrawerHighlight(false), 350);
-          return;
-        }
-
-        const stepLink = e.target.closest("[data-drawer-target]");
-        if (stepLink) {
-          setDrawerOpen(false);
-          setTimeout(() => updateDrawerHighlight(false), 350);
-        }
-      });
+    // ヘッダーの道：読んだ分だけ車がテントへ進む
+    function initRoad() {
+      document.querySelector(".site-header").insertAdjacentHTML("beforeend", `
+        <div class="road" aria-hidden="true">
+          <svg class="road-car" viewBox="0 0 60 42"><path fill="#b5673a" d="M14 10h20v8H14z"/><path fill="#ffcf4a" d="M20 5h17v6H20z"/><path fill="#d93829" d="M4 34V26c0-2 2-4 4-4l6-6c1-1 2-2 4-2h18c2 0 4 1 5 3l5 7h4c4 0 6 3 6 6v4z"/><path fill="#dff2fa" d="M18 18h9v7H13zM30 18h7l5 7H30z"/><path fill="#ffe27a" d="M52 26h4v4h-4z"/><g fill="#26302b"><circle cx="16" cy="35" r="6"/><circle cx="44" cy="35" r="6"/></g><g fill="#fff"><circle cx="16" cy="35" r="2.4"/><circle cx="44" cy="35" r="2.4"/></g></svg>
+          <svg class="road-goal" viewBox="-60 -66 120 66"><path fill="#2b7a4b" d="M0-58 56 0H-56z"/><path fill="#1f5c38" d="M0-58 56 0H22z"/><path fill="#fff3cf" d="M0-36 17 0H-17z"/><path fill="#1f5c38" d="M0-36 17 0H8z"/><path stroke="#4a3524" stroke-width="3" stroke-linecap="round" d="M-4-64 2-54M4-64-2-54"/></svg>
+        </div>`);
+      const road = document.querySelector(".road");
+      const car = road.querySelector(".road-car");
+      let queued = false;
+      const drive = () => {
+        queued = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+        car.style.transform = `translateX(${12 + progress * (road.clientWidth - 104)}px)`;
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(drive); } };
+      addEventListener("scroll", queue, { passive: true });
+      addEventListener("resize", queue, { passive: true });
+      // 項目の開閉や写真の読み込みでページの長さが変わっても、位置を合わせる
+      if ("ResizeObserver" in window) new ResizeObserver(queue).observe(document.body);
+      drive();
     }
+
+    // マーカーは、画面に入ったときに一度だけ引く
+    function initMarkers() {
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.remove("wait");
+        io.unobserve(en.target);
+      }), { rootMargin: "0px 0px -12% 0px" });
+      document.querySelectorAll("mark").forEach((m) => { m.classList.add("wait"); io.observe(m); });
+    }
+
+    // 読み込めない写真は、壊れた画像の印を出さずに隠す
+    document.addEventListener("error", (e) => {
+      if (e.target.tagName === "IMG") e.target.hidden = true;
+    }, true);
 
     document.addEventListener("DOMContentLoaded", () => {
-      initPromoCarousel();
-      renderSidebarToc();
       renderFamilySections();
-      renderChecklist();
       renderSafetyGuidelines();
       initAccordionCloseButtons();
-      initStepTopicDrawer();
+      initRoad();
+      initNavigation();
+      initMarkers();
+      initDownloads();
     });
