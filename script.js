@@ -2107,6 +2107,10 @@
               <li><strong>③ 寒い時期も行きたい人向け：</strong> 気温に合ったマミー型 ＋ 断熱性の高い厚手マット（底冷え・防寒重視）</li>
             </ul>
           </div>
+          <div class="tent-next">
+            <p>行く月と場所を選ぶと、夜の気温に合う寝袋が分かります。</p>
+            <a href="sleepingbag-review.html" class="btn main" target="_blank" rel="noopener">季節別の寝袋11選を見る${NEW_TAB_ICON}</a>
+          </div>
         </div>
       `;
     }

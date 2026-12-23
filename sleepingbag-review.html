@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寝袋、どれなら寒くない？夏・春秋・冬・子ども用で選ぶ家族の寝袋11選｜CAMP BASE</title>
+  <meta name="description" content="家族キャンプの寝袋11点を、夏・春秋・冬・子ども用のタブで紹介。行く月と場所を選ぶと、夜の気温に合う寝袋が分かります。温度表示の読み方、マットの選び方、使った人のいい声と悪い声も。" />
+  <link rel="icon" type="image/png" href="image/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* CAMP BASE デザインガイドライン v1.0 準拠
+       枠は「比較表の線」「注意の箱」「ボタン」だけ。まとまりは見出しと余白で示す */
+    :root {
+      --bg-soft: #f5f5f4; --voice: #fff8d9;
+      --text-main: #1f1f1e; --text-sub: #57544e;
+      --brand-red: #d93829; --brand-red-dark: #b52b1e; --brand-red-soft: #fdf2f0;
+      --accent-green: #2d5a3f; --accent-green-soft: #eef5f0; --accent-amber: #d97706;
+      --border-line: #e3dfd5; --marker: #ffe27a;
+      --en: "Manrope", "Noto Sans JP", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: #fff; scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { margin: 0; font-family: "Noto Sans JP", sans-serif; font-size: 16px; line-height: 1.8; color: var(--text-main); background: #fff; overflow-wrap: anywhere; line-break: strict; -webkit-tap-highlight-color: transparent; }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    h2, h3, h4 { text-wrap: balance; word-break: auto-phrase; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent-green); outline-offset: 2px; }
+    .font-manrope { font-family: var(--en); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+    /* ヘッダー */
+    .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border-line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 12px; }
+    /* ヘッダーの道：読んだ分だけ車が進む */
+    .road { position: relative; height: 24px; margin: 0 auto; max-width: 1180px; pointer-events: none; }
+    .road svg { position: absolute; bottom: 3px; max-width: none; }
+    .road-car { left: 0; width: 40px; will-change: transform; }
+    .road-goal { right: 16px; width: 32px; }
+    .brand-logo { font-family: var(--en); font-size: 1.2rem; font-weight: 800; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+    .brand-sub { background: var(--brand-red); color: #fff; font-size: .72rem; padding: 2px 8px; border-radius: 999px; letter-spacing: .05em; }
+    .header-nav { display: none; gap: 24px; }
+    .header-nav a { text-decoration: none; font-size: .875rem; font-weight: 700; color: var(--text-sub); min-height: 44px; display: inline-flex; align-items: center; transition: color .2s; }
+    .header-nav a:hover { color: var(--brand-red); }
+    .toc-open { background: none; border: 0; font-size: .875rem; font-weight: 700; min-height: 44px; min-width: 44px; padding: 0; display: inline-flex; align-items: center; gap: 8px; }
+    .toc-open i { width: 18px; height: 12px; border: solid currentColor; border-width: 2px 0; position: relative; }
+    .toc-open i::after { content: ""; position: absolute; inset: 3px 0 auto; height: 2px; background: currentColor; }
+
+    /* 目次（スマホは引き出し） */
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(20,20,18,.45); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+    .step-drawer { position: fixed; inset: 0 0 0 auto; z-index: 90; width: min(340px, 86vw); background: #fff; padding: 12px 20px 32px; overflow-y: auto; transform: translateX(100%); visibility: hidden; transition: transform .25s, visibility .25s; }
+    .is-open.drawer-backdrop { opacity: 1; visibility: visible; }
+    .is-open.step-drawer { transform: none; visibility: visible; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .drawer-head button { background: none; border: 0; width: 44px; height: 44px; font-size: 1.5rem; margin-right: -12px; }
+    .toc a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--text-sub); line-height: 1.5; padding: 4px 0 4px 14px; border-left: 2px solid var(--border-line); transition: color .2s; }
+    .toc a.sub { font-size: .8125rem; padding-left: 28px; min-height: 38px; }
+    .step-drawer .toc a { min-height: 44px; }
+    .toc a:hover { color: var(--brand-red); }
+    .toc a.is-active { color: var(--brand-red); border-left-color: var(--brand-red); font-weight: 700; }
+
+    .breadcrumb { font-size: .8125rem; color: var(--text-sub); padding: 4px 0; }
+    .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* 導入 */
+    .hero { position: relative; display: flex; align-items: flex-end; min-height: 620px; color: #fff; background: #20201e; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 57%; object-fit: cover; object-position: 50% 100%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #20201e 43%, rgb(32 32 30 / .3) 48%, rgb(32 32 30 / 0) 56%); }
+    .hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 180px; padding-bottom: 36px; }
+    .hero h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.4; margin-bottom: 12px; word-break: auto-phrase; }
+    .hero p { max-width: 44em; font-size: .97rem; margin-bottom: 20px; }
+
+    .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 72px; }
+    .side { display: none; }
+    main { min-width: 0; }
+    .sec + .sec { margin-top: 64px; }
+    .step-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; margin-bottom: 18px; }
+    .step-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; margin-bottom: 14px; }
+    .step-head .rank { color: var(--brand-red); min-width: 0; }
+    .sec h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.45; }
+    .lead { color: var(--text-sub); margin-bottom: 16px; max-width: 44em; }
+    /* マーカー：この1色だけ。1つの見出しに1か所まで */
+    mark { color: var(--text-main); font-weight: 700; background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 94%, transparent 94%) 0 0 / 100% 100% no-repeat; transition: background-size .6s ease-out .1s; }
+    mark.wait { background-size: 0 100%; }
+    @media print { mark.wait { background-size: 100% 100%; } }
+    .note { font-size: .8125rem; color: var(--text-sub); line-height: 1.7; }
+
+    /* 解説：線1本で区切るアコーディオン */
+    .topics { border-top: 2px solid var(--text-main); }
+    .topic { border-bottom: 2px solid var(--border-line); }
+    .topic > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px 0; transition: color .2s; }
+    .topic > summary::-webkit-details-marker { display: none; }
+    .topic > summary:hover, .topic[open] > summary { color: var(--brand-red); }
+    .topic .no { font-family: var(--en); font-weight: 800; font-size: 1.25rem; line-height: 1.45; color: var(--brand-red); min-width: 1em; }
+    .topic .t { display: block; font-size: 1.0625rem; font-weight: 700; line-height: 1.6; word-break: auto-phrase; }
+    .topic .s { display: block; font-size: .875rem; color: var(--text-sub); line-height: 1.65; margin-top: 2px; }
+    .topic > summary::after { content: "＋ 開く"; min-width: 84px; padding: 5px 10px; border: 1px solid var(--brand-red); border-radius: 8px; background: #fff; color: var(--brand-red); font-size: .8125rem; font-weight: 700; line-height: 1.5; text-align: center; white-space: nowrap; transition: background .2s, color .2s; }
+    .topic > summary:hover::after { background: var(--brand-red); color: #fff; }
+    .topic[open] > summary::after { content: "− 閉じる"; }
+    .topic-body { padding: 4px 0 36px; }
+    .topic[open] > .topic-body { animation: show .25s; }
+    @keyframes show { from { opacity: 0; transform: translateY(-6px); } }
+    .topic-body h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.55; margin: 36px 0 10px; }
+    .topic-body h3:first-child { margin-top: 0; }
+    .close-btn { display: block; margin: 28px 0 0 auto; background: none; border: 0; padding: 0; min-height: 44px; font-size: .875rem; font-weight: 700; color: var(--text-sub); text-decoration: underline; text-underline-offset: 4px; }
+
+    .cols > * { min-width: 0; }
+
+    /* 表：横線だけ */
+    .scroll { overflow-x: auto; border-top: 2px solid var(--text-main); position: relative; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.6; }
+    th, td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--border-line); font-weight: 400; }
+    thead th { font-size: .8125rem; font-weight: 700; color: var(--text-sub); white-space: nowrap; padding-top: 10px; padding-bottom: 10px; }
+    tbody th { font-weight: 700; }
+    td small, th small { display: block; font-size: .75rem; font-weight: 400; color: var(--text-sub); }
+    .hint { font-size: .8125rem; color: var(--text-sub); text-align: right; margin-bottom: 6px; }
+    .cmp table { min-width: 760px; font-size: .8125rem; line-height: 1.5; }
+    .cmp th, .cmp td { padding: 9px 12px 9px 0; }
+    .cmp thead th { font-size: .75rem; padding-top: 7px; padding-bottom: 7px; }
+    .cmp th small { font-size: .6875rem; }
+    .cmp th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; width: 240px; min-width: 240px; }
+    .cmp .bag-cell { display: grid; grid-template-columns: 20px 64px minmax(0, 1fr); column-gap: 8px; align-items: center; }
+    .cmp .bag-cell > a { text-decoration: none; display: flex; align-items: center; min-height: 64px; }
+    /* 比較表の写真枠。写真がないときはテントの線画を出す */
+    .cmp .thumb { position: relative; width: 64px; height: 64px; border-radius: 6px; overflow: hidden; background: var(--bg-soft); display: grid; place-items: center; }
+    .cmp .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cmp .thumb > img { object-fit: contain; background: #fff; }
+    .cmp .thumb a { position: absolute; inset: 0; }
+    .cmp .thumb a img { margin: 0 !important; background: #fff; }
+    .cmp .thumb svg { width: 26px; height: 26px; fill: none; stroke: #a8a398; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+    @media (max-width: 767px) {
+      .cmp th:first-child { width: 204px; min-width: 204px; }
+      .cmp .bag-cell { grid-template-columns: 20px 56px minmax(0, 1fr); column-gap: 6px; }
+      .cmp .thumb { width: 56px; height: 56px; }
+    }
+    .cmp tbody th a:hover .nm { color: var(--brand-red); }
+    .cmp .rk { white-space: nowrap; font-family: var(--en); font-weight: 800; font-size: .9375rem; line-height: 1.4; }
+    .cmp .nm { text-decoration: underline; text-decoration-color: var(--border-line); text-underline-offset: 4px; transition: color .2s; }
+    .num { font-family: var(--en); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+
+    /* 商品：枠なし。順位と見出しで区切る */
+    .bag { padding-top: 48px; margin-top: 32px; border-top: 1px solid var(--border-line); }
+    .bag-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; }
+    .rank { font-family: var(--en); font-weight: 800; font-size: 3.25rem; line-height: 1; letter-spacing: -.04em; min-width: .9em; }
+    .rank small { font-family: "Noto Sans JP", sans-serif; font-size: .875rem; letter-spacing: 0; margin-left: 3px; }
+    .maker { font-size: .8125rem; color: var(--text-sub); line-height: 1.5; }
+    .bag h3 { font-size: 1.375rem; font-weight: 800; line-height: 1.4; }
+    .tagline { font-size: 1.125rem; font-weight: 700; line-height: 1.65; margin: 18px 0 4px; word-break: auto-phrase; }
+    .bestfor { color: var(--text-sub); font-size: .9375rem; }
+    .bestfor b { color: var(--accent-green); margin-right: .6em; }
+    .visual { margin: 20px 0 0; }
+    .visual svg { max-width: 720px; }
+    .size { display: grid; gap: 24px; }
+    .size .visual { margin: 0; }
+    .visual .photo { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+    .visual figcaption { font-size: .8125rem; color: var(--text-sub); margin-top: 8px; line-height: 1.7; }
+    /* 商品内の区切り：背景は白のまま、見出しの線と余白で示す */
+    .part { padding: 28px 16px 32px; margin: 0 -16px; }
+    .visual + .part, .bestfor + .part { margin-top: 32px; }
+    .bag h4 { font-size: 1.1875rem; font-weight: 800; line-height: 1.5; margin: 0 0 18px; padding: 0 0 10px 14px; border-bottom: 1px solid #cfcac0; position: relative; }
+    .bag h4::before { content: ""; position: absolute; left: 0; top: .22em; height: 1.1em; width: 5px; background: var(--brand-red); }
+    /* 発行された画像は引き伸ばさない */
+    .aff { text-align: center; }
+    .aff img { display: inline-block; }
+    /* 「画像とテキスト」で発行したものは横624px。HTMLは変えず、せまい画面では縦に並べる */
+    .aff table { width: auto; margin: 0 auto; }
+    .aff td { padding: 0; border: 0; }
+    .aff td > div { max-width: 100%; }
+    .aff br { display: none; }
+    @media (max-width: 767px) { .aff :is(table, tbody, tr, td) { display: block; width: auto !important; max-width: 100%; } .aff td td { max-width: 308px !important; margin: 0 auto; } }
+    .feat { display: grid; gap: 18px; margin-top: 20px; }
+    .feat dt { font-weight: 700; line-height: 1.6; }
+    .feat dd { font-size: .9375rem; color: var(--text-sub); }
+    .src { margin-top: 14px; font-size: .8125rem; color: var(--text-sub); }
+    .spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+    /* 項目ごとに下線を引き、列の間は余白で分ける */
+    .spec > div { padding-bottom: 14px; border-bottom: 1px solid #cfcac0; }
+    .spec dt { font-size: .8125rem; font-weight: 700; color: var(--accent-green); line-height: 1.5; margin-bottom: 4px; }
+    .spec .big { font-family: var(--en); font-weight: 800; font-size: 1.125rem; line-height: 1.45; }
+    .spec small { display: block; margin-top: 2px; font-size: .75rem; color: var(--text-sub); line-height: 1.6; }
+    .spec + .note { margin-top: 10px; font-size: .75rem; }
+    .cols { display: grid; gap: 16px; }
+    .cols > div { padding: 20px 22px; border-radius: 12px; background: var(--voice); }
+    .cols h5 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
+    .good h5 { color: var(--accent-green); }
+    .bad h5 { color: #a34f04; }
+    .cols li { position: relative; padding-left: 1em; font-size: .9375rem; line-height: 1.75; }
+    .cols li + li { margin-top: 10px; }
+    .cols li::before { content: "・"; position: absolute; left: 0; top: 0; }
+    .cols li small { font-size: .75rem; color: var(--text-sub); }
+    .caution { background: #fffaf0; padding: 16px 18px; border-radius: 12px; margin-top: 32px; font-size: .9375rem; line-height: 1.75; }
+    .caution b { display: block; color: #a34f04; }
+    .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+    .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 50px; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: .9375rem; line-height: 1.4; text-decoration: none; border: 1px solid var(--accent-green); color: var(--accent-green); background: #fff; transition: background .2s, color .2s; }
+    .btn:hover { background: var(--accent-green-soft); }
+    .hero .btn { display: inline-flex; padding: 8px 28px; border: 0; }
+    .btn.main { grid-column: 1 / -1; background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
+    .btn.main:hover { background: var(--brand-red-dark); }
+
+    .site-footer { background: var(--text-main); color: #e5e2dc; padding: 36px 0; text-align: center; font-size: .84rem; }
+    .footer-brand { font-family: var(--en); font-weight: 800; font-size: 1.1rem; color: #fff; }
+    .site-footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
+
+    @media (min-width: 768px) {
+      .wrap { padding: 0 24px; }
+      .hero { min-height: 540px; }
+      .hero img { height: 100%; object-position: 50% 92%; }
+      .hero::after { background: linear-gradient(to top, rgb(20 20 18 / .85), rgb(20 20 18 / .35) 42%, rgb(20 20 18 / 0) 72%); }
+      .hero h1 { font-size: 2.5rem; }
+      .sec h2 { font-size: 1.75rem; }
+      .sec + .sec { margin-top: 80px; }
+      .step-img { aspect-ratio: 5 / 2; margin-bottom: 22px; }
+      .bag { padding-top: 64px; margin-top: 48px; }
+      .rank { font-size: 4.25rem; }
+      .bag h3 { font-size: 1.75rem; }
+      .tagline { font-size: 1.25rem; }
+      .part { padding: 32px 32px 36px; margin: 0; }
+      .bag h4 { font-size: 1.25rem; }
+      .feat { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+      .spec { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .size { grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+      .size .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cols { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .cta { grid-template-columns: 1.6fr 1fr 1fr; }
+      .btn.main { grid-column: auto; }
+    }
+    @media (min-width: 1024px) {
+      .header-nav { display: flex; }
+      .toc-open { display: none; }
+      .page { grid-template-columns: 210px minmax(0, 1fr); }
+      .side { display: block; position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; }
+      .hint { display: none; }
+    }
+    @media (min-width: 1160px) { .cmp table { min-width: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+    /* ここから下は CAMP BASE 本体（calm.css・first.css）と共通 */
+    /* 大人向けの動き。style.css のあとに読み込む。この1枚と calm.js を外せば元に戻る */
+
+    /* 上部の車とゴールのテント */
+    .car-body { transform-box: fill-box; transform-origin: 50% 100%; }
+    .is-driving .car-body { animation: ride .34s ease-in-out infinite alternate; }
+    @keyframes ride { from { transform: translateY(.5px) rotate(-.6deg); } to { transform: translateY(-1.1px) rotate(.8deg); } }
+    .goal-door { transition: fill .8s; }
+    .goal-glow { opacity: 0; transition: opacity .8s; }
+    .is-arrived .goal-glow { opacity: 1; }
+
+    /* 車の後ろの空。読み進めると日が暮れる */
+    html { scroll-padding-top: 112px; }
+    .road { height: 36px; z-index: 1; }
+    .road::before { content: none; }
+    .sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; border-bottom: 2px dashed rgb(255 255 255 / .7); }
+    .site-header { border-bottom: 0; }
+    .sky { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; overflow: hidden; background: linear-gradient(#d5e3ea, #fbe3cd); }
+    .sky > * { position: absolute; inset: 0; }
+    .sky-day { background: linear-gradient(#b5d8ea, #e6f2f5); opacity: 0; }
+    .sky-dusk { background: linear-gradient(#8a7a9c, #e58f63 62%, #f9c27a); opacity: 0; }
+    .sky-night { background: radial-gradient(circle at 50% 50%, #f4ead2 0 .8px, transparent 1.2px) 0 0 / 83px 19px, radial-gradient(circle at 30% 70%, #f4ead2 0 .6px, transparent 1px) 21px 5px / 131px 27px, linear-gradient(#101d2d, #263d52); opacity: 0; }
+    .sky > b { inset: 0 auto auto 0; width: 16px; height: 16px; border-radius: 50%; }
+    .sun { background: #ffd25e; box-shadow: 0 0 12px 4px rgb(255 214 110 / .55); }
+    .moon { box-shadow: inset -4px -2px 0 0 #f7e8bd; transform: translateY(40px); }
+    .ground { top: auto !important; height: 10px; background: #87a07c; }
+    .ground.dark { background: #0f1b26; opacity: 0; }
+    .goal-door { fill: #dfe8df; }
+    .is-arrived .goal-door { fill: #ffc65c; }
+
+    /* 見出し横の線画。画面に入ると一筆書きで描かれる */
+    .line-art .ink { stroke-dasharray: none; }
+    .is-blank .ink { stroke-dasharray: 1 2; stroke-dashoffset: 1.03; visibility: hidden; }
+    .line-art.is-drawing .ink { stroke-dasharray: 1 2; animation: ink .75s calc(var(--i) * .15s) ease-in-out both running; }
+    @keyframes ink { from { stroke-dashoffset: 1.03; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; visibility: visible; } }
+    .is-blank :is(.route, .steam, .halo, .wick, .ember), .is-drawing :is(.route, .steam) { visibility: hidden; }
+    .line-art.is-drawing :is(.halo, .wick, .ember) { animation: warm .7s calc(var(--n) * .15s + .5s) ease-out backwards running !important; }
+    @keyframes warm { from { opacity: 0; } }
+    .line-art.is-drawing .leaf-sway { animation: none; }
+    .step-head:has(.line-art) { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .line-art { flex: none; align-self: center; width: 58px; height: 58px; overflow: visible; fill: none; stroke: var(--text-main); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .line-art .hot { stroke: var(--brand-red); }
+    .line-art .amber { fill: #f0912f; stroke: none; }
+    .line-art .halo { fill: #ffd98a; stroke: none; opacity: .4; }
+    .line-art .mv { animation: 6s ease-in-out infinite paused; }
+    .line-art.is-live .mv { animation-play-state: running; }
+    .line-art .route { stroke-dasharray: 1; animation-name: route; animation-duration: 7s; }
+    @keyframes route { 0% { stroke-dashoffset: 1; opacity: 1; } 45%, 88% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 97%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+    .line-art .flap { transform-origin: 48px 26px; animation-name: flap; animation-duration: 4.2s; }
+    @keyframes flap { 0%, 100% { transform: skewX(0); } 30% { transform: skewX(-9deg); } 55% { transform: skewX(-3deg); } 75% { transform: skewX(-7deg); } }
+    .line-art .steam { stroke-dasharray: .55 1; animation-name: steam; animation-duration: 4s; animation-timing-function: linear; }
+    .line-art .steam.b { animation-delay: -2s; }
+    @keyframes steam { 0% { stroke-dashoffset: .55; opacity: 0; } 25%, 60% { opacity: .75; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+    .line-art .leaf-sway { transform-origin: 54px 22px; animation-name: sway; animation-duration: 5s; }
+    @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 40% { transform: rotate(9deg); } 70% { transform: rotate(1deg); } }
+    .line-art .wick { transform-origin: 48px 62px; animation-name: wick; animation-duration: 2.3s; }
+    @keyframes wick { 0%, 100% { transform: scale(1); } 22% { transform: scale(.9, 1.12) skewX(3deg); } 47% { transform: scale(1.05, .92); } 71% { transform: scale(.94, 1.08) skewX(-4deg); } }
+    .line-art .breathe { animation-name: breathe; animation-duration: 2.3s; }
+    @keyframes breathe { 0%, 100% { opacity: .4; } 22% { opacity: .62; } 47% { opacity: .32; } 71% { opacity: .55; } }
+    .line-art .ember { animation-name: ember; animation-duration: 3.4s; }
+    .line-art .ember.b { animation-delay: -1.2s; } .line-art .ember.c { animation-delay: -2.3s; }
+    @keyframes ember { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+    /* 見出しの数字がめくれる */
+    .rank.is-flap { position: relative; color: transparent; perspective: 260px; }
+    .rank.is-flap i { position: absolute; left: 0; top: 0; min-width: 100%; height: 100%; background: #fff; color: var(--brand-red); font-style: normal; }
+    .rank .up { clip-path: inset(-6% -10% 50% -10%); }
+    .rank .down { clip-path: inset(50% -10% -6% -10%); }
+    .rank .turn-new { transform: rotateX(90deg); }
+    .is-turning .turn-old { animation: turn-old .3s .12s ease-in both; }
+    .is-turning .turn-new { animation: turn-new .42s .42s both; }
+    @keyframes turn-old { to { transform: rotateX(-90deg); color: #8f2419; } }
+    @keyframes turn-new { 0% { transform: rotateX(90deg); color: #f0705f; animation-timing-function: ease-out; } 62% { transform: rotateX(0); animation-timing-function: ease-out; } 80% { transform: rotateX(16deg); animation-timing-function: ease-in; } 100% { transform: rotateX(0); } }
+
+    /* ページの最後：夜の焚き火 */
+    .campfire { display: block; width: 100%; height: 340px; margin-top: 24px; background: #101d2d; }
+    .campfire + .site-footer { margin-top: 0; padding-top: 8px; background: #0b131c; }
+    .star { animation: twinkle 4.5s ease-in-out infinite alternate paused; }
+    .star:nth-of-type(3n) { animation-delay: -1.7s; } .star:nth-of-type(3n + 1) { animation-delay: -3.1s; animation-duration: 6s; }
+    @keyframes twinkle { from { opacity: .9; } to { opacity: .3; } }
+    .spark { opacity: 0; animation: spark 4s linear infinite paused; }
+    @keyframes spark { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .95; } 60% { opacity: .55; } 100% { transform: translate(var(--dx), -190px); opacity: 0; } }
+    .campfire.is-live :is(.star, .spark) { animation-play-state: running; }
+
+    @media (min-width: 1024px) { .side { top: 126px; max-height: calc(100vh - 144px); } }
+    @media (min-width: 768px) {
+      .line-art { width: 92px; height: 92px; }
+      .campfire { height: 440px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .car-body, .line-art .mv, .star, .spark { animation: none !important; }
+    }
+
+    /* はじめての人向けの入口。calm.css のあとに読み込む */
+    .first-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 20px 0; border-top: 1px solid var(--border-line); }
+    .first .lead { margin-bottom: 20px; }
+    .first-row:first-of-type { border-top: 2px solid var(--text-main); }
+    .first-row h3 { font-size: .9375rem; font-weight: 800; line-height: 1.6; color: var(--brand-red); }
+    .first-row p { font-size: .9375rem; line-height: 1.8; max-width: 42em; }
+    .first-row .first-key { margin-bottom: 6px; font-size: 1.1875rem; font-weight: 800; line-height: 1.5; }
+    .first-row > div > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 700; color: var(--accent-green); text-underline-offset: 4px; }
+    .first-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 6px; font-weight: 800; }
+    .first-row .first-price { font-size: 2rem; line-height: 1.3; }
+    .first-price span { font-size: .9375rem; font-weight: 700; color: var(--text-sub); }
+    .first-gear { margin: 4px 0 10px; font-size: .9375rem; line-height: 1.75; }
+    .first-gear > div { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); padding: 5px 0; }
+    .first-gear dt { font-weight: 800; }
+    .first-gear dd { margin: 0; }
+    .first-care { margin: 4px 0; padding: 0; list-style: none; font-size: .9375rem; line-height: 1.7; }
+    .first-care li { padding: 4px 0; }
+    @media (min-width: 768px) {
+      .first-row { grid-template-columns: 9em minmax(0, 1fr); gap: 24px; padding: 26px 0; }
+      .first-row h3 { font-size: 1rem; padding-top: 3px; }
+      .first-row .first-key { font-size: 1.3125rem; }
+      .first-row .first-price { font-size: 2.5rem; }
+    }
+
+    .first-gear > div { grid-template-columns: 5.2em minmax(0, 1fr); }
+
+
+    /* ここから下は寝袋のページだけ */
+    .hero img { object-position: 50% 45%; }
+    .site-footer p + p { margin-top: 4px; }
+    .topic-body p + p { margin-top: 10px; }
+    .topic-body ul.dots { margin-top: 8px; }
+    .topic-body ul.dots li { position: relative; padding: 4px 0 4px 1.1em; }
+    .topic-body ul.dots li::before { content: "・"; position: absolute; left: 0; }
+
+    /* 気温でさがす：月と場所を選ぶと、夜の気温の線が動く */
+    .finder { display: grid; gap: 18px; margin-bottom: 28px; }
+    .finder-label { display: block; font-size: .8125rem; font-weight: 700; margin-bottom: 6px; }
+    .pick { display: grid; gap: 6px; }
+    .pick.places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pick.months { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .pick button { min-height: 44px; padding: 6px 4px; border: 1px solid var(--border-line); border-radius: 8px; background: #fff; font-size: .9375rem; font-weight: 700; line-height: 1.4; transition: background .2s, color .2s; }
+    .pick button small { display: block; font-size: .75rem; font-weight: 400; color: var(--text-sub); }
+    .pick button:hover { background: var(--accent-green-soft); }
+    .pick button.is-active { background: var(--accent-green); border-color: var(--accent-green); color: #fff; }
+    .pick button.is-active small { color: #dcebe1; }
+    .night { padding: 20px; border-radius: 12px; background: #16283a; color: #fff; }
+    .night-temp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: .9375rem; }
+    .night-temp b { font-family: var(--en); font-size: 2.75rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .night dl { margin: 12px 0 0; display: grid; gap: 10px; }
+    .night dt { font-size: .8125rem; color: #b9c9d6; }
+    .night dd { font-weight: 700; line-height: 1.6; }
+    .night-tip { margin-top: 12px; padding-top: 12px; border-top: 1px solid #3a5064; font-size: .875rem; line-height: 1.75; }
+
+    /* 温度のものさし：緑が快適、黄が耐えられる範囲、縦線が夜の気温 */
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 10px; font-size: .8125rem; color: var(--text-sub); }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .legend i { width: 22px; height: 12px; border-radius: 3px; background: #4b8562; }
+    .legend .lim { background: #f3c667; }
+    .legend .now { width: 3px; height: 18px; border-radius: 0; background: var(--brand-red); }
+    .scale { border-top: 2px solid var(--text-main); }
+    .scale-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border-line); }
+    .scale-row a { font-size: .9375rem; font-weight: 700; line-height: 1.5; min-height: 32px; display: flex; align-items: center; text-decoration-color: var(--border-line); text-underline-offset: 4px; }
+    .scale-row a:hover { color: var(--brand-red); }
+    .fit { font-size: .8125rem; font-weight: 700; white-space: nowrap; }
+    .fit.ok { color: var(--accent-green); } .fit.mid { color: #a34f04; } .fit.ng { color: var(--text-sub); font-weight: 500; }
+    .track { grid-column: 1 / -1; position: relative; height: 14px; background: var(--bg-soft); }
+    .track i { position: absolute; top: 0; bottom: 0; }
+    .track .c { left: 0; background: #4b8562; }
+    .track .l { background: #f3c667; }
+    .track .n { width: 3px; margin-left: -1.5px; top: -5px; bottom: -5px; background: var(--brand-red); transition: left .35s ease-out; }
+    .scale-row.is-ng .c, .scale-row.is-ng .l { opacity: .35; }
+    .axis { position: relative; height: 26px; background: none; font-family: var(--en); font-size: .75rem; font-weight: 700; color: var(--text-sub); }
+    .axis span { position: absolute; top: 4px; transform: translateX(-50%); white-space: nowrap; }
+
+    /* 季節のタブ：スクロールしても上に残る */
+    .season-tabs { position: sticky; top: 96px; z-index: 30; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 -16px; padding: 0 16px; background: #fff; border-bottom: 2px solid var(--text-main); }
+    .season-tabs button { position: relative; min-height: 56px; padding: 6px 2px; border: 0; background: none; font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--text-sub); transition: color .2s; }
+    .season-tabs button small { display: block; font-family: var(--en); font-size: .75rem; font-weight: 600; }
+    .season-tabs button:hover { color: var(--text-main); }
+    .season-tabs button[aria-selected="true"] { color: var(--brand-red); }
+    .season-tabs button[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 -2px; height: 5px; background: var(--brand-red); }
+    .season-intro { padding-top: 28px; }
+    .season-intro h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.5; margin-bottom: 8px; }
+    .season-intro .first-gear { margin-top: 16px; }
+    .season-intro .first-gear > div { border-bottom: 1px solid var(--border-line); padding: 9px 0; }
+    .season-intro .caution { margin-top: 20px; }
+    #panels > div { scroll-margin-top: 44px; }
+    .bag { scroll-margin-top: 20px; }
+    .bag .rank { color: var(--brand-red); }
+    .visual.life svg { max-width: 460px; }
+    .bag-thumb { width: 44px; height: 56px; flex: none; }
+    .cmp .bag-cell { grid-template-columns: 44px minmax(0, 1fr); }
+    .cmp .bag-cell svg { width: 40px; height: 56px; }
+    .cmp .tag { display: inline-block; font-weight: 700; color: var(--accent-green); white-space: nowrap; }
+    .sets { display: grid; gap: 28px; }
+    .sets h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.55; }
+    .sets .sum { font-family: var(--en); font-size: 1.75rem; font-weight: 800; line-height: 1.4; }
+    .sets p { font-size: .9375rem; }
+    .sub-head { font-size: 1.1875rem; font-weight: 800; line-height: 1.5; margin: 56px 0 16px; }
+    .fig-pair { display: grid; gap: 24px; margin: 16px 0 8px; }
+    .fig-pair figcaption { font-size: .9375rem; margin-top: 8px; line-height: 1.75; }
+    .fig-pair figcaption b { display: block; font-size: 1.0625rem; }
+    .fig-pair svg { width: 100%; max-width: 420px; height: auto; }
+
+    @media (max-width: 767px) { .cmp th:first-child { width: 184px; min-width: 184px; } }
+    @media (min-width: 768px) {
+      .finder { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+      .night { padding: 24px 28px; }
+      .scale-row { grid-template-columns: 15.5em minmax(0, 1fr) 6.5em; gap: 16px; padding: 5px 0; }
+      .scale-row .track { grid-column: 2; grid-row: 1; }
+      .scale-row .fit { grid-column: 3; text-align: right; }
+      .season-tabs { margin: 0; padding: 0; }
+      .season-tabs button { font-size: 1.125rem; min-height: 64px; }
+      .fig-pair, .sets { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .sets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand-logo">CAMP BASE <span class="brand-sub">GEAR</span></a>
+      <nav class="header-nav" aria-label="ページ内の移動">
+        <a href="#sec-first">まずこれだけ</a>
+        <a href="#sec-find">気温でさがす</a>
+        <a href="#sec-recommend">季節別おすすめ</a>
+        <a href="#sec-compare">比較表</a>
+        <a href="#sec-guides">選び方</a>
+        <a href="#sec-faq">よくある質問</a>
+      </nav>
+      <button type="button" class="toc-open" id="tocOpen" aria-controls="drawer" aria-expanded="false"><i aria-hidden="true"></i>目次</button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="step-drawer" id="drawer" aria-label="目次">
+    <div class="drawer-head">目次<button type="button" id="tocClose" aria-label="目次を閉じる">&times;</button></div>
+    <nav class="toc" data-toc></nav>
+  </aside>
+
+  <div class="hero" id="top">
+    <img src="image/sleep-guide/hero-night.webp" alt="上着を着た子どもたちが、ライトで夜の森を照らしている" fetchpriority="high" />
+    <div class="wrap">
+      <h1>家族の寝袋は、<br />夜明け前の気温で選ぼう。</h1>
+      <p>昼に半袖で過ごせた日でも、高原の朝は10℃を下回ることがあります。行く月と場所から夜の気温を調べて、合う寝袋を夏・春秋・冬・子ども用に分けて紹介します。</p>
+      <a href="#sec-find" class="btn main">行く月から寝袋をさがす</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="現在の位置"><a href="index.html">CAMP BASE</a><span>›</span>家族の寝袋</nav>
+    <p class="note" id="adNote" hidden>このページはアフィリエイト広告を利用しています。</p>
+    <div class="page">
+      <aside class="side" aria-label="目次"><nav class="toc" data-toc></nav></aside>
+      <main>
+        <section class="sec first" id="sec-first">
+          <h2>寝袋選びは、まずこれだけ</h2>
+          <p class="lead">寝袋で多い失敗は「寒くて眠れなかった」です。<mark>温度・形・マット</mark>の3つを合わせれば、大きく外しません。</p>
+          <div class="first-row">
+            <h3>何℃のもの</h3>
+            <div>
+              <p class="first-price">最低気温より5℃低く<span>「快適温度」で比べる</span></p>
+              <p>夜明け前に10℃まで下がる場所なら、快適温度5℃の寝袋を選びます。コールマンも公式の案内で、この5℃の余裕をすすめています。</p>
+              <a href="#sec-find">行く月と場所から調べる</a>
+            </div>
+          </div>
+          <div class="first-row">
+            <h3>どの形</h3>
+            <div>
+              <p class="first-key">子どもが小さいうちは封筒型、冬はマミー型</p>
+              <dl class="first-gear">
+                <div><dt>封筒型</dt><dd>布団に近い。つなげて添い寝できるものが多いが、肩から冷気が入りやすい</dd></div>
+                <div><dt>マミー型</dt><dd>頭まで包むので暖かく、小さくしまえる。寝返りはきゅうくつに感じる人もいる</dd></div>
+              </dl>
+              <a href="#sec-shape">形の違い</a>
+            </div>
+          </div>
+          <div class="first-row">
+            <h3>下に敷く物</h3>
+            <div>
+              <p class="first-key">マットがないと、よい寝袋でも寒い</p>
+              <p>背中の下の綿は、体の重さでつぶれて保温できません。地面の冷えを止めるのはマットの役目です。寝袋の予算を少し下げても、マットは用意しましょう。</p>
+              <a href="#sec-mat">季節ごとのマットの目安</a>
+            </div>
+          </div>
+          <div class="first-row">
+            <h3>最初に買うなら</h3>
+            <div>
+              <p class="first-key">春から秋に使える、快適温度5℃前後</p>
+              <p>最初の1組は3シーズン用が使い回せます。夏は開いて掛け布団にできます。冬用は、冬のキャンプへ行くと決めてからで間に合います。</p>
+              <a href="#season-mid">春・秋のおすすめ</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec step" id="sec-find">
+          <img class="step-img" src="image/tent-guide/meadow.jpg" alt="" loading="lazy" />
+          <div class="step-head"><span class="rank" aria-hidden="true">1</span><h2>行く月と場所から、寝袋をさがす</h2></div>
+          <p class="lead">月と場所を押すと、夜明け前の気温の目安と、11点の寝袋が足りるかどうかが変わります。</p>
+          <div class="finder">
+            <div>
+              <span class="finder-label" id="lbPlace">場所</span>
+              <div class="pick places" id="places" role="group" aria-labelledby="lbPlace"></div>
+              <span class="finder-label" id="lbMonth" style="margin-top:18px;">月</span>
+              <div class="pick months" id="months" role="group" aria-labelledby="lbMonth"></div>
+            </div>
+            <div class="night" aria-live="polite" id="night"></div>
+          </div>
+          <p class="legend"><span><i></i>快適に眠れる目安</span><span><i class="lim"></i>なんとか耐えられる範囲</span><span><i class="now"></i>夜明け前の気温</span></p>
+          <div class="scale" id="scale"></div>
+          <p class="note" style="margin-top:12px;">気温は<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662" target="_blank" rel="noopener">東京</a>と<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=49&block_no=47640" target="_blank" rel="noopener">河口湖</a>の日最低気温の平年値（1991〜2020年）です。平均なので、<mark>もっと冷える夜もあります</mark>。出発前に、キャンプ場の天気予報で最低気温を確かめてください。標高が100m上がると、気温は約0.6℃下がります。<br />寝袋の温度はメーカーごとに測り方が違うため、横の比較は目安です。ロゴスの「適正温度」は防寒着を着て寝る前提なので、「余裕あり」にはしていません。</p>
+        </section>
+
+        <section class="sec step" id="sec-recommend">
+          <img class="step-img" src="image/tent-guide/forest-tents.jpg" alt="" loading="lazy" />
+          <div class="step-head"><span class="rank" aria-hidden="true">2</span><h2>季節別おすすめの寝袋11選</h2></div>
+          <p class="lead">行く季節のタブを押してください。レビュー記事、ショップの口コミ、使った家族のブログを見比べて選びました。</p>
+          <p class="note" style="margin-bottom:20px;">並び順は「家族の1つ目として失敗しにくいか」で、編集部がつけたものです。<mark>11点を実際に使って比べたものではありません</mark>。</p>
+          <div class="season-tabs" id="seasonTabs" role="tablist" aria-label="季節を選ぶ"></div>
+          <div id="panels"></div>
+        </section>
+
+        <section class="sec step" id="sec-compare">
+          <img class="step-img" src="image/tent-guide/scene-gear.jpg" alt="" loading="lazy" />
+          <div class="step-head"><span class="rank" aria-hidden="true">3</span><h2>11点を同じ項目で比べる</h2></div>
+          <p class="lead">家族の人数分になると、効いてくるのは「しまうサイズ」です。車の荷室に入るかを先に考えましょう。</p>
+          <p class="hint">横にスクロールできます →</p>
+          <div class="scroll cmp" tabindex="0" role="region" aria-label="寝袋11点の比較表">
+            <table>
+              <thead><tr><th scope="col">寝袋</th><th scope="col">季節</th><th scope="col">表示温度</th><th scope="col">価格</th><th scope="col">寝る人数</th><th scope="col">重さ</th><th scope="col">しまうサイズ</th><th scope="col">家の洗濯機</th></tr></thead>
+              <tbody id="cmpBody"></tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top:12px;">「—」は数字を確認できなかった項目です。価格と仕様は2026年12月に調べたもので、変わることがあります。寝袋の名前を押すと、くわしい説明に移動します。</p>
+
+          <h3 class="sub-head">4人家族なら、どうそろえる？</h3>
+          <div class="sets" id="sets"></div>
+          <p class="note" style="margin-top:16px;">上の表の価格で計算した、寝袋だけの金額です。マットは含みません。</p>
+        </section>
+
+        <section class="sec step" id="sec-guides">
+          <img class="step-img" src="image/web/step4-step4-11.webp" alt="" loading="lazy" style="object-position:50% 40%" />
+          <div class="step-head"><span class="rank" aria-hidden="true">4</span><h2>買う前に知っておきたいこと</h2></div>
+          <p class="lead">気になる項目だけ開いて読めます。1つだけ読むなら、1の「温度の読み方」です。</p>
+          <div class="topics">
+            <details class="topic" id="sec-temp">
+              <summary><span class="no">1</span><span><span class="t">温度表示の読み方</span><span class="s">「快適温度」と「使用可能温度」は、5℃以上違うことがある</span></span></summary>
+              <div class="topic-body">
+                <p>商品名の「-15」や「0」は、快適に眠れる温度とは限りません。たとえばコールマンの「L-15」は、使用可能温度が-15℃、快適温度は-9℃です。<mark>家族で使うなら、快適温度のほうで選びます</mark>。</p>
+                <p class="hint">横にスクロールできます →</p>
+                <div class="scroll" tabindex="0" role="region" aria-label="温度表示の種類"><div style="min-width:560px"><table>
+                  <thead><tr><th>書き方</th><th>意味</th><th>家族での使い方</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">快適温度<small>コンフォート</small></th><td>標準的な女性が、力を抜いた姿勢で眠れる目安</td><td><strong>この数字で選ぶ</strong></td></tr>
+                    <tr><th scope="row">下限温度・使用可能温度<small>リミット</small></th><td>標準的な男性が、丸まって寒さをしのげる目安</td><td>ここまで下がる日は、重ねる物が要る</td></tr>
+                    <tr><th scope="row">極限温度<small>エクストリーム</small></th><td>命を守れるかどうかの目安</td><td>選ぶときには使わない</td></tr>
+                    <tr><th scope="row">推奨使用温度<small>DOD</small></th><td>快適に眠れる目安として案内</td><td>快適温度と同じように見る</td></tr>
+                    <tr><th scope="row">適正温度<small>ロゴス</small></th><td>防寒着を着て寝る前提の目安</td><td>快適温度より余裕を多めに見る</td></tr>
+                  </tbody></table></div></div>
+                <p class="note" style="margin-top:12px;">上の3つは、寝袋の試験の決まり（EN13537／ISO23537）で使われる区分です。日本では表示が義務ではなく、独自の測り方のメーカーもあります。</p>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+            <details class="topic" id="sec-shape">
+              <summary><span class="no">2</span><span><span class="t">封筒型とマミー型</span><span class="s">添い寝なら封筒型、寒い夜ならマミー型</span></span></summary>
+              <div class="topic-body">
+                <div class="fig-pair">
+                  <figure><svg viewBox="0 0 420 200" role="img" aria-label="封筒型の寝袋。肩のまわりが開いている">
+                    <rect x="20" y="42" width="370" height="116" rx="10" fill="#dbe9e0" stroke="#2d5a3f" stroke-width="2.5"/><path d="M20 100h-0M82 42v116M144 42v116M206 42v116M268 42v116M330 42v116" stroke="#9bbca8" stroke-width="1.5"/>
+                    <rect x="66" y="74" width="246" height="52" rx="24" fill="#d93829" opacity=".72"/><circle cx="342" cy="100" r="23" fill="#d93829"/>
+                    <path d="M408 58c-22 0-34 4-52 10M408 142c-22 0-34-4-52-10" fill="none" stroke="#3b7fa8" stroke-width="3" stroke-linecap="round"/><path d="m366 58-11 10 14 5M366 142l-11-10 14-5" fill="none" stroke="#3b7fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <figcaption><b>封筒型</b>四角い布団の形です。足を動かせて、開けば掛け布団にもなります。肩のまわりが開くので、寒い日はタオルや毛布でふさぎます。</figcaption></figure>
+                  <figure><svg viewBox="0 0 420 200" role="img" aria-label="マミー型の寝袋。頭まで包まれている">
+                    <path d="M24 100c0-26 10-34 30-36l210-18c60-4 122 6 122 54s-62 58-122 54L54 136c-20-2-30-10-30-36z" fill="#dbe9e0" stroke="#2d5a3f" stroke-width="2.5"/><path d="M90 61v78M150 56v88M210 51v98M270 46v108" stroke="#9bbca8" stroke-width="1.5"/>
+                    <rect x="54" y="74" width="246" height="52" rx="24" fill="#d93829" opacity=".72"/><circle cx="336" cy="100" r="30" fill="#fff" stroke="#2d5a3f" stroke-width="2"/><circle cx="334" cy="100" r="22" fill="#d93829"/></svg>
+                    <figcaption><b>マミー型</b>足元に向かって細くなり、頭も包みます。体とのすき間が少ないので、同じ重さなら暖かく作れます。</figcaption></figure>
+                </div>
+                <h3>つなげて使うとき</h3>
+                <p>連結できるのは、基本的に同じ商品どうしです。違う商品や、ファスナーの向きが同じマミー型どうしではつながらないことがあります。まとめて買う前に、商品ページで確かめましょう。</p>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+            <details class="topic" id="sec-fill">
+              <summary><span class="no">3</span><span><span class="t">化繊とダウン</span><span class="s">家族分なら化繊から。荷物を減らしたいならダウン</span></span></summary>
+              <div class="topic-body">
+                <div class="scroll" style="margin-top:4px;"><table>
+                  <thead><tr><th></th><th>化繊</th><th>ダウン</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">値段</th><td>数千円から</td><td>冬用は数万円</td></tr>
+                    <tr><th scope="row">しまう大きさ</th><td>大きい</td><td>小さい</td></tr>
+                    <tr><th scope="row">濡れたとき</th><td>乾きやすい</td><td>暖かさが落ちやすい</td></tr>
+                    <tr><th scope="row">手入れ</th><td>洗濯機で洗えるものが多い</td><td>専用の洗剤や、専門店に頼むのが安心</td></tr>
+                  </tbody></table></div>
+                <p style="margin-top:16px;">飲み物やよだれで汚れやすい子ども用は、<mark>洗える化繊が扱いやすい</mark>です。冬に何度も行く大人の分だけダウンにする、という分け方もあります。</p>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+            <details class="topic" id="sec-mat">
+              <summary><span class="no">4</span><span><span class="t">マットの選び方</span><span class="s">断熱の強さは「R値」で比べる。冬は4以上</span></span></summary>
+              <div class="topic-body">
+                <figure><svg viewBox="0 0 640 190" role="img" aria-label="寝ている人の下で綿がつぶれ、マットが地面の冷えを止めている断面図" style="max-width:640px">
+                  <rect y="150" width="640" height="40" fill="#8b7a62"/><path d="M90 186v-26M200 186v-26M310 186v-26M420 186v-26" stroke="#bfe0f0" stroke-width="4" stroke-linecap="round"/><path d="m82 168 8-9 8 9M192 168l8-9 8 9M302 168l8-9 8 9M412 168l8-9 8 9" fill="none" stroke="#bfe0f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="30" y="118" width="460" height="32" rx="8" fill="#f3c667"/><path d="M44 118V80c0-26 18-46 50-46h330c34 0 52 20 52 46v38z" fill="#dbe9e0" stroke="#2d5a3f" stroke-width="2.5"/>
+                  <rect x="70" y="64" width="310" height="48" rx="24" fill="#d93829" opacity=".72"/><circle cx="414" cy="86" r="25" fill="#d93829"/>
+                  <g font-size="16" font-weight="700" fill="#1f1f1e"><text x="506" y="66">上の綿は</text><text x="506" y="87">ふくらむ</text><text x="506" y="126">下の綿は</text><text x="506" y="147" >つぶれる</text><text x="260" y="140" text-anchor="middle">マット</text></g><text x="560" y="177" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">地面の冷え</text></svg></figure>
+                <p style="margin-top:16px;">R値は、熱の逃げにくさを表す数字です。大きいほど、地面の冷えを通しません。</p>
+                <div class="scroll" style="margin-top:12px;"><table>
+                  <thead><tr><th>季節</th><th>R値の目安</th><th>用意する物の例</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">夏</th><td class="num">1〜2</td><td>銀マットや折りたたみマット。高原なら2〜3</td></tr>
+                    <tr><th scope="row">春・秋</th><td class="num">2〜4</td><td>自動でふくらむインフレーターマット</td></tr>
+                    <tr><th scope="row">冬</th><td class="num">4以上</td><td>厚いインフレーターマット＋銀マット。氷点下なら5以上</td></tr>
+                  </tbody></table></div>
+                <p class="note" style="margin-top:12px;">キャンプ情報サイト数件の目安をまとめたものです。R値の書いていないマットもあるので、そのときは厚みと重ね敷きで補います。</p>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+            <details class="topic" id="sec-kids">
+              <summary><span class="no">5</span><span><span class="t">子どもの寝袋は、いつから？</span><span class="s">小学生からは自分の1つ。0歳は一緒に入れない</span></span></summary>
+              <div class="topic-body">
+                <h3>0歳</h3>
+                <p>寝袋での添い寝は避けましょう。消費者庁は、大人用の寝具が顔を覆う窒息事故に注意を呼びかけています。<mark>顔にかからない軽い掛け物と、赤ちゃん用の平らな寝床</mark>を別に用意します。心配なときは、コテージやデイキャンプも選べます。</p>
+                <p class="src">参考：<a href="https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20221028/" target="_blank" rel="noopener">消費者庁「就寝時の窒息事故に気を付けましょう」</a></p>
+                <h3>幼児</h3>
+                <p>大きな封筒型で、大人の間に寝かせる家族が多くいます。もぐり込んでいないか、夜中に一度見てあげてください。</p>
+                <h3>小学生</h3>
+                <p>自分の寝袋を持てる年ごろです。大人用だと足元に空間が余り、そこが冷えます。長さを変えられる子ども用なら、身長140〜170cmまで使えるものもあります。</p>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+            <details class="topic" id="sec-warm">
+              <summary><span class="no">6</span><span><span class="t">思ったより寒い夜の、重ね方</span><span class="s">毛布、湯たんぽ、電気毛布。テントの中で火は使わない</span></span></summary>
+              <div class="topic-body">
+                <ul class="dots">
+                  <li><b>まず下に敷く。</b>余った毛布や銀マットは、上に掛けるより先に背中の下へ入れます。</li>
+                  <li><b>首と頭をふさぐ。</b>封筒型は肩から冷えます。ネックウォーマーやニット帽、タオルが役に立ちます。</li>
+                  <li><b>毛布を足す。</b>寝袋の中に薄い毛布やインナーシーツを入れます。</li>
+                  <li><b>電源サイトで電気毛布。</b>寝る前に温めて、寝るときは弱にします。暑すぎると汗で冷えます。</li>
+                  <li><b>湯たんぽは寝る前に出す。</b>44℃ほどでも、3〜4時間触れ続けると低温やけどになるおそれがあります。カバーを付けても防ぎきれません。</li>
+                </ul>
+                <p class="caution"><b>テントの中で、ストーブやコンロを使わない</b>NITE（製品評価技術基盤機構）は、テント内での暖房器具やガス器具の使用をやめるよう呼びかけています。一酸化炭素は匂いがなく、眠っていると気づけません。</p>
+                <p class="src">参考：<a href="https://www.nite.go.jp/data/000138994.pdf" target="_blank" rel="noopener">NITE キャンプの事故の注意喚起（PDF）</a>、<a href="https://www.nite.go.jp/data/000004840.pdf" target="_blank" rel="noopener">NITE 低温やけどの資料（PDF）</a></p>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+            <details class="topic" id="sec-care">
+              <summary><span class="no">7</span><span><span class="t">洗い方と、しまい方</span><span class="s">帰ったら干す。袋に押し込んだままにしない</span></span></summary>
+              <div class="topic-body">
+                <p>寝ている間の汗で、寝袋は見た目より湿っています。帰ったら広げて、風の通る日陰で乾かします。洗うのは汚れが気になったときで十分です。</p>
+                <p>家族用の大きな寝袋は、洗濯機に入りきらないことがあります。2つに分けて洗うか、コインランドリーの大きい洗濯機を使います。必ず洗濯表示を確かめてください。</p>
+                <p>長くしまうときは、小さな収納袋から出します。<mark>大きめの袋にふんわり入れる</mark>と、綿がつぶれにくくなります。</p>
+                <button type="button" class="close-btn" data-close>この項目を閉じる</button>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="sec step" id="sec-faq">
+          <img class="step-img" src="image/tent-guide/scene-bubbles.jpg" alt="" loading="lazy" />
+          <div class="step-head"><span class="rank" aria-hidden="true">5</span><h2>よくある質問</h2></div>
+          <div class="topics" id="faq"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="site-footer"><div class="wrap">
+    <p class="footer-brand">CAMP BASE</p>
+    <p>ファミリーキャンプの道具選びガイド。使った人の声は公開されているレビューやブログを要約し、出典を載せています。</p>
+    <p><a href="tent-review.html">家族向けテント10選へ</a></p>
+    <p><a href="index.html">家族キャンプの準備ガイドへ</a></p>
+  </div></footer>
+
+  <script>
+    /* =========================================================
+       商品データ（ここを書き換えると、タブ・比較表・温度の図・目次が全部変わる）
+       ・season … summer / mid / winter / kids。同じ季節の中では、上に書いたものから並ぶ
+       ・comfort … 快適に眠れる目安の温度、limit … 使用可能温度・下限温度。不明なら null
+       ・basis … メーカーの書き方（快適温度／推奨使用温度／適正温度）
+       ・affiliate … 楽天アフィリエイトなどで発行した「画像リンクのHTML」をそのまま貼る欄。
+           例：affiliate: `<a href="発行されたURL"><img src="発行された画像URL" alt=""></a>`
+           画像は 300×300 がおすすめ。貼ると商品名の下に写真が出て、寸法の図は「大きさと重さ」に移る
+       ・photo … 自分で用意した実物写真のパス。affiliate が優先。どちらも空なら寸法の図を出す
+       ・shape … env（封筒型）/ mummy（マミー型）、use … 広げたサイズ [幅, 長さ] cm、
+         people … 図に寝かせる人の身長 cm、pack … しまったサイズ [横, 縦] cm
+       ・文章の中を ==強調したい文== のように囲むと、マーカーが引かれる
+    ========================================================= */
+    /* AmazonアソシエイトのトラッキングID。入れると、全部のAmazonボタンに付く */
+    const AMAZON_TAG = "campbase0d-22";
+    const SEASONS = [
+      { id: "summer", tab: "夏", sub: "6〜9月", title: "夏は、暑さと高原の冷えの両方に合わせる",
+        text: "真夏の平地は、夜も20℃を下回らない日が多く、寝袋はお腹に掛けるだけで足ります。==高原や湖のそばは、8月でも18℃前後まで下がります==。",
+        rows: [["快適温度", "10〜15℃。開いて掛け布団にできる封筒型が使いやすい"], ["マット", "R値1〜2。高原なら2〜3"], ["ほかに", "薄い長袖と長ズボン。平地なら、家のタオルケットだけでも過ごせます"]] },
+      { id: "mid", tab: "春・秋", sub: "3シーズン用", title: "春と秋は、昼との差がいちばん大きい",
+        text: "昼は上着がいらなくても、高原の朝は4月と11月で2〜4℃まで下がります。==寒くて眠れなかったという失敗が多い==のも、この季節です。",
+        rows: [["快適温度", "5℃前後。4月と11月の高原へ行くなら0℃前後"], ["マット", "R値2〜4"], ["ほかに", "毛布を1枚。夏は掛け布団にすれば、この季節用の寝袋だけで3シーズン使えます"]] },
+      { id: "winter", tab: "冬", sub: "12〜3月", title: "冬は、寝袋だけで何とかしようとしない",
+        text: "高原の1月は、平均で-5.7℃まで下がります。==最初の冬キャンプは、平地の電源付きサイト==を選び、寝袋と電気毛布を合わせましょう。",
+        rows: [["快適温度", "-5℃以下。平地でも0℃前後は必要"], ["マット", "R値4以上。氷点下なら5以上"], ["ほかに", "ニット帽、ネックウォーマー、電気毛布"]],
+        caution: ["暖房をつけたまま寝ない", "テントの中のストーブやコンロは、一酸化炭素中毒のおそれがあります。寝る前だけでも、テントの中では使わないでください。"] },
+      { id: "kids", tab: "子ども用", sub: "小学生から", title: "子ども用は、身長と季節の両方で選ぶ",
+        text: "大人用だと足元に空間が余り、そこが冷えます。==長さを変えられるものなら、何年か続けて使えます==。",
+        rows: [["身長", "115cmくらいから。小さい子は、家族用の大きな寝袋で大人の間に"], ["洗濯", "家の洗濯機で洗えるもの"], ["使い道", "学校の宿泊行事でも使うなら、1kg前後で自分でしまえるもの"]],
+        caution: ["0歳の赤ちゃんは、寝袋に入れない", "寝具が顔を覆うおそれがあります。赤ちゃん用の平らな寝床を別に用意してください。"] }
+    ];
+    const amazon = (q) => `https://www.amazon.co.jp/s?k=${encodeURIComponent(q)}`;
+    const rakuten = (q) => `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(q)}/`;
+    const BAGS = [
+      {
+        id: "ss-single", season: "summer", name: "SSシングル", maker: "スノーピーク", shape: "env",
+        affiliate: "", photo: "",
+        tagline: "夏の高原まで1つで行ける、洗える布団",
+        bestFor: "夏休みに高原や湖へ行く家族",
+        about: "掛け布団のように使える、化繊の封筒型です。",
+        why: "快適温度が13℃なので、==真夏の高原の夜にも少し余裕があります==。同じものを2つつなげて、親子で眠ることもできます。",
+        features: [["2つつなげられる", "広げれば、子どもをはさんで3人で寝られる幅になります。"], ["掛け直しやすい", "子どもが寝袋から出てしまっても、布団のように掛けてあげられます。"], ["洗濯機で洗える", "汗をかく夏に、帰ってすぐ洗えます。"]],
+        comfort: 13, limit: 5, basis: "快適温度", limitName: "下限温度",
+        price: "6,600円", yen: 6600, priceNote: "オンライン限定版は7,260円", sleeps: "1人",
+        use: [78, 196], people: [170], pack: [49, 38], packText: "49×38×20cm", kg: "1.8kg", wash: "洗える",
+        pros: ["子どもが寝ているうちに出てしまっても、==布団のように掛け直すのが楽==（購入者の声）。", "洗濯機で2回洗ったが、問題なかった（購入者の声）。", "2つつなげて、大きな寝袋として使える（紹介記事）。"],
+        cons: ["==10℃を下回ると寒くて眠れない==ことがある（使用者のレビュー）。", "平地の真夏には暑苦しく感じた（購入者の声）。", "しまっても大きく、置き場所を考えてしまう（購入者の声）。"],
+        caution: "下限温度の5℃を見て、春や秋に使うと寒い思いをします。==夏の寝袋と割り切って==買いましょう。",
+        officialUrl: "https://ec.snowpeak.co.jp/item/SNP0123A0087", officialLabel: "公式（オンライン限定版）",
+        sources: [["1年使ったレビュー", "https://papa-asobi.com/snowpeak-sssingle-review"], ["使った感想", "https://sasasahome.com/schlaf-sssingle"], ["マイベストの検証", "https://my-best.com/products/297193"]],
+        search: "スノーピーク SSシングル BD-105"
+      },
+      {
+        id: "performer-c15", season: "summer", name: "パフォーマーIII/C15", maker: "コールマン", shape: "env",
+        affiliate: "", photo: "",
+        tagline: "4人分でも約1万5千円、軽くて小さい",
+        bestFor: "夏だけ、平地のキャンプ場へ行く家族",
+        about: "夏専用の薄い封筒型です。",
+        why: "1つ約890gで、しまうと直径16cmの筒になります。==4人分を積んでも荷物が増えません==。まず夏だけ試したい家族の、最初の寝袋に向いています。",
+        features: [["値段が手ごろ", "公式で3,850円。家族分をそろえやすい価格です。"], ["子どもの行事にも使える", "軽くて小さいので、夏の林間学校にも持たせられます。"], ["寒い地域ならC10", "同じ形で快適温度10℃の「C10」は4,950円。山のキャンプ場へ行くならこちらです。"]],
+        comfort: 15, limit: null, basis: "快適温度",
+        price: "3,850円", yen: 3850, priceNote: "C10は4,950円", sleeps: "1人",
+        use: [80, 190], people: [170], pack: [16, 40], packText: "直径16×40cm", kg: "約890g", wash: "洗える",
+        pros: ["==薄くて軽く、値段も安い==。夏キャンプ専用に使っている（購入者の声）。", "使ってみてよかったので、防災用に1段暖かいC10も買った（購入者の声）。"],
+        cons: ["夏でも、==標高の高い場所では寒かった==（使用者の声）。", "汗をかくと、生地が肌にペタつく（購入者の声）。", "夏の前後は、朝の冷え込みに足りない（購入者の声）。"],
+        caution: "行き先が高原や川沿いなら、C15ではなく==C10かSSシングル==を選びましょう。ペタつきが気になる人は、シーツを1枚敷くと快適です。",
+        officialUrl: "https://item.rakuten.co.jp/coleman/col8043/", officialLabel: "公式の楽天市場店",
+        sources: [["C15・C10・C5の比較", "https://nebukuro.net/colman-performer3/"], ["価格.comの商品ページ", "https://kakaku.com/item/K0001123820/"]],
+        search: "コールマン パフォーマーIII C15"
+      },
+      {
+        id: "wagaya", season: "mid", name: "わがやのシュラフ", maker: "DOD", shape: "env",
+        affiliate: "", photo: "",
+        tagline: "4人分が、これ1つで終わる",
+        bestFor: "子どもが小さく、家族でくっついて寝たい4人家族",
+        about: "幅230cmの、家族全員で入る大きな寝袋です。",
+        why: "広げる物もしまう物も1つだけです。==夕方の設営も朝の撤収も、寝袋の手間が4分の1になります==。1人ずつ買うより安く済むのも、長く選ばれている理由です。",
+        features: [["2つに分けられる", "ファスナーを外せば、2人用が2つになります。洗うときも半分ずつです。"], ["親子で温め合える", "子どもが夜中に布団から出てしまう心配が減ります。"], ["毛布を足せる", "中が広いので、寒い日は毛布やガーゼケットを一緒に入れられます。"]],
+        comfort: 5, limit: null, basis: "推奨使用温度",
+        price: "14,300円", yen: 14300, priceNote: "公式ストアの価格", sleeps: "大人2人＋子ども2人",
+        use: [230, 200], people: [170, 110, 120, 160], pack: [36, 66], packText: "36×36×66cm", kg: "約4.8kg", wash: "半分ずつ洗える",
+        pros: ["4人分が1つにまとまり、==設営も片付けも簡単==（6年使った4人家族のブログ）。", "分けて、家の縦型洗濯機（8kg）できれいに洗えた（使用者のブログ）。", "-7℃の日も、電気毛布やマットを足して子どもは朝まで眠れた（使用者のブログ）。"],
+        cons: ["外の気温が1桁になると、==これだけでは少し寒い==（使用者のブログ）。", "肩や頭のまわりがふさがらず、冷気が入る（使用者のブログ）。", "寒がりと暑がりが一緒だと、温度を合わせにくい（使用者のブログ）。"],
+        caution: "テントの寝室の幅が==230cm以上あるか==を確かめましょう。大人だけの4人や、子どもが大きい家族にはきゅうくつです。",
+        officialUrl: "https://www.dod.camp/product/s4_511/",
+        sources: [["6年使ったレビュー", "https://camp-kurashi-real.com/dod-sleepingbag-review-2/"], ["-7℃で使った感想", "https://camp-kurashi-real.com/dod-sleepingbag-snow-review/"], ["5年目のレビュー", "https://enjoy-the-outdoors.com/dod-s4-511/"]],
+        search: "DOD わがやのシュラフ S4-511"
+      },
+      {
+        id: "family-2in1", season: "mid", name: "ファミリー2 IN 1/C5", maker: "コールマン", shape: "env",
+        affiliate: "", photo: "",
+        tagline: "3人で並んでも、2人ずつに分けても使える",
+        bestFor: "子どもが1人の3人家族、または大人2人",
+        about: "幅168cmの、親子で入る封筒型です。",
+        why: "分けると幅84cmの寝袋2つになります。==今は3人で添い寝、子どもが大きくなったら1人ずつ==、と長く使えます。",
+        features: [["1つ分の幅が広い", "分けても84cm。一般的な寝袋の75〜80cmより、寝返りに余裕があります。"], ["保温の評価が高い", "春から秋の夜に十分暖かいという声が目立ちます。"], ["ケースの口が大きい", "大きく開くキャリーケースが付いてきます。"]],
+        comfort: 5, limit: null, basis: "快適温度",
+        price: "14,850円", yen: 14850, priceNote: "1万円台前半の店もあり", sleeps: "大人2人＋子ども1人",
+        use: [168, 190], people: [170, 110, 160], pack: [40, 48], packText: "約40×48cm", kg: "約5.5kg", wash: "大型なら洗える",
+        pros: ["==親子3人で寝られる==（使用者のブログ）。", "暖かさに満足している人が多い（購入者の声のまとめ）。", "半分ずつ折って洗濯機で洗え、型崩れもしなかった（旧モデルの購入者）。"],
+        cons: ["==収納袋に戻すのが大変==という声がくり返し出てくる（購入者の声のまとめ）。", "家の洗濯機ではパンパンになり、毎回コインランドリーで洗う（購入者の声）。", "背の高い人は、長さがきゅうくつに感じる（レビュー記事）。"],
+        caution: "旧モデル（品番2000027257、約3.7kg）とは、重さとしまうサイズが違います。==今の品番は2185659==です。",
+        officialUrl: "https://ec.coleman.co.jp/item/2185659.html",
+        sources: [["3人で寝た使用者のブログ", "https://sign-support.com/livingware/outdoor/coleman-sleeping-bags-family-2in1-c5/"], ["購入者の声のまとめ", "https://e-book-info.com/coleman-family-2in1-c5-review/"], ["使ったレビュー", "https://happycamper.jp/_ct/17353159"]],
+        search: "コールマン ファミリー2 IN 1 C5 2185659"
+      },
+      {
+        id: "burrow-3", season: "mid", name: "シームレス バロウバッグ #3", maker: "モンベル", shape: "mummy",
+        affiliate: "", photo: "",
+        tagline: "のびるので、マミー型なのに寝返りできる",
+        bestFor: "1人ずつ寝たい大人と、背の高い子",
+        about: "化繊のマミー型です。",
+        why: "生地が横にのびて、寝たまま足を動かせます。温度は国際規格の測り方で、快適5℃、使用可能0℃です。==測り方がはっきりしているので、気温と比べやすい==のも強みです。",
+        features: [["1kgを切る軽さ", "袋を含めて963g。4人分積んでも負担になりません。"], ["濡れても扱いやすい", "化繊なので、雨や結露で濡れても干せば戻ります。"], ["身長183cmまで", "もっと背の高い人には、ロングもあります。"]],
+        comfort: 5, limit: 0, basis: "快適温度", limitName: "使用可能温度",
+        price: "16,500円", yen: 16500, priceNote: "ロングは17,600円", sleeps: "1人",
+        use: null, people: [170], pack: [17, 34], packText: "直径17×34cm", kg: "963g", kgNote: "収納袋を含む", wash: "弱水流で洗える",
+        pros: ["==寝袋で寝返りしたのは初めて==だった（使用者のレビュー）。", "そのまま洗濯機に入れられ、濡れても干すだけでいい（使用者のレビュー）。", "春と秋は快適。真冬でなければ問題なく使える（使用者のブログ）。"],
+        cons: ["冬は、毛布を掛けたり中に入れたりして寝ている（使用者のブログ）。", "==ダウンに比べるとかさばる==ので、登山には向かない（使用者のブログ）。"],
+        caution: "つなげて使いたいときは、==右ファスナーと左ファスナーを1つずつ==そろえます。連結できるかは、店で確かめてから買うと安心です。",
+        officialUrl: "https://webshop.montbell.jp/goods/disp.php?product_id=1121426",
+        sources: [["使ったレビュー（ハピキャン）", "https://happycamper.jp/_ct/17368790"], ["マイベストの検証", "https://my-best.com/products/27335764"], ["BE-PALの紹介", "https://www.bepal.net/archives/374975"]],
+        search: "モンベル シームレス バロウバッグ #3 1121426"
+      },
+      {
+        id: "logos-m2", season: "mid", name: "丸洗いやわらか あったかシュラフ・-2", maker: "ロゴス", shape: "env",
+        affiliate: "", photo: "",
+        tagline: "毛布の肌ざわりで、秋が深まっても使える",
+        bestFor: "ツルツルした寝袋が苦手な子どものいる家族",
+        about: "表も中も、毛布のようなフランネルの封筒型です。",
+        why: "入った瞬間のひやっとする感じがありません。同じものをつなげて添い寝でき、==家では冬の布団代わりにもなります==。",
+        features: [["温度を3つから選べる", "-2のほかに、0（10,890円）と2（9,790円）があります。"], ["同じ品番でつながる", "2つ合わせると幅150cm。親子3人で並べます。"], ["家でも使える", "来客用や、災害への備えとしても出番があります。"]],
+        comfort: -2, limit: null, basis: "適正温度",
+        price: "11,880円", yen: 11880, priceNote: "公式の価格", sleeps: "1人",
+        use: [75, 190], people: [170], pack: [33, 41], packText: "直径33×41cm", kg: "約2.5kg", wash: "洗える",
+        pros: ["==肌ざわりがよく、暖かい==（購入者の声のまとめ）。", "寝汗をかいても、洗濯機で丸洗いできる（使用者のレビュー）。", "布団の代わりとしても重宝している（使用者のレビュー）。"],
+        cons: ["==思ったほど寒さに強くない==（購入者の声）。", "しまうときにかさばる（購入者の声）。", "綿が多く、洗うと乾きにくい（購入者の声）。"],
+        caution: "-2℃は、==防寒着を着て寝る前提の目安==です。氷点下の夜に、これ1つで使うつもりでは買わないでください。",
+        officialUrl: "https://www.logos.ne.jp/products/info/4913",
+        sources: [["子どもと添い寝したレビュー", "https://www.researchmania.shima-e-log.com/logos-sleepingbag-review/"], ["購入者の声（Yahoo!ショッピング）", "https://shopping.yahoo.co.jp/products/119c9bf30d/review/"]],
+        search: "ロゴス 丸洗いやわらか あったかシュラフ -2 72683060"
+      },
+      {
+        id: "tasman-l15", season: "winter", name: "タスマンキャンピングマミー/L-15", maker: "コールマン", shape: "mummy",
+        affiliate: "", photo: "",
+        tagline: "2万円以下で、氷点下に届く",
+        bestFor: "車で行く、はじめての冬キャンプ",
+        about: "幅83cmの、ゆったりした化繊のマミー型です。",
+        why: "快適温度は-9℃で、このページの中でいちばん低い数字です。==大きくて重いかわりに、暖かさのわりに安い==。車で運べる家族なら、弱点が気になりません。",
+        features: [["広めのマミー型", "幅83cm、長さ203cm。体の大きい人も入れます。"], ["洗濯機で洗える", "冬用では少ない、家で手入れできる寝袋です。"], ["家族分でも現実的", "同じくらい暖かいダウンの寝袋より、ずっと手ごろです。"]],
+        comfort: -9, limit: -15, basis: "快適温度", limitName: "使用可能温度",
+        price: "17,380円", yen: 17380, priceNote: "公式の価格", sleeps: "1人",
+        use: [83, 203], people: [170], pack: [31, 49], packText: "直径31×49cm", kg: "約3.4kg", wash: "洗える",
+        pros: ["==-7℃の車中泊でも寒さを感じなかった==（購入者の声）。", "標高1,700mの5月のキャンプ場では、暑くて胸まで出すほどだった（購入者の声）。", "化繊の中では、値段のわりにとても暖かい（購入者の声）。"],
+        cons: ["-15℃まで使えるとあるが、==自分には無理だった==（購入者の声）。", "しまっても大きく、きつく丸めないと袋に入らない（購入者の声）。", "足元が冷えるので、カイロを入れて寝た（使用者のレビュー）。"],
+        caution: "家族4人分だと、直径31cmの筒が4本になります。==車の荷室に積めるか==を先に測りましょう。つなげて使えるかは、公式の情報で確認できませんでした。",
+        officialUrl: "https://ec.coleman.co.jp/item/2000022267.html",
+        sources: [["価格.comのレビュー", "https://review.kakaku.com/review/K0000746235/"], ["特徴と注意点の解説", "https://nebukuro.net/coleman-tasman-l15/"], ["マイベストの検証", "https://my-best.com/products/70270"]],
+        search: "コールマン タスマンキャンピングマミー L-15 2000022267"
+      },
+      {
+        id: "wagaya-rich", season: "winter", name: "わがやのシュラフRICH", maker: "DOD", shape: "env",
+        affiliate: "", photo: "",
+        tagline: "毛布の中で、4人まとめて眠る",
+        bestFor: "平地や電源サイトで冬を楽しむ、小さな子のいる家族",
+        about: "「わがやのシュラフ」の冬用です。",
+        why: "内側が全部毛布の生地になり、推奨使用温度が-1℃まで下がりました。フードとネックウォーマーが付き、==通常版の弱点だった首元の寒さに手が入っています==。",
+        features: [["片付けが1分ほど", "バッグと一体なので、たたんで包むだけです。"], ["首元をふさげる", "フードとネックウォーマーが付きます。"], ["枕を入れる場所がある", "枕がずれて子どもが起きるのを防げます。"]],
+        comfort: -1, limit: null, basis: "推奨使用温度",
+        price: "29,700円", yen: 29700, priceNote: "公式の価格", sleeps: "大人2人＋子ども2人",
+        use: [230, 210], people: [170, 110, 120, 160], pack: [76, 46], packText: "76×46×46cm", kg: "約8.8kg", wash: "洗えない",
+        pros: ["通常版より低い気温で使え、==撤収も早くなった==（通常版を使っていた人の分析）。", "内側が全部毛布で、肌ざわりがよい（紹介記事）。"],
+        cons: ["==通常版より約4kg重く==、積むときにかさばる（通常版を使っていた人の分析）。", "2025年11月に出た商品で、真冬に使った人の声はまだ少ない（編集部調べ）。"],
+        caution: "==家の洗濯機では洗えません==。公式は、部分的な手洗いかクリーニング店への相談をすすめています。食べこぼしが心配なら、シーツを敷きましょう。",
+        officialUrl: "https://www.dod.camp/product/s4_188_br/",
+        sources: [["通常版と比べた分析", "https://aostapp.hatenablog.com/entry/2025/11/01/115351"], ["7つの特徴（ハピキャン）", "https://happycamper.jp/20047895/"], ["発売時の紹介", "https://camphack.nap-camp.com/12439"]],
+        search: "DOD わがやのシュラフRICH S4-188"
+      },
+      {
+        id: "aurora-600dx", season: "winter", name: "オーロラテックスライト 600DX", maker: "ナンガ", shape: "mummy",
+        affiliate: "", photo: "",
+        tagline: "直径17cmにしまえる、長く使うダウン",
+        bestFor: "冬に何度も行く大人の、一生もの",
+        about: "ダウンを600g入れた、冬用のマミー型です。",
+        why: "結露に強い生地で、カバーなしで使えます。冬用なのに約1.1kgしかなく、==タスマンの3分の1の重さです==。値段は高くても、長く使う前提で選ばれています。",
+        features: [["結露に強い", "防水性のある生地が、テントの天井から落ちる水滴をはじきます。"], ["肩と頭が暖かい", "冷えやすい所に、ダウンを多く入れています。"], ["小さくしまえる", "冬の荷物が多い家族ほど、ありがたみがあります。"]],
+        comfort: -4, limit: -11, basis: "快適温度", limitName: "下限温度",
+        price: "62,700円", yen: 62700, priceNote: "公式ショップ限定モデル。店で差があります", sleeps: "1人",
+        use: null, people: [170], pack: [17, 31], packText: "直径17×31cm", kg: "約1.1kg", wash: "専用の方法で",
+        pros: ["関東のオートキャンプ場なら、==真冬でも使える==（使用者のレビュー）。", "表面が凍っても、中は暖かかった（使用者のレビュー）。", "顔をほとんど出さずに眠れる（使用者のレビュー）。"],
+        cons: ["同じ暖かさの化繊と比べると、==かなり高い==（レビュー記事）。", "収納袋が小さめで、しまうのにコツがいる（使用者のレビュー）。"],
+        caution: "数字の-11℃は下限温度です。==快適に眠れる目安は-4℃==なので、高原の真冬には重ねる物を足します。ダウンの洗い方も確かめておきましょう。",
+        officialUrl: "https://store.nanga.jp/products/web-aurora-light-600-dx",
+        sources: [["使ったレビュー", "https://masahishop.com/review-nanga-auroralight600dx/"], ["冬に使ったレビュー（maagz）", "https://maagz.jp/aurora-light-600dx-review/"], ["マイベストの検証", "https://my-best.com/products/480058"]],
+        search: "ナンガ オーロラテックスライト 600DX"
+      },
+      {
+        id: "kids-mummy-c4", season: "kids", name: "キッズマミー アジャスタブル/C4", maker: "コールマン", shape: "mummy",
+        affiliate: "", photo: "",
+        tagline: "140cmから170cmまで、長さがのびる",
+        bestFor: "春から秋まで行く、小学生",
+        about: "長さを約140〜170cmで変えられる、子ども用のマミー型です。",
+        why: "足元の余りをなくせるので、冷えにくくなります。快適温度4℃は大人の3シーズン用とほぼ同じで、==家族と同じ季節に使えます==。",
+        features: [["長く使える", "中学生くらいの身長まで、買い替えずに済みます。"], ["寝相が悪くても安心", "体を包む形なので、布団のように蹴飛ばせません。"], ["足元が開く", "寒い日に、毛布を足元へ入れやすい作りです。"]],
+        comfort: 4, limit: -1, basis: "快適温度", limitName: "使用可能温度",
+        price: "6,380円", yen: 6380, priceNote: "販売店の価格", sleeps: "子ども1人",
+        use: [65, 170], people: [135], pack: [24, 37], packText: "直径24×37cm", kg: "約1.25kg", wash: "洗える",
+        pros: ["ふわふわで暖かく、==寝相が悪くても蹴飛ばさずに眠れた==（子どもの感想、BE-PAL）。", "真冬以外なら十分使える（使用者のブログ）。", "洗濯機で丸洗いして、日陰に干せた（使用者のブログ）。"],
+        cons: ["==かさばって重い==（購入者の声）。", "首元のひもは、小さいうちは絞らないほうがよい（使用者のブログ）。"],
+        caution: "首元にひもが付いています。==小さい子が使うときは絞らず==、大人が確かめてあげましょう。",
+        officialUrl: "https://www.naturum.co.jp/product/?itemcd=2764187&group=1", officialLabel: "販売店の商品ページ",
+        sources: [["使った子どもの感想（BE-PAL）", "https://www.bepal.net/archives/151095"], ["使用者のブログ", "https://kodomonosenaka.com/colemanadjustable/"], ["冬に使うレビュー", "https://joppari-ns.com/coleman-kidsmummy-c4"]],
+        search: "コールマン キッズマミー アジャスタブル C4"
+      },
+      {
+        id: "kids-slumber", season: "kids", name: "収納楽らく！丸洗いキッズスランバー・10", maker: "ロゴス", shape: "env",
+        affiliate: "", photo: "",
+        tagline: "押し込むだけでしまえる、夏の1つ目",
+        bestFor: "夏のキャンプと、学校の宿泊行事",
+        about: "2026年1月に出た、子ども用の封筒型です。",
+        why: "きれいに巻かなくても、袋に押し込めばしまえます。約970gと軽く、==子どもが自分で運べます==。",
+        features: [["長さを変えられる", "横の留め具で折り、身長115〜150cmに合わせます。"], ["水をはじく", "飲み物をこぼしても、さっと拭けます。"], ["丸洗いできる", "泥や汗で汚れても、洗濯機で洗えます。"]],
+        comfort: 10, limit: null, basis: "適正温度",
+        price: "4,900円", yen: 4900, priceNote: "公式の価格", sleeps: "子ども1人",
+        use: [65, 170], people: [125], pack: null, packText: "—", kg: "約970g", wash: "洗える",
+        pros: ["水色で、男の子でも女の子でも使いやすい（購入者の声）。", "ほどよく厚みがある（購入者の声）。"],
+        cons: ["150cmまでとあるが、==130cm弱の小学2年生でぎりぎりに見えた==（購入者の声）。", "しまうのは、子どもだけでは難しかった（購入者の声）。"],
+        caution: "新しい商品で、口コミはまだ数件です。長く使いたいなら、==身長に余裕のあるキッズマミー==も比べてみてください。",
+        officialUrl: "https://item.rakuten.co.jp/logosshop/lgs36991/", officialLabel: "公式の楽天市場店",
+        sources: [["発売時の記事（トラベル Watch）", "https://travel.watch.impress.co.jp/docs/news/2079268.html"], ["ロゴスの寝袋の選び方", "https://www.camp-kit-guide.com/posts/logos-sleeping-bag"]],
+        search: "ロゴス 収納楽らく 丸洗いキッズスランバー 10"
+      }
+    ];
+    /* 4人家族のそろえ方：[商品id, 個数] */
+    const SETS = [
+      { title: "未就学の子が2人。春から秋に行く", items: [["wagaya", 1]], text: "家族全員で1つに入ります。寒い日は、家の毛布を中に足します。" },
+      { title: "小学生が2人。1人ずつ寝たい", items: [["burrow-3", 2], ["kids-mummy-c4", 2]], text: "大人も子どもも、快適温度がほぼ同じです。ばらばらに使えるので、成長しても無駄になりません。" },
+      { title: "まず夏だけ。平地で試したい", items: [["performer-c15", 4]], text: "いちばん軽くて安い組み合わせです。高原へ行くなら、4つともC10にします。" }
+    ];
+    /* 日最低気温の平年値（1991〜2020年、気象庁）1月〜12月 */
+    const PLACES = [
+      { name: "平地", sub: "東京の気温", t: [1.2, 2.1, 5.0, 9.8, 14.6, 18.5, 22.4, 23.5, 20.3, 14.8, 8.8, 3.8] },
+      { name: "高原・湖のそば", sub: "河口湖（標高約860m）", t: [-5.7, -4.8, -1.3, 3.7, 8.9, 13.7, 18.0, 18.5, 14.8, 8.7, 2.2, -2.9] }
+    ];
+    const FAQ_ITEMS = [
+      { q: "寝袋は、家族の人数分いる？", shortA: "いりません。子どもが小さいうちは、大きな1つで足ります。", detail: "4人用や2人用の封筒型で、一緒に寝る家族が多くいます。小学生になって1人で寝たがるようになったら、==子ども用を1つずつ足す==とむだがありません。" },
+      { q: "家の布団や毛布ではだめ？", shortA: "夏の平地なら、家の物で十分です。", detail: "タオルケットや薄い掛け布団を持っていけば、最初の1回は買わずに済みます。ただし、==夜露や地面の湿気で濡れやすく、かさばります==。春や秋からは寝袋が安心です。" },
+      { q: "1つで1年中使える寝袋はある？", shortA: "家族では、おすすめしません。", detail: "冬用を夏に使うと暑くて眠れず、夏用で冬は危険です。==快適温度5℃前後を1組==持ち、夏は開いて掛け、寒い日は毛布を足す使い方が現実的です。" },
+      { q: "「快適温度」が書いていないときは？", shortA: "使用可能温度に5℃以上足して考えます。", detail: "下限の温度しか書いていない寝袋もあります。このページの商品でも、快適温度と使用可能温度は==5〜8℃の差==がありました。0℃まで使えると書いてあれば、快適なのは5〜8℃くらいまでと見ておきましょう。" },
+      { q: "先に買うなら、寝袋とマットのどっち？", shortA: "両方いりますが、迷ったらマットを先に。", detail: "寝袋は毛布で代わりができますが、==地面の冷えと硬さは、マットでしか防げません==。寝袋だけをキャンプ場で借りる方法もあります。" },
+      { q: "冬に、小さい子を連れて行っても大丈夫？", shortA: "最初は電源付きサイトか、暖房のあるコテージにしましょう。", detail: "11月末に4歳の子と出かけ、寝袋を用意したのに家族がほとんど眠れなかったという体験談もあります。==寒ければ車や家に戻れる距離==で試すと安心です。車の中で寝るときは、エンジンを切ってください。" }
+    ];
+
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    /* ==文== をマーカーに変換 */
+    const mk = (s) => s.replace(/==(.+?)==/g, "<mark>$1</mark>");
+    const num = (s) => `<span class="num">${s}</span>`;
+    const setActive = (btns, on) => btns.forEach((b) => { b.classList.toggle("is-active", b === on); b.setAttribute("aria-pressed", b === on); });
+    /* 口コミ末尾の（出典）を小さく表示 */
+    const voice = (s) => mk(s).replace(/（([^（）]*)）。?$/, "。<small>$1</small>").replace("。。", "。");
+    const deg = (n) => `${n < 0 ? "−" : ""}${Math.abs(n)}℃`;
+    const bagOf = (id) => BAGS.find((b) => b.id === id);
+    const seasonOf = (b) => SEASONS.find((s) => s.id === b.season);
+
+    /* 広げた寝袋と、しまった袋を同じ縮尺で描く（単位はcm）。寸法が分からないマミー型は、よくある大きさで描く */
+    const bagShape = (b, x, y, w, l) => b.shape === "env"
+      ? `<rect x="${x}" y="${y}" width="${w}" height="${l}" rx="5"/>`
+      : `<path d="M${x + w / 2} ${y}c${w * .24} 0 ${w * .34} ${l * .07} ${w * .36} ${l * .15}c${w * .1} ${l * .03} ${w * .14} ${l * .08} ${w * .14} ${l * .16}L${x + w * .8} ${y + l * .93}c0 ${l * .05}-${w * .1} ${l * .07}-${w * .3} ${l * .07}s-${w * .3}-${l * .02}-${w * .3}-${l * .07}L${x} ${y + l * .31}c0-${l * .08} ${w * .04}-${l * .13} ${w * .14}-${l * .16}c${w * .02}-${l * .08} ${w * .12}-${l * .15} ${w * .36}-${l * .15}z"/>`;
+    const sleeper = (x, y, h) => { const r = h * .065, w = h * .24; return `<circle cx="${x}" cy="${y + r}" r="${r}"/><rect x="${x - w / 2}" y="${y + r * 2 + 3}" width="${w}" height="${h - r * 2 - 3}" rx="${w * .42}" opacity=".78"/>`; };
+    function lifeSvg(b) {
+      const [w, l] = b.use || [80, 210], pack = b.pack || [0, 0], step = w / b.people.length;
+      const W = 330, x = (240 - w) / 2, base = 226, top = base - l;
+      const people = b.people.map((h, i) => sleeper(x + step * (i + .5), top + (b.shape === "mummy" ? 11 : 9), h)).join("");
+      const quilt = Array.from({ length: 5 }, (_, i) => top + l * (i + 1.4) / 7).map((y) => `<path d="M${x + (b.shape === "mummy" ? w * .1 : 0)} ${y}h${b.shape === "mummy" ? w * .8 : w}"/>`).join("");
+      const packed = b.pack ? `<rect x="${288 - pack[0] / 2}" y="${base - pack[1]}" width="${pack[0]}" height="${pack[1]}" rx="7" fill="#2d5a3f"/><text x="288" y="${base - pack[1] - 8}" text-anchor="middle">しまうと</text>` : "";
+      const label = `${b.name}を広げた図。${b.use ? `幅${w}cm、長さ${l}cm` : "寸法は目安"}。${b.people.length}人が寝ている${b.pack ? `。横に、しまった袋（${b.packText}）` : ""}`;
+      return `<svg viewBox="0 0 ${W} 250" role="img" aria-label="${label}"><g fill="#dbe9e0" stroke="#2d5a3f" stroke-width="1.6">${bagShape(b, x, top, w, l)}</g><g stroke="#a9c6b4" stroke-width="1">${quilt}</g><g fill="#d93829">${people}</g><g font-size="11" font-weight="700" fill="#57544e">${packed}<text x="120" y="244" text-anchor="middle">${b.use ? `幅${w}cm × 長さ${l}cm` : "形は目安です"}</text></g></svg>`;
+    }
+    const thumbSvg = (b) => { const w = Math.min(b.use ? b.use[0] : 80, 120); return `<svg class="bag-thumb" viewBox="-2 -2 ${w + 4} 214" aria-hidden="true"><g fill="#dbe9e0" stroke="#2d5a3f" stroke-width="5">${bagShape(b, 1, 4, w - 2, 200)}</g></svg>`; };
+
+    function specHtml(b) {
+      const item = (k, v, n) => `<div><dt>${k}</dt><dd><span class="big">${v}</span>${n ? `<small>${n}</small>` : ""}</dd></div>`;
+      const tempNote = b.limit !== null ? `${b.limitName}は${deg(b.limit)}` : b.basis === "適正温度" ? "防寒着を着て寝る前提の目安" : "下限の温度は確認できず";
+      return `<dl class="spec">
+        ${item(b.basis, deg(b.comfort), tempNote)}
+        ${item("価格の目安", b.price, b.priceNote)}
+        ${item("寝る人数", b.sleeps)}
+        ${item("家の洗濯機", b.wash, "洗濯表示を確かめてください")}
+        ${item("広げたサイズ", b.use ? `${b.use[0]}×${b.use[1]}cm` : "確認できず", b.use ? "幅×長さ" : b.id === "burrow-3" ? "身長183cmまで" : "")}
+        ${item("しまうサイズ", b.packText === "—" ? "確認できず" : b.packText)}
+        ${item("重さ", b.kg, b.kgNote)}
+        ${item("形", b.shape === "env" ? "封筒型" : "マミー型")}
+      </dl>`;
+    }
+
+    const amazonHref = (u) => AMAZON_TAG ? `${u}${u.includes("?") ? "&" : "?"}tag=${encodeURIComponent(AMAZON_TAG)}` : u;
+    function bagHtml(b, i) {
+      const fig = `<figure class="visual life">${lifeSvg(b)}<figcaption>${b.use ? "寸法をもとに描いた図です。" : "広げた寸法は確認できず、形は目安です。"}寝ている人は、大人が160〜170cm、子どもが110〜135cmです。</figcaption></figure>`;
+      const photo = b.affiliate ? `<figure class="visual aff">${b.affiliate}<figcaption>画像を押すと、楽天市場の商品ページに移動します（広告）</figcaption></figure>`
+        : b.photo ? `<figure class="visual"><img class="photo" src="${b.photo}" alt="${b.maker} ${b.name}" loading="lazy" /></figure>` : "";
+      return `<article class="bag" id="bag-${b.id}">
+        <header class="bag-head">
+          <span class="rank">${i + 1}<small>番目</small></span>
+          <div><p class="maker">${b.maker}・${b.shape === "env" ? "封筒型" : "マミー型"}</p><h3>${b.name}</h3></div>
+        </header>
+        <p class="tagline">${b.tagline}</p>
+        <p class="bestfor"><b>向いている人</b>${b.bestFor}</p>
+        ${photo || fig}
+        <section class="part"><h4>選んだ理由</h4>
+        <p>${mk(b.about)}${mk(b.why)}</p>
+        <dl class="feat">${b.features.map(([a, d]) => `<div><dt>${a}</dt><dd>${d}</dd></div>`).join("")}</dl>
+        <p class="src">参考：${[[b.officialLabel || "公式の商品ページ", b.officialUrl], ...b.sources].map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("、")}</p>
+        </section>
+        <section class="part"><h4>温度・大きさ・重さ</h4>
+        ${photo ? `<div class="size">${fig}${specHtml(b)}</div>` : specHtml(b)}
+        </section>
+        <section class="part"><h4>使った人の声</h4>
+        <div class="cols">
+          <div class="good"><h5>よかったところ</h5><ul>${b.pros.map((s) => `<li>${voice(s)}</li>`).join("")}</ul></div>
+          <div class="bad"><h5>気になったところ</h5><ul>${b.cons.map((s) => `<li>${voice(s)}</li>`).join("")}</ul></div>
+        </div>
+        </section>
+        <p class="caution"><b>買う前に確認</b>${mk(b.caution)}</p>
+        <div class="cta">
+          <a class="btn main" href="${b.officialUrl}" target="_blank" rel="noopener noreferrer">${b.officialLabel || "公式ページ"}で写真と在庫を見る</a>
+          <a class="btn" href="${amazonHref(amazon(b.search))}" target="_blank" rel="${AMAZON_TAG ? "nofollow sponsored noopener" : "noopener noreferrer"}">Amazonで探す</a>
+          <a class="btn" href="${rakuten(b.search)}" target="_blank" rel="noopener noreferrer">楽天市場で探す</a>
+        </div>
+      </article>`;
+    }
+
+    /* 季節のタブ。#season-winter や #bag-◯◯ へのリンクでも、その季節が開く */
+    let showSeason;
+    function initSeasons() {
+      const tabs = $("#seasonTabs"), panels = $("#panels");
+      tabs.innerHTML = SEASONS.map((s) => `<button type="button" role="tab" id="tab-${s.id}" aria-controls="season-${s.id}" data-season="${s.id}">${s.tab}<small>${s.sub}</small></button>`).join("");
+      panels.innerHTML = SEASONS.map((s) => {
+        const list = BAGS.filter((b) => b.season === s.id);
+        return `<div role="tabpanel" id="season-${s.id}" aria-labelledby="tab-${s.id}" hidden>
+          <div class="season-intro"><h3>${s.title}</h3><p>${mk(s.text)}</p>
+            <dl class="first-gear">${s.rows.map(([a, d]) => `<div><dt>${a}</dt><dd>${d}</dd></div>`).join("")}</dl>
+            ${s.caution ? `<p class="caution"><b>${s.caution[0]}</b>${s.caution[1]}</p>` : ""}
+          </div>${list.map(bagHtml).join("")}</div>`;
+      }).join("");
+      showSeason = (id) => {
+        $$("button", tabs).forEach((b) => { const on = b.dataset.season === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+        SEASONS.forEach((s) => { $(`#season-${s.id}`).hidden = s.id !== id; });
+      };
+      const toTop = () => { const y = panels.getBoundingClientRect().top - tabs.offsetHeight - 96; if (y < 0) scrollBy({ top: y, behavior: "instant" }); };
+      tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { showSeason(b.dataset.season); toTop(); } });
+      tabs.addEventListener("keydown", (e) => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+        const all = $$("button", tabs), next = all[(all.indexOf(document.activeElement) + d + all.length) % all.length];
+        e.preventDefault(); showSeason(next.dataset.season); next.focus({ preventScroll: true }); toTop();
+      });
+      const openFor = (hash) => {
+        const bag = hash.startsWith("#bag-") && bagOf(hash.slice(5)), id = bag ? bag.season : hash.startsWith("#season-") && hash.slice(8);
+        if (!id || !SEASONS.some((s) => s.id === id)) return false;
+        showSeason(id); return true;
+      };
+      document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#bag-"], a[href^="#season-"]'); if (a) openFor(a.getAttribute("href")); });
+      addEventListener("hashchange", () => openFor(location.hash));
+      showSeason("mid");
+      if (openFor(location.hash)) requestAnimationFrame(() => $(location.hash).scrollIntoView());
+    }
+
+    /* 月と場所から、足りる寝袋を見分ける。快適温度が「気温−5℃」以下なら余裕あり、気温以下なら重ね着で */
+    function initFinder() {
+      const HI = 25, LO = -20, pos = (t) => Math.min(100, Math.max(0, (HI - t) / (HI - LO) * 100));
+      const list = [...BAGS].sort((a, b) => b.comfort - a.comfort);
+      $("#scale").innerHTML = list.map((b) => `<div class="scale-row" data-id="${b.id}"><a href="#bag-${b.id}">${b.name}</a><span class="fit"></span>
+        <div class="track" aria-hidden="true"><i class="c" style="width:${pos(b.comfort)}%"></i>${b.limit !== null ? `<i class="l" style="left:${pos(b.comfort)}%;width:${pos(b.limit) - pos(b.comfort)}%"></i>` : ""}<i class="n"></i></div></div>`).join("")
+        + `<div class="scale-row" aria-hidden="true"><div class="track axis">${[20, 10, 0, -10].map((t) => `<span style="left:${pos(t)}%">${deg(t)}</span>`).join("")}</div></div>`;
+      const pl = $("#places"), mo = $("#months");
+      pl.innerHTML = PLACES.map((p) => `<button type="button">${p.name}<small>${p.sub}</small></button>`).join("");
+      mo.innerHTML = PLACES[0].t.map((_, i) => `<button type="button">${i + 1}月</button>`).join("");
+      let place = 1, month = 9;
+      const draw = () => {
+        const t = PLACES[place].t[month], want = Math.floor(t - 5);
+        setActive($$("button", pl), pl.children[place]); setActive($$("button", mo), mo.children[month]);
+        const mat = t < 0 ? "R値5以上" : t < 5 ? "R値4以上" : t < 15 ? "R値2〜4" : "R値1〜2";
+        const tip = t >= 20 ? "寝苦しい夜もある気温です。寝袋は開いて、お腹に掛けるだけで足ります。"
+          : t >= 12 ? "夜中に肌寒くなります。薄い長袖と、足元に掛ける物を用意しましょう。"
+          : t >= 5 ? "昼との差が大きい時期です。子どもには、上着と毛布を1枚足しておくと安心です。"
+          : t >= 0 ? "暖房のない家の中より冷えます。首と頭もふさぎ、できれば電源付きサイトを選びましょう。"
+          : "寝袋だけで過ごすのは、慣れた人でも大変です。家族なら電源付きサイトと電気毛布か、コテージを選びましょう。";
+        $("#night").innerHTML = `<p class="night-temp">${PLACES[place].name}の${month + 1}月、夜明け前は平均<b>${deg(t)}</b></p>
+          <dl><div><dt>安心な寝袋</dt><dd>快適温度 ${want >= 15 ? "15℃" : deg(want)}${want >= 15 ? "くらいで十分" : "以下"}</dd></div><div><dt>合わせるマット</dt><dd>${mat}</dd></div></dl><p class="night-tip">${tip}</p>`;
+        $$(".scale-row[data-id]").forEach((r) => {
+          const b = bagOf(r.dataset.id), ok = b.comfort <= t - 5 && (b.basis !== "適正温度" || t >= 20), mid = b.comfort <= t;
+          const [c, l] = t >= 15 && b.comfort < 0 ? ["mid", "暑い"] : t >= 20 && b.comfort <= 5 ? ["ok", "開いて使う"] : ok ? ["ok", "余裕あり"] : mid ? ["mid", "重ね着で"] : ["ng", "寒い"];
+          const f = $(".fit", r); f.className = `fit ${c}`; f.textContent = l;
+          r.classList.toggle("is-ng", c === "ng");
+          $(".n", r).style.left = `${pos(t)}%`;
+        });
+      };
+      const on = (box, set) => box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { set([...box.children].indexOf(b)); draw(); } });
+      on(pl, (i) => { place = i; }); on(mo, (i) => { month = i; });
+      draw();
+    }
+
+    function initCompare() {
+      $("#cmpBody").innerHTML = SEASONS.flatMap((s) => BAGS.filter((b) => b.season === s.id)).map((b) => `<tr>
+        <th scope="row"><div class="bag-cell">${thumbSvg(b)}<a href="#bag-${b.id}"><span><span class="nm">${b.name}</span><small>${b.maker}</small></span></a></div></th>
+        <td><span class="tag">${seasonOf(b).tab}</span></td>
+        <td>${num(deg(b.comfort))}<small>${b.basis}${b.limit !== null ? `<br />${b.limitName} ${deg(b.limit)}` : ""}</small></td>
+        <td>${num(b.price)}</td><td>${b.sleeps}</td><td>${num(b.kg)}</td><td>${num(b.packText)}</td><td>${b.wash}</td></tr>`).join("");
+      $("#sets").innerHTML = SETS.map((s) => {
+        const sum = s.items.reduce((n, [id, c]) => n + bagOf(id).yen * c, 0);
+        return `<div><h3>${s.title}</h3><p class="sum">${sum.toLocaleString("ja-JP")}円</p><p>${s.items.map(([id, c]) => `<a href="#bag-${id}">${bagOf(id).name}</a> ×${c}`).join("<br />")}</p><p style="margin-top:8px;">${s.text}</p></div>`;
+      }).join("");
+    }
+
+    function initGuides() {
+      $("#adNote").hidden = !AMAZON_TAG && !BAGS.some((b) => b.affiliate);
+      if (AMAZON_TAG) $("#adNote").append("Amazonのアソシエイトとして、CAMP BASEは適格販売により収入を得ています。");
+      $("#faq").innerHTML = FAQ_ITEMS.map((f) => `<details class="topic"><summary><span class="no">Q</span><span><span class="t">${f.q}</span></span></summary><div class="topic-body"><p><strong>${f.shortA}</strong></p><p style="margin-top:8px;">${mk(f.detail)}</p></div></details>`).join("");
+      /* 解説の項目へのリンクは、開いてから移動する */
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href^="#sec-"]');
+        const d = a && $(a.getAttribute("href"));
+        if (d && d.matches("details")) d.open = true;
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("[data-close]")) return;
+        const d = e.target.closest("details");
+        d.open = false; d.scrollIntoView({ block: "nearest" }); $("summary", d).focus({ preventScroll: true });
+      });
+    }
+
+    function initToc() {
+      const items = [["sec-first", "まずこれだけ"], ["sec-find", "1. 月と場所からさがす"], ["sec-recommend", "2. 季節別おすすめ11選"], ...SEASONS.map((s) => [`season-${s.id}`, s.tab, 1]), ["sec-compare", "3. 比較表とそろえ方"], ["sec-guides", "4. 寝袋の基礎知識"], ["sec-faq", "5. よくある質問"]];
+      $$("[data-toc]").forEach((n) => { n.innerHTML = items.map(([id, l, sub]) => `<a href="#${id}"${sub ? ' class="sub"' : ""}>${l}</a>`).join(""); });
+      const mark = () => {
+        let cur = "";
+        items.forEach(([id]) => { const el = document.getElementById(id); if (!el.hidden && el.getBoundingClientRect().top < innerHeight * .35) cur = id; });
+        $$("[data-toc] a").forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${cur}`));
+      };
+      let tick = false;
+      addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { mark(); tick = false; }); } }, { passive: true });
+      mark();
+      const d = $("#drawer"), b = $("#backdrop"), o = $("#tocOpen");
+      const open = (v) => { d.classList.toggle("is-open", v); b.classList.toggle("is-open", v); o.setAttribute("aria-expanded", v); (v ? $("#tocClose") : o).focus({ preventScroll: true }); };
+      o.addEventListener("click", () => open(true)); $("#tocClose").addEventListener("click", () => open(false)); b.addEventListener("click", () => open(false));
+      d.addEventListener("click", (e) => e.target.closest("a") && open(false));
+      addEventListener("keydown", (e) => e.key === "Escape" && d.classList.contains("is-open") && open(false));
+    }
+
+    /* マーカーは画面に入ったときに一度だけ引く。動きを減らす設定なら最初から引いた状態 */
+    function initMarks() {
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+      $$("mark").forEach((m) => { m.classList.add("wait"); io.observe(m); });
+    }
+
+    initSeasons(); initFinder(); initCompare(); initGuides(); initToc(); initMarks();
+    /* 読み込めない写真は、壊れた画像の印を出さずに隠す */
+    document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") (e.target.closest(".aff") || e.target).hidden = true; }, true);
+  </script>
+  <script>
+    /* ここから下は CAMP BASE 本体（script.js・calm.js）と共通の動き */
+    function initRoad() {
+      document.querySelector(".site-header").insertAdjacentHTML("beforeend", `
+        <div class="road" aria-hidden="true">
+          <svg class="road-car" viewBox="0 0 60 42"><path fill="#b5673a" d="M14 10h20v8H14z"/><path fill="#ffcf4a" d="M20 5h17v6H20z"/><path fill="#d93829" d="M4 34V26c0-2 2-4 4-4l6-6c1-1 2-2 4-2h18c2 0 4 1 5 3l5 7h4c4 0 6 3 6 6v4z"/><path fill="#dff2fa" d="M18 18h9v7H13zM30 18h7l5 7H30z"/><path fill="#ffe27a" d="M52 26h4v4h-4z"/><g fill="#26302b"><circle cx="16" cy="35" r="6"/><circle cx="44" cy="35" r="6"/></g><g fill="#fff"><circle cx="16" cy="35" r="2.4"/><circle cx="44" cy="35" r="2.4"/></g></svg>
+          <svg class="road-goal" viewBox="-60 -66 120 66"><path fill="#2b7a4b" d="M0-58 56 0H-56z"/><path fill="#1f5c38" d="M0-58 56 0H22z"/><path fill="#fff3cf" d="M0-36 17 0H-17z"/><path fill="#1f5c38" d="M0-36 17 0H8z"/><path stroke="#4a3524" stroke-width="3" stroke-linecap="round" d="M-4-64 2-54M4-64-2-54"/></svg>
+        </div>`);
+      const road = document.querySelector(".road");
+      const car = road.querySelector(".road-car");
+      let queued = false;
+      const drive = () => {
+        queued = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+        car.style.transform = `translateX(${12 + progress * (road.clientWidth - 104)}px)`;
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(drive); } };
+      addEventListener("scroll", queue, { passive: true });
+      addEventListener("resize", queue, { passive: true });
+      // 項目の開閉や写真の読み込みでページの長さが変わっても、位置を合わせる
+      if ("ResizeObserver" in window) new ResizeObserver(queue).observe(document.body);
+      drive();
+    }
+    document.addEventListener("DOMContentLoaded", initRoad);
+
+    // 大人向けの動き。script.js のあとに読み込む。calm.css とこの1枚を外せば元に戻る
+    document.addEventListener("DOMContentLoaded", () => {
+      const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+      // 画面に入っているものだけ動かす
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        en.target.classList.toggle("is-live", en.isIntersecting);
+        if (en.target.onLive) en.target.onLive(en.isIntersecting);
+      }));
+
+      /* ---------- 上部の車 ---------- */
+      const road = document.querySelector(".road");
+      const carEl = road.querySelector(".road-car");
+      const wheel = (x) => `<g transform="translate(${x} 35)"><g class="wheel"><circle r="6" fill="#26302b"/><circle r="3.4" fill="#fff"/><path stroke="#26302b" stroke-width="1.3" d="M-3.4 0h6.8M0-3.4v6.8"/></g></g>`;
+      const oldWheels = [...carEl.children].slice(-2);
+      oldWheels.forEach((g) => g.remove());
+      carEl.innerHTML = `<g class="car-body">${carEl.innerHTML}</g>${wheel(16)}${wheel(44)}`;
+      const wheels = carEl.querySelectorAll(".wheel");
+      const goal = road.querySelector(".road-goal");
+      goal.style.overflow = "visible";
+      goal.children[2].setAttribute("class", "goal-door");
+      goal.insertAdjacentHTML("afterbegin", `<defs><radialGradient id="goalGlow"><stop offset="0" stop-color="#ffc65c" stop-opacity=".75"/><stop offset="1" stop-color="#ffc65c" stop-opacity="0"/></radialGradient></defs><ellipse class="goal-glow" cx="0" cy="-22" rx="82" ry="58" fill="url(#goalGlow)"/>`);
+
+      // 車の後ろの空。読み進めると、朝 → 昼 → 夕焼け → 夜
+      road.insertAdjacentHTML("beforebegin", `
+        <div class="sky" aria-hidden="true">
+          <i class="sky-day"></i><i class="sky-dusk"></i><i class="sky-night"></i>
+          <b class="sun"></b><b class="moon"></b>
+          <i class="ground"></i><i class="ground dark"></i>
+        </div>`);
+      const sky = road.previousElementSibling;
+      const [day, dusk, night, sun, moon, , dark] = sky.children;
+      const ramp = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+      const paintSky = (p) => {
+        day.style.opacity = ramp(p, .06, .24);
+        dusk.style.opacity = ramp(p, .5, .68);
+        night.style.opacity = dark.style.opacity = ramp(p, .76, .9);
+        const s = ramp(p, 0, .8), m = ramp(p, .8, .95);
+        sun.style.transform = `translate(${((.1 + .76 * s) * sky.clientWidth).toFixed(1)}px, ${(31 - 27 * Math.sin(Math.PI * (.12 + .88 * s))).toFixed(1)}px)`;
+        moon.style.transform = `translate(${(.72 * sky.clientWidth).toFixed(1)}px, ${(30 - 25 * m).toFixed(1)}px)`;
+      };
+
+      let parked, waiting = false;
+      const roll = () => {
+        waiting = false;
+        const x = parseFloat(carEl.style.transform.slice(11)) || 0;
+        if (!still.matches) wheels.forEach((w) => w.setAttribute("transform", `rotate(${(x / 4) * 57.3})`));
+        const max = document.documentElement.scrollHeight - innerHeight;
+        paintSky(max > 0 ? ramp(scrollY, 0, max) : 0);
+        road.classList.toggle("is-arrived", scrollY >= document.documentElement.scrollHeight - innerHeight - 4);
+      };
+      addEventListener("scroll", () => {
+        road.classList.add("is-driving");
+        clearTimeout(parked);
+        parked = setTimeout(() => road.classList.remove("is-driving"), 180);
+        if (!waiting) { waiting = true; requestAnimationFrame(roll); }
+      }, { passive: true });
+
+      new ResizeObserver(() => { if (!waiting) { waiting = true; requestAnimationFrame(roll); } }).observe(document.body);
+      roll();
+
+      /* ---------- 見出し横の線画（96×96） ---------- */
+      const ART = {
+        "sec-find": `<path d="M40 58V20c0-11 16-11 16 0v38c12 8 7 28-8 28s-20-20-8-28zM66 22h10M66 34h7M66 46h10"/><path class="hot" d="M48 40v26"/><circle class="mv wick amber" cx="48" cy="70" r="7"/>`,
+        "sec-recommend": `<path d="M48 10c14 0 18 8 19 16 7 3 9 8 9 16l-8 40c-1 5-39 5-40 0l-8-40c0-8 2-13 9-16 1-8 5-16 19-16z"/><path class="hot" d="M48 40v44"/><path d="M38 27c0-11 20-11 20 0 0 9-20 9-20 0z"/>`,
+        "sec-compare": `<path d="M12 46h26v32H12zM12 54h26M25 46v-6M54 26h32v52H54zM54 38h32M70 26v-8"/><path class="hot" d="M12 88h26M12 84v8M38 84v8M54 88h32M54 84v8M86 84v8"/>`,
+        "sec-guides": `<path d="M8 80h80M12 70h72v10H12zM16 70V56c0-10 6-14 14-14h40c8 0 12 5 12 14v14"/><circle class="hot" cx="68" cy="56" r="8"/><path class="mv steam" d="M38 32c-5-6 5-10 0-17"/><path class="mv steam b" d="M52 32c-5-6 5-10 0-17"/>`,
+        "sec-faq": `<path d="M12 16h72v48H46L30 80V64H12z"/><path class="hot" d="M39 34c0-13 19-13 19-1 0 8-10 7-10 14M48 54v1"/>`
+      };
+      // 見出しの数字。日めくりのように、ひとつ前の数字からめくれる
+      const settle = (rank) => { rank.classList.remove("is-flap", "is-turning"); rank.querySelectorAll("i").forEach((i) => i.remove()); };
+      const loadFlap = (rank) => {
+        const now = rank.textContent, old = now - 1;
+        rank.classList.add("is-flap");
+        rank.insertAdjacentHTML("beforeend", `<i class="up">${now}</i><i class="down">${old}</i><i class="up turn-old">${old}</i><i class="down turn-new">${now}</i>`);
+      };
+      const flip = (rank) => {
+        rank.classList.add("is-turning");
+        rank.querySelector(".turn-new").addEventListener("animationend", () => settle(rank));
+      };
+      // 印刷するときは、描き終わった状態にする
+      addEventListener("beforeprint", () => {
+        document.querySelectorAll(".rank.is-flap").forEach(settle);
+        document.querySelectorAll(".line-art").forEach((svg) => { pen.unobserve(svg); svg.classList.remove("is-blank", "is-drawing"); });
+      });
+
+      // 画面に入ったときに、一度だけ描く。描き終わったら、いつもの小さな動きに移る
+      const pen = new IntersectionObserver((entries) => entries.forEach(({ target: svg, isIntersecting }) => {
+        if (!isIntersecting) return;
+        pen.unobserve(svg);
+        svg.classList.replace("is-blank", "is-drawing");
+        flip(svg.parentElement.querySelector(".rank"));
+        setTimeout(() => svg.classList.remove("is-drawing"), 1300 + 150 * svg.querySelectorAll(".ink").length);
+      }), { rootMargin: "-90px 0px -14% 0px", threshold: .6 });
+      Object.entries(ART).forEach(([id, art]) => {
+        const head = document.querySelector(`#${id} .step-head`);
+        head.insertAdjacentHTML("beforeend", `<svg class="line-art" viewBox="0 0 96 96" aria-hidden="true">${art}</svg>`);
+        const svg = head.lastElementChild;
+        io.observe(svg);
+        if (still.matches) return;
+        // 一筆ずつ描けるように、ひと続きの線ごとに分ける
+        svg.querySelectorAll("path:not(.route):not(.steam):not(.amber)").forEach((el) => {
+          if (el.closest(".amber")) return;
+          el.getAttribute("d").split(/(?=M)/).forEach((d) => {
+            const one = el.cloneNode();
+            one.setAttribute("d", d);
+            el.before(one);
+          });
+          el.remove();
+        });
+        const strokes = svg.querySelectorAll("path:not(.route):not(.steam):not(.amber), circle:not(.halo):not(.ember)");
+        strokes.forEach((el, i) => {
+          el.setAttribute("pathLength", "1");
+          el.classList.add("ink");
+          el.style.setProperty("--i", i);
+        });
+        svg.style.setProperty("--n", strokes.length);
+        svg.classList.add("is-blank");
+        loadFlap(head.querySelector(".rank"));
+        pen.observe(svg);
+      });
+
+      /* ---------- 項目の開閉 ---------- */
+      // 上からするっと広がり、写真が少し遅れて現れる。目次から開いたときは、すぐ全部見せる
+      const moving = new WeakMap();
+      document.addEventListener("click", (e) => {
+        const summary = e.target.closest(".topic > summary");
+        if (!summary || still.matches || !summary.animate) return;
+        const box = summary.parentElement;
+        if (moving.has(box)) { e.preventDefault(); return; }
+        e.preventDefault();
+        const opening = !box.open;
+        const from = box.offsetHeight;
+        if (opening) box.open = true;
+        // 画面の外まで動かすと速すぎて見えないので、見えている高さまでにする
+        const seen = Math.max(200, innerHeight - box.getBoundingClientRect().top + 40);
+        const shut = summary.offsetHeight + 2;
+        const steps = opening ? [from, Math.min(box.offsetHeight, from + seen)] : [Math.min(from, shut + seen), shut];
+        box.style.overflow = "hidden";
+        if (opening) {
+          [...box.querySelectorAll("img")].filter((img) => img.getClientRects().length && img.getBoundingClientRect().top < innerHeight).slice(0, 8).forEach((img, i) =>
+            img.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 200 + i * 90, easing: "cubic-bezier(.2, .7, .3, 1)", fill: "backwards" }));
+        }
+        const a = box.animate([{ height: `${steps[0]}px` }, { height: `${steps[1]}px` }], { duration: opening ? 480 : 280, easing: "cubic-bezier(.25, .8, .3, 1)", fill: "forwards" });
+        moving.set(box, a);
+        a.finished.catch(() => {}).then(() => {
+          if (!opening) box.open = false;
+          a.cancel();
+          box.style.overflow = "";
+          moving.delete(box);
+        });
+      });
+
+      /* ---------- 夜の焚き火 ---------- */
+      // いつも同じ景色になるよう、決まった種から散らす
+      let seed = 7;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const stars = Array.from({ length: 64 }, () => `<circle class="star" cx="${(rnd() * 1280).toFixed()}" cy="${(rnd() ** 1.4 * 215).toFixed()}" r="${(0.6 + rnd() * 1.1).toFixed(1)}" fill="#f4ead2"/>`).join("");
+      const pine = (x, y, h) => {
+        const w = h * 0.2;
+        let d = `M${x} ${y - h}`;
+        for (let i = 1; i <= 6; i++) d += `L${(x + w * i / 6 + 1).toFixed(1)} ${(y - h + h * .9 * i / 6).toFixed(1)}L${(x + w * i / 6 * .5).toFixed(1)} ${(y - h + h * .9 * i / 6 - 2).toFixed(1)}`;
+        d += `L${x + 2} ${y}L${x - 2} ${y}`;
+        for (let i = 6; i >= 1; i--) d += `L${(x - w * i / 6 * .5).toFixed(1)} ${(y - h + h * .9 * i / 6 - 2).toFixed(1)}L${(x - w * i / 6 - 1).toFixed(1)} ${(y - h + h * .9 * i / 6).toFixed(1)}`;
+        return d + "z";
+      };
+      const forest = (y, min, max, step) => { let d = ""; for (let x = -10; x < 1300; x += step * (0.6 + rnd() * .8)) d += pine(+x.toFixed(), y + 6, min + rnd() * (max - min)); return d; };
+      const near = [[318, 210], [366, 150], [408, 184], [872, 196], [914, 146], [962, 218], [1050, 160], [1120, 200], [1205, 170], [60, 190], [130, 150], [210, 200], [262, 140]].map(([x, h]) => pine(x, 362, h)).join("");
+      const chair = (x, dir) => `<g transform="translate(${x} 384) scale(${dir} 1)"><path fill="#0a121b" d="M-26-50c-1-3 4-4 5-1l10 28 26 1c3 0 3 4 0 4l-29 1z"/><path fill="none" stroke="#0a121b" stroke-width="2.6" stroke-linecap="round" d="M-13-20 12 0M14-20-14 0M-20-34H8"/><path fill="none" stroke="#e08a3c" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" d="M-10-24l25 1M9-34h-8"/></g>`;
+      const sparks = Array.from({ length: 12 }, (_, i) => `<circle class="spark" cx="${(626 + rnd() * 28).toFixed()}" cy="${(330 + rnd() * 20).toFixed()}" r="${(0.9 + rnd()).toFixed(1)}" fill="#ffb65a" style="--dx:${(rnd() * 90 - 35).toFixed()}px;animation-delay:-${(i * .53).toFixed(2)}s;animation-duration:${(3.4 + rnd() * 3).toFixed(1)}s"/>`).join("");
+      document.querySelector(".site-footer").insertAdjacentHTML("beforebegin", `
+        <svg class="campfire" viewBox="0 0 1280 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="夜のキャンプ場。テントの前で焚き火が静かに燃えている">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#101d2d"/><stop offset=".55" stop-color="#1f3448"/><stop offset=".82" stop-color="#3f5160"/></linearGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#ffa347" stop-opacity=".62"/><stop offset=".4" stop-color="#f0812f" stop-opacity=".24"/><stop offset="1" stop-color="#f0812f" stop-opacity="0"/></radialGradient>
+            <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9994f"/><stop offset="1" stop-color="#f3bd6b"/></linearGradient>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h1280v440H0z"/>${stars}
+          <path fill="#2a4052" d="M0 268c90-30 150-64 240-50s140 40 230 8 150-60 250-34 150 50 260 22 190-44 300-6v232H0z"/>
+          <path fill="#1b2e3d" d="${forest(312, 34, 74, 19)}M0 306h1280v134H0z"/>
+          <path fill="#111f2b" d="${near}M0 352c220-12 420-8 640-4s430-6 640 2v90H0z"/>
+          <g transform="translate(772 372)"><path fill="#6b4a2c" d="M0-104 92 0H-70z"/><path fill="url(#canvas)" d="M0-104 34 0H-70z"/><path fill="#3a2919" d="M0-104 34 0h58z" opacity=".55"/><path fill="#ffe0a0" d="M-6-70 10 0h-46z"/><path stroke="#2c2016" stroke-width="2" d="M-6-70-14 0"/><path stroke="#0a121b" stroke-width="1.4" d="M-44-38-100 4M58-38l52 42"/></g>
+          <path fill="#0b131c" d="M0 384c200-20 420-16 640-10s440-12 640 2v64H0z"/>
+          <ellipse id="fireLight" cx="640" cy="336" rx="300" ry="104" fill="url(#glow)"/>
+          ${chair(536, 1)}
+          <g id="flames" transform="translate(640 380)"><path fill="#e4572b"/><path fill="#f79433"/><path fill="#ffd676"/></g>
+          <g stroke-linecap="round"><path stroke="#1c120b" stroke-width="10" d="M612 388l54-14M668 389l-54-15"/><path stroke="#7a4524" stroke-width="2" d="M622 381l38-10M658 382l-36-10"/></g>
+          <path fill="none" stroke="#26313a" stroke-width="5" stroke-linecap="round" d="M598 392c22 8 62 8 84 0"/>
+          ${sparks}
+        </svg>`);
+
+      // 炎の輪郭を毎回なめらかに描き直す。上にいくほど大きくゆれる
+      const scene = document.querySelector(".campfire");
+      const layers = scene.querySelectorAll("#flames path"), light = scene.querySelector("#fireLight");
+      const tongue = (t, x, w, h, p) => {
+        const N = 9, L = [], R = [];
+        const tall = h * (1 + .09 * Math.sin(t * 2.7 + p) + .06 * Math.sin(t * 4.9 + p * 2));
+        for (let i = 0; i <= N; i++) {
+          const u = i / N, half = w * Math.pow(1 - u, .85) * Math.pow(u + .12, .4) * 1.35;
+          const lean = u * u * w * (.42 * Math.sin(t * 2.1 + p - u * 2.6) + .2 * Math.sin(t * 4.3 + p * 3 - u * 5));
+          const lick = u * (1 - u) * w * .5;
+          L.push([x + lean - half + lick * Math.sin(t * 3.7 + p - u * 7), -u * tall]);
+          R.push([x + lean + half + lick * Math.sin(t * 3.3 + p * 1.7 - u * 7 + 2), -u * tall]);
+        }
+        const pts = [...L, ...R.reverse().slice(1)];
+        let d = `M${pts[0][0].toFixed(1)} 0`;
+        for (let i = 1; i < pts.length - 1; i++) {
+          const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+          d += `Q${ax.toFixed(1)} ${ay.toFixed(1)} ${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2).toFixed(1)}`;
+        }
+        return d + `L${pts[pts.length - 1][0].toFixed(1)} 0z`;
+      };
+      const draw = (t) => {
+        layers[0].setAttribute("d", tongue(t, 0, 27, 98, 0) + tongue(t, -17, 15, 58, 2.1) + tongue(t, 18, 15, 66, 4.2));
+        layers[1].setAttribute("d", tongue(t * 1.1, 0, 19, 68, .8) + tongue(t * 1.1, 13, 9, 40, 3.6));
+        layers[2].setAttribute("d", tongue(t * 1.2, -1, 11, 38, 1.5));
+        light.setAttribute("opacity", (.88 + .08 * Math.sin(t * 3.1) + .05 * Math.sin(t * 7.3)).toFixed(3));
+      };
+      draw(1.2);
+      let frame = 0;
+      const loop = (ms) => { draw(ms / 1000); frame = requestAnimationFrame(loop); };
+      scene.onLive = (on) => {
+        cancelAnimationFrame(frame);
+        if (on && !still.matches) frame = requestAnimationFrame(loop);
+      };
+      io.observe(scene);
+    });
+  </script>
+</body>
+</html>
