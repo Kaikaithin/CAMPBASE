@@ -154,19 +154,22 @@
     .cmp th, .cmp td { padding: 9px 12px 9px 0; }
     .cmp thead th { font-size: .75rem; padding-top: 7px; padding-bottom: 7px; }
     .cmp th small { font-size: .6875rem; }
-    .cmp th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; width: 224px; min-width: 224px; }
-    .cmp tbody th a { text-decoration: none; display: grid; grid-template-columns: 20px 48px minmax(0, 1fr); column-gap: 8px; align-items: center; min-height: 48px; }
+    .cmp th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; width: 240px; min-width: 240px; }
+    .cmp .tent-cell { display: grid; grid-template-columns: 20px 64px minmax(0, 1fr); column-gap: 8px; align-items: center; }
+    .cmp .tent-cell > a { text-decoration: none; display: flex; align-items: center; min-height: 64px; }
     /* 比較表の写真枠。写真がないときはテントの線画を出す */
-    .cmp .thumb { width: 48px; height: 48px; border-radius: 6px; overflow: hidden; background: var(--bg-soft); display: grid; place-items: center; }
+    .cmp .thumb { position: relative; width: 64px; height: 64px; border-radius: 6px; overflow: hidden; background: var(--bg-soft); display: grid; place-items: center; }
     .cmp .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cmp .thumb a { position: absolute; inset: 0; }
+    .cmp .thumb a img { margin: 0 !important; background: #fff; }
     .cmp .thumb svg { width: 26px; height: 26px; fill: none; stroke: #a8a398; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
     @media (max-width: 767px) {
-      .cmp th:first-child { width: 196px; min-width: 196px; }
-      .cmp tbody th a { grid-template-columns: 18px 40px minmax(0, 1fr); column-gap: 6px; }
-      .cmp .thumb { width: 40px; height: 40px; }
+      .cmp th:first-child { width: 204px; min-width: 204px; }
+      .cmp .tent-cell { grid-template-columns: 20px 56px minmax(0, 1fr); column-gap: 6px; }
+      .cmp .thumb { width: 56px; height: 56px; }
     }
     .cmp tbody th a:hover .nm { color: var(--brand-red); }
-    .cmp .rk { font-family: var(--en); font-weight: 800; font-size: .9375rem; line-height: 1.4; }
+    .cmp .rk { white-space: nowrap; font-family: var(--en); font-weight: 800; font-size: .9375rem; line-height: 1.4; }
     .cmp .nm { text-decoration: underline; text-decoration-color: var(--border-line); text-underline-offset: 4px; transition: color .2s; }
     .num { font-family: var(--en); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
@@ -698,7 +701,7 @@
               <tbody id="cmpBody"></tbody>
             </table>
           </div>
-          <p class="note" style="margin-top:12px;">「4人で寝る幅」は、寝室の幅を4で割った1人分の幅です。<mark>60cmを大きく超えるほど、荷物や寝返りに余裕があります</mark>。「—」は数字を確認できなかった項目です。価格と仕様は2026年12月に調べたもので、変わることがあります。写真は、同じ形の別モデルの場合があります。</p>
+          <p class="note" style="margin-top:12px;">テント名を押すと、このページの説明に進みます。楽天の写真を押すと、楽天市場の商品ページに移動します（広告）。線画は、載せられる写真がないテントです。<br />「4人で寝る幅」は、寝室の幅を4で割った1人分の幅です。<mark>60cmを大きく超えるほど、荷物や寝返りに余裕があります</mark>。「—」は数字を確認できなかった項目です。価格と仕様は2026年12月に調べたもので、変わることがあります。写真は、同じ形の別モデルの場合があります。</p>
         </section>
 
         <section class="sec step" id="sec-recommend">
@@ -1555,12 +1558,15 @@
       </article>`;
     }
 
+    /* 表の写真：発行された画像リンクを、そのまま小さく見せる。読み込めないときは下の写真か線画が見える */
+    const affPic = (t) => (t.affiliate.match(/<a [^>]*><img [^>]*><\/a>/) || [""])[0];
+
     function initTents() {
       $("#tents").innerHTML = TENTS.map(tentHtml).join("");
       $("#adNote").hidden = !AMAZON_TAG && !TENTS.some((t) => t.affiliate);
       if (AMAZON_TAG) $("#adNote").append("Amazonのアソシエイトとして、CAMP BASEは適格販売により収入を得ています。");
       $("#cmpBody").innerHTML = TENTS.map((t, i) => `<tr>
-        <th scope="row"><a href="#tent-${t.id}"><span class="rk">${i + 1}</span><span class="thumb">${t.thumb || t.photo ? `<img src="${t.thumb || t.photo}" alt="" />` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 2.5 19h19zM12 11l-4 8M12 11l4 8"/></svg>`}</span><span><span class="nm">${t.name}</span><small>${t.maker.replace(/（.*/, "")}</small></span></a></th>
+        <th scope="row"><div class="tent-cell"><span class="rk">${i + 1}</span><span class="thumb">${t.thumb || t.photo ? `<img src="${t.thumb || t.photo}" alt="" />` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 2.5 19h19zM12 11l-4 8M12 11l4 8"/></svg>`}${affPic(t)}</span><a href="#tent-${t.id}"><span><span class="nm">${t.name}</span><small>${t.maker.replace(/（.*/, "")}</small></span></a></div></th>
         <td>${t.bestFor}</td><td>${yen(t.price)}</td>
         <td>${t.inner ? yen(`${t.inner[0]}×${t.inner[1]}cm`) : "—"}</td><td>${t.inner ? yen(`約${perPerson(t)}cm`) : "—"}</td>
         <td>${yen(t.kg)}</td><td>${t.outer ? yen(`${Math.round(t.outer[0] / 10) / 10}×${Math.round(t.outer[1] / 10) / 10}m`) : "—"}</td></tr>`).join("");
