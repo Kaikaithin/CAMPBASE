@@ -1,4 +1,4 @@
-/* テント10選のテントの形（アポロンは資料がないため保留）。tent-shelter.js のあとに読み込む。
+/* テント10選のテントの形。tent-shelter.js のあとに読み込む。
    単位は m。どのテントも、まず「長さ方向が x、寝室が +x 側」で組み立てる。
    前（-x側）が入口のテントは、最後に90度回して、入口を焚き火の側へ向ける。
    basis … 何をもとに形を作ったか（ページの設定欄に出る） */
@@ -169,7 +169,7 @@
   const turnMesh = (m) => { const v = m.v; for (let i = 0; i < v.length; i += 15) for (const k of [0, 3]) { const x = v[i + k], z = v[i + k + 2]; v[i + k] = z; v[i + k + 2] = -x; } };
   const recolor = (m, map) => { const v = m.v; for (let i = 0; i < v.length; i += 15) for (const [a, b] of map) if (Math.abs(v[i + 8] - a[0]) + Math.abs(v[i + 9] - a[1]) + Math.abs(v[i + 10] - a[2]) < .004) { v[i + 8] = b[0]; v[i + 9] = b[1]; v[i + 10] = b[2]; break; } };
 
-  // ---------- 9張り ----------
+  // ---------- 10張り ----------
   const sand = { roof: [.60, .51, .37], wall: [.63, .54, .40], trim: [.42, .35, .25], skirt: [.40, .34, .25], pole: BLACK, inner: [.70, .65, .55], sheer: .28 };
   const MODELS = {
     "landnest-shelter": {
@@ -263,35 +263,39 @@
       door: { at: [0, 1.5], n: [0, 1], half: .65, top: .61, h: 1.40, in: .14 }, room: { x0: .78, x1: 2.98, w0: 1.38, w1: 1.10, h: 1.68, back: [.62, 1.35], top: .62, corner: .80, gap: .72 },
       set: { table: [-1.50, -.10], shelf: [-.05, -1.10], cooler: [-2.48, -.80], lamp: [-1.4, 1.48, 0], chairX: .74 }
     },
-    moonlight: {
-      name: "ムーンライトキャビン4", basis: "商品写真と寸法をもとに作りました。",
+    doublexl: {
+      name: "スクリーンドゥーブルXL-BG", basis: "取扱説明書の、上から見た図と外観の図、寸法をもとに作りました。前のパネルは、付属のポールでひさしにした状態です。色は推測です。", turn: true, reach: .85,
       make: () => {
-        const T = newTent(), st = { roof: [.62, .56, .34], wall: [.56, .51, .33], trim: [.45, .40, .22], skirt: [.42, .38, .22], pole: [.16, .20, .17], inner: [.76, .72, .56], sheer: .34, cord: [.9, .9, .85] };
-        const X = 2.78, Z = 1.375, ax = 1.30, ay = 1.98, az = .66, up = [0, .10, .10], P = (x, y, z) => [x, y, z], mat = FLY(st.sheer, .55);
-        const legs = (s) => ({ a: bend(P(-X, .012, s * 1.30), P(-ax, ay, s * az), [-.10, .12, s * .13]), b: bend(P(0, .012, s * Z), P(-ax, ay, s * az), [.06, .12, s * .13]), c: bend(P(0, .012, s * Z), P(ax, ay, s * az), [-.06, .12, s * .13]), d: bend(P(X, .012, s * 1.30), P(ax, ay, s * az), [.10, .12, s * .13]) });
-        const N = legs(1), F = legs(-1), cap = (t) => .13 * t * t * t;
-        for (const [G, s] of [[N, 1], [F, -1]]) {
-          const S1 = ruled(G.a, G.b), H = [0, .74, .07, .93]; around(T.fly, S1, H, st.wall, mat, 12); edge(T.fly, S1, H, st.trim, .009);
-          if (s > 0) { patch(T.closed, S1, [H[0], H[1]], [H[2], H[3]], 18, 18, st.wall, FLY(st.sheer, .7)); roll(T.open, range(24, (w) => add(S1(H[1], H[2] + (H[3] - H[2]) * w), [0, -.05, .02])), st.wall); } else patch(T.net, S1, [H[0], H[1]], [H[2], H[3]], 14, 14, BLACK, NET);
-          const S2 = ruled(G.c, G.d), Wn = [.52, .78, .16, .84]; around(T.fly, S2, Wn, st.wall, mat, 10); patch(T.net, S2, [Wn[0], Wn[1]], [Wn[2], Wn[3]], 8, 8, BLACK, NET); edge(T.fly, S2, Wn, st.trim, .008, true);
-          patch(T.fly, ruled(G.b, G.c, (t, w) => [0, -.03 * Math.sin(Math.PI * w) * t, 0]), [0, 1], [0, 1], 24, 18, st.roof, mat);
-          for (const k of ["a", "b", "c", "d"]) { T.poles.tube(range(40, (t) => add(G[k](t), [0, .015, s * .022])), .0085, st.pole, POLE); for (const t of [.2, .38, .56, .75]) { const q = G[k](t); T.poles.tube([q, add(q, [0, .02, s * .03])], .013, BLACK, HARD, 6); } }
-          guy(T, G.b(.5), [.1, .02, s * 2.45], st.cord); guy(T, G.a(.5), [-3.35, .02, s * 2.1], st.cord); guy(T, G.d(.5), [3.35, .02, s * 2.1], st.cord);
+        const T = newTent(), st = { roof: [.44, .42, .34], wall: [.42, .40, .325], trim: [.80, .77, .68], skirt: [.24, .23, .19], pole: BLACK, inner: [.72, .69, .60], sheer: .20, cord: [.9, .88, .8] }, pale = [.78, .75, .65], mat = FLY(st.sheer, .55);
+        // 3m四方のドームが2つ、前後に重なる。側面では、2つのポールが×の字に交わる
+        const K = [.80, .50, .50, .98], L = crossDome(-2.20, .76, 1.5, 1.5, 2.05, K), B = crossDome(-.36, 2.60, 1.5, 1.5, 2.05, K);
+        let tc = .5; { let a = 0, b = 1; for (let i = 0; i < 30; i++) { tc = (a + b) / 2; if (L.leg(1, 1)(tc)[0] > B.leg(-1, 1)(tc)[0]) a = tc; else b = tc; } }
+        const swap = (p, q) => (t) => (t < tc ? p : q)(t);
+        for (const s of [1, -1]) {
+          const le = L.leg(1, s), bl = B.leg(-1, s), E1 = swap(bl, le), E2 = swap(le, bl), dir = [0, 0, s];
+          const S = face(L.leg(-1, s), E1, .03, dir), H = [.14, .60, .22, .80]; around(T.fly, S, H, st.wall, mat, 14); patch(T.net, S, [H[0], H[1]], [H[2], H[3]], 14, 14, BLACK, NET); edge(T.fly, S, H, st.trim, .012);
+          patch(T.fly, ruled(E1, E2), [0, tc], [0, 1], 20, 10, pale, mat); patch(T.fly, ruled(E1, E2, (t, w) => [0, -.05 * Math.sin(Math.PI * w) * (t - tc) / (1 - tc), 0]), [tc, 1], [0, 1], 20, 14, pale, mat);
+          patch(T.fly, face(E2, B.leg(1, s), .03, dir), [0, 1], [0, 1], 34, 18, st.wall, mat);
+          guy(T, B.leg(1, s)(.45), [3.35, .02, s * 2.1], st.cord); guy(T, le(.45), [.85, .02, s * 2.5], st.cord); guy(T, L.leg(-1, s)(.45), [-2.5, .02, s * 2.4], st.cord);
         }
-        const hoop = (x) => (v) => [x, ay + .13 * Math.sin(Math.PI * v), az * (1 - 2 * v)];
-        patch(T.fly, ruled(hoop(-ax), hoop(ax), (v, w) => [0, -.03 * Math.sin(Math.PI * w), 0]), [0, 1], [0, 1], 24, 18, st.roof, mat);
-        for (const x of [-ax, ax]) T.poles.tube(range(24, (v) => add(hoop(x)(v), [0, .035, 0])), .0085, st.pole, POLE);
-        T.poles.tube(range(24, (t) => [-ax - .1 + (2 * ax + .2) * t, ay + .165 + .03 * Math.sin(Math.PI * t), 0]), .0085, st.pole, POLE);
-        const E = (n, f) => (t, w) => { const q = mix(n(t), f(t), w); q[1] += cap(t) * Math.sin(Math.PI * w); return q; };
-        const Fr = E(N.a, F.a), Hf = [0, .74, .16, .84]; around(T.fly, Fr, Hf, st.wall, mat, 12); patch(T.net, Fr, [Hf[0], Hf[1]], [Hf[2], Hf[3]], 16, 16, BLACK, NET); edge(T.fly, Fr, Hf, st.trim, .009);
-        // 前に張り出した、ひさし
-        T.fly.grid(range(18, (t) => range(12, (w) => { const q = mix(Fr(.75, .14 + .72 * t), [-3.55, 1.88, .85 * (1 - 2 * t)], w); q[1] -= .07 * Math.sin(Math.PI * w); return q; })), st.roof, FLY(.3, .4), [-2.9, -2, 0]);
-        for (const s of [-1, 1]) { T.poles.tube([[-3.55, 0, s * .85], [-3.55, 1.92, s * .85]], .009, SILVER, POLE); guy(T, [-3.55, 1.90, s * .85], [-4.2, .02, s * 1.5], st.cord); }
-        patch(T.fly, E(N.d, F.d), [0, 1], [0, 1], 24, 22, st.wall, FLY(st.sheer, .7));
-        const foot = [[-X, 1.30], [0, Z], [X, 1.30], [X, -1.30], [0, -Z], [-X, -1.30]]; skirt(T.fly, foot, st.skirt, .16); return { T, foot, st };
+        patch(T.fly, face(B.leg(1, 1), B.leg(1, -1), .03, [1, 0, 0]), [0, 1], [0, 1], 34, 20, st.wall, mat);
+        // 前：高さ1.6mの短いポールから、張り出した床の線まで
+        const tr = (() => { let a = 0, b = 1; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (L.leg(-1, 1)(m)[1] < 1.62) a = m; else b = m; } return a; })(), X = -2.60, Z = 1.0;
+        const up = L.leg(-1, 1), un = L.leg(-1, -1), rid = (t) => { const q = mix(up(tr), un(tr), t); q[1] += .07 * Math.sin(Math.PI * t); return q; };
+        patch(T.fly, (t, w) => { const q = mix(up(tr + (1 - tr) * t), un(tr + (1 - tr) * t), w); q[1] += .07 * Math.sin(Math.PI * w) * (1 - t); return q; }, [0, 1], [0, 1], 12, 20, st.roof, mat);
+        for (const s of [1, -1]) { const leg = s > 0 ? up : un, e = (t) => mix([X, .012, s * Z], rid(s > 0 ? 0 : 1), t), side = (t, w) => mix(leg(t * tr), e(t), w); patch(T.fly, side, [0, 1], [0, 1], 20, 10, st.wall, mat); T.fly.tube(range(20, e), .010, st.trim, CLOTH, 6); }
+        T.poles.tube(range(24, (t) => add(rid(t), [-.01, .03, 0])), .0085, BLACK, POLE);
+        const D = (t, w) => mix(rid(t), [X, .012, Z * (1 - 2 * t)], w); patch(T.closed, D, [0, 1], [0, 1], 20, 20, st.wall, mat);
+        const tip = [-3.42, 1.80], C = (t, w) => { const q = mix(rid(t), [tip[0], tip[1], Z * (1 - 2 * t)], w); q[1] += .10 * Math.sin(Math.PI * w) * (.4 + .6 * Math.sin(Math.PI * t)); return q; };
+        T.open.grid(range(20, (t) => range(14, (w) => C(t, w))), st.roof, FLY(.24, .35), [-2.6, -2, 0]);
+        for (const g of [0, 1]) T.open.tube(range(30, (t) => add(C(g ? 1 - t : t, t), [0, .014, 0])), .010, BLACK, CLOTH, 6);
+        for (const s of [-1, 1]) { T.open.tube([[tip[0], 0, s * Z], [tip[0], tip[1] + .03, s * Z]], .010, SILVER, POLE); guy(T, [tip[0], tip[1], s * Z], [-4.1, .02, s * 1.7], st.cord); }
+        domePoles(T, L, BLACK); domePoles(T, B, BLACK);
+        for (const M of [L, B]) for (const sx of [-1, 1]) for (const sz of [-1, 1]) T.fly.tube(range(20, (t) => { const q = M.leg(sx, sz)(.62 + .38 * t); return add(q, mul(norm([q[0] - M.cx, q[1] * 1.2, q[2]]), .018)); }), .022, st.skirt, CLOTH, 8);
+        return { T, st, foot: [[X, Z], [-2.20, 1.5], [2.60, 1.5], [2.60, -1.5], [-2.20, -1.5], [X, -Z]] };
       },
-      door: { at: [-1.39, 1.34], n: [0, 1], half: 1.08, top: .45, h: 1.55, in: .25 }, room: { x0: .42, x1: 2.52, w0: 1.25, w1: 1.20, h: 1.98, back: [.95, 1.62], top: .60, gap: .66 },
-      set: { table: [-1.30, -.32], shelf: [-.85, -1.02], cooler: [-2.05, -.92], lamp: [-1.25, 1.62, -.1], chairX: .70, two: true }
+      door: { at: [-2.60, 0], n: [-1, 0], half: .92, top: .62, h: 1.58, in: .95 }, room: { x0: -.14, x1: 2.52, w0: 1.35, w1: 1.35, h: 1.62, lean: .22, back: [.85, 1.50], top: .52, crown: .10, gap: .70 },
+      set: { table: [-1.12, -.42], shelf: null, cooler: [-.62, 1.04], lamp: [-1.0, 1.50, -.35], two: true, chairX: .62 }
     },
     landlock: {
       name: "ランドロック", basis: "取扱説明書の、上と横から見た図と写真、寸法をもとに作りました。色は推測です。",
@@ -316,6 +320,23 @@
       },
       door: { at: [-.44, 2.025], n: [0, 1], half: .37, top: .50, h: 1.48, in: .14 }, room: { x0: .17, x1: 2.87, w0: 1.79, w1: 1.42, h: 1.90, back: [.87, 1.62], top: .62, gap: .84 },
       set: { table: [-1.30, -.35], shelf: [-.45, -1.36], cooler: [-1.70, -1.38], lamp: [-1.4, 1.52, -.2] }
+    },
+    arnica: {
+      name: "アルニカ", basis: "取扱説明書の、上から見た図と外観の図、寸法をもとに作りました。色は、サンドストーンという色名からの推測です。横の入口は巻き上げた状態です。",
+      make: () => {
+        const st = { ...sand, roof: [.60, .53, .41], wall: [.66, .59, .47], trim: [.45, .39, .29], skirt: [.52, .45, .34], cord: [.88, .85, .76] }, sleeve = [.40, .345, .26];
+        const arches = [{ x: -1.55, w: 1.6, h: 1.93, lean: -.33, sleeve }, { x: -.59, w: 1.6, h: 2.08, lean: -.03, sleeve }, { x: .59, w: 1.6, h: 2.08, lean: .03, sleeve }, { x: 1.55, w: 1.6, h: 1.93, lean: .33, sleeve }];
+        const r = tunnel({ n: 2.2, sag: .03, eave: 1.56, style: st, arches, near: [null, "door", null], far: ["net", "net", null], front: [-3.1, 1.41, .325], back: [3.1, 1.41, .325], frontOpt: { net: [.10, .90, .10, .50] } });
+        // 両肩を縦に通るブリッジフレーム。上から見ると、中央が外へふくらむ
+        const A = arches.map((a) => arch(a.x, a.w, a.h, 2.2, a.lean)), v = [.325, .295, .295, .325];
+        for (const s of [1, -1]) {
+          const P = A.map((c, i) => add(c(s > 0 ? v[i] : 1 - v[i]), [0, .035, s * .03])), S = (t) => { const u = t * 3, i = Math.min(2, Math.floor(u)), f = u - i, p = P[Math.max(0, i - 1)], a = P[i], b = P[i + 1], q = P[Math.min(3, i + 2)]; return [0, 1, 2].map((k) => .5 * (2 * a[k] + (b[k] - p[k]) * f + (2 * p[k] - 5 * a[k] + 4 * b[k] - q[k]) * f * f + (3 * a[k] - p[k] - 3 * b[k] + q[k]) * f * f * f)); };
+          r.T.poles.tube(range(60, S), .0095, BLACK, POLE); for (const t of [.12, .28, .5, .72, .88]) r.T.poles.tube([add(S(t), [0, -.03, 0]), add(S(t), [0, .012, 0])], .014, BLACK, HARD, 6);
+        }
+        return { ...r, st };
+      },
+      door: { at: [0, 1.6], n: [0, 1], half: .50, top: .46, h: 1.44, in: .14 }, room: { x0: .76, x1: 2.94, w0: 1.46, w1: 1.29, h: 1.84, back: [.85, 1.50], top: .62, gap: .78 },
+      set: { table: [-1.35, -.25], shelf: [-.12, -1.18], cooler: [-2.35, -.85], lamp: [-1.3, 1.50, -.1] }
     },
     airseconds: {
       name: "AIR SECONDS 4.1 F&B", basis: "取扱説明書の図をもとに作りました。長さは販売店の480cmの表記に合わせています。空気の柱の間隔は、図から読み取った目安です。", turn: true,
@@ -352,7 +373,7 @@
     const w2 = m.turn ? ([x, z]) => [z, -x] : (p) => p;
     if (m.turn) for (const k of Object.values(T)) turnMesh(k);
     return {
-      id, planes, sd, toModel, name: m.name, basis: m.basis, dome: !!m.dome, dark: !!st?.dark, turn: !!m.turn, set: m.set, porch: m.porch, parts: T, dropped, w2, yaw: m.turn ? -Math.PI / 2 : 0,
+      id, planes, sd, toModel, name: m.name, basis: m.basis, dome: !!m.dome, dark: !!st?.dark, turn: !!m.turn, set: m.set, porch: m.porch, reach: m.reach || 0, parts: T, dropped, w2, yaw: m.turn ? -Math.PI / 2 : 0,
       foot: foot.map(w2), door: { ...m.door, at: w2(m.door.at), n: w2(m.door.n) }, room: { ...room, quad: [[room.x0 + .04, room.w0], [room.x1, room.w1], [room.x1, -room.w1], [room.x0 + .04, -room.w0]].map(w2), half: (x) => room.w0 + (room.w1 - room.w0) * clamp((x - room.x0) / (room.x1 - room.x0)) }
     };
   };
