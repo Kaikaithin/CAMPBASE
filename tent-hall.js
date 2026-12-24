@@ -4,8 +4,8 @@
   /* =========================================================
      並べるテント（1位から順。左・右・左・右…と置く）
      ・[id, 大きさ]。id は tent-models.js と tent-review.html の TENTS と同じ
-     ・null の場所は「準備中」になる。テントを足すときは、tent-models.js に形を作り、
-       ここの null を ["id", "長さ×幅×高さcm"] に書き換える
+     ・入れ替えるときは、tent-models.js に形を作り、ここを ["id", "長さ×幅×高さcm"] に書き換える。
+       形ができるまで null にしておくと「準備中」になる
   ========================================================= */
   const SLOTS = [
     ["landnest-shelter", "620×360×210cm"],
@@ -14,9 +14,9 @@
     ["landnest-dome", "450×280×170cm"],
     ["toughdome", "450×300×180cm"],
     ["kamaboko", "640×300×195cm"],
-    ["moonlight", "580×275×213cm"],
+    ["doublexl", "520×300×205cm"],
     ["landlock", "625×405×205cm"],
-    null,
+    ["arnica", "620×320×210cm"],
     ["airseconds", "480×290×190cm"]
   ];
 
@@ -67,7 +67,7 @@
   };
   // 1区画ぶん：床の敷物、足元の札。座標は区画の中（+z が通路側）
   const buildStand = (i, zf, signX) => {
-    const m = new Mesh(), empty = !SLOTS[i], c = empty ? [.60, .57, .50] : [.50, .53, .42], z1 = zf + .22, z0 = z1 - RUG[1], X = RUG[0];
+    const m = new Mesh(), empty = !SLOTS[i], c = empty ? [.60, .57, .50] : [.50, .53, .42], z1 = zf + .22, z0 = Math.max(z1 - RUG[1] - (zf > 3 ? .9 : 0), -HZ + AISLE + zf + .1), X = RUG[0];
     m.grid([[[-X, .004, z0], [-X, .004, z1]], [[X, .004, z0], [X, .004, z1]]], c, [0, .25, .62, 2], [0, -5, 0]);
     const line = [.86, .83, .74], L = (a, b, w, d) => quad(m, [a, .007, b], [w, 0, 0], [0, 0, d], [0, 1, 0], line, HARD);
     if (empty) { for (let k = 0; k < 9; k++) for (const z of [z0 + .3, z1 - .36]) L(-3.5 + k * .8, z, .5, .06); for (let k = 0; k < 6; k++) for (const x of [-3.5, 3.34]) L(x, z0 + .42 + k * .8, .06, .5); }
@@ -100,7 +100,7 @@
   };
   const loadSlot = (s) => {
     if (!s.id) { place(s, 2.0, 0); s.front = { x: -1.6, z: 5.2, yaw: .34, pitch: .10 }; return; }
-    const t = Models.create(s.id), P = t.parts, zf = Math.max(...t.foot.map((p) => p[1])); s.tent = t; s.body = E.body(t);
+    const t = Models.create(s.id), P = t.parts, zf = Math.max(...t.foot.map((p) => p[1])) + t.reach; s.tent = t; s.body = E.body(t);
     const gear = Site.buildGear(t, s.body.ceilRaw, true); s.boxes = gear.boxes; s.gearMesh = gear.gear;
     place(s, zf, t.door.at[0] + t.door.half + (t.dome ? .55 : .85));
     s.shell = upload(join(P.fly, P.open, P.poles)); s.inside = upload(join(P.inner, gear.gear, gear.glow)); s.net = upload(P.net);
