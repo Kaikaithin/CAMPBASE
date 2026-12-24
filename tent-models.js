@@ -212,7 +212,7 @@
       set: { table: [-1.35, -.30], shelf: [-1.0, -1.38], cooler: [-2.35, -1.05], lamp: [-1.3, 1.52, -.2] }
     },
     "landnest-dome": {
-      name: "ランドネストドームM", basis: "取扱説明書の、上と横から見た図と寸法をもとに作りました。色は推測です。", turn: true, dome: true,
+      name: "ランドネストドームM", porch: [-1.05, -.72], basis: "取扱説明書の、上と横から見た図と寸法をもとに作りました。色は推測です。", turn: true, dome: true,
       make: () => {
         const T = newTent(), st = { roof: [.36, .315, .265], wall: [.43, .38, .325], trim: [.17, .15, .135], skirt: [.17, .15, .135], pole: SILVER, inner: [.66, .60, .51], sheer: .28 };
         // 中央の骨組み：逆Y字。頂点のアーチが、左右の節（高さ0.99m）で2本の足に分かれる
@@ -236,7 +236,7 @@
       door: { at: [-2.25, 0], n: [-1, 0], half: 1.0, top: .55, h: 1.40, in: .9 }, room: { x0: -.62, x1: 2.03, w0: 1.325, w1: 1.0, h: 1.58, lean: .55, back: [.70, 1.31], top: .52, corner: .78, gap: .60 }
     },
     toughdome: {
-      name: "タフドームエアー/3025+", basis: "ひとつ前の型（タフドーム/3025+）の取扱説明書の図と写真に、エアーの寸法を合わせて作りました。前の布は巻き上げた状態です。", turn: true, dome: true,
+      name: "タフドームエアー/3025+", porch: [-1.35, -.85], basis: "ひとつ前の型（タフドーム/3025+）の取扱説明書の図と写真に、エアーの寸法を合わせて作りました。前の布は巻き上げた状態です。", turn: true, dome: true,
       make: () => {
         const T = newTent(), st = { roof: [.69, .74, .80], wall: [.66, .71, .77], trim: [.40, .43, .47], pole: SILVER, inner: [.13, .13, .14], floor: [.10, .10, .11], sheer: .05, dark: true, cord: [.80, .74, .58] };
         const D = crossDome(-.90, 1.60, 1.50, 1.50, 1.80, [.82, .52, .55, .99]), mat = FLY(st.sheer, .5), hoop = arch(-.92, 1.50, 1.62, 2.3, -.36);
@@ -352,7 +352,7 @@
     const w2 = m.turn ? ([x, z]) => [z, -x] : (p) => p;
     if (m.turn) for (const k of Object.values(T)) turnMesh(k);
     return {
-      id, planes, sd, toModel, name: m.name, basis: m.basis, dome: !!m.dome, dark: !!st?.dark, turn: !!m.turn, set: m.set, parts: T, dropped, w2, yaw: m.turn ? -Math.PI / 2 : 0,
+      id, planes, sd, toModel, name: m.name, basis: m.basis, dome: !!m.dome, dark: !!st?.dark, turn: !!m.turn, set: m.set, porch: m.porch, parts: T, dropped, w2, yaw: m.turn ? -Math.PI / 2 : 0,
       foot: foot.map(w2), door: { ...m.door, at: w2(m.door.at), n: w2(m.door.n) }, room: { ...room, quad: [[room.x0 + .04, room.w0], [room.x1, room.w1], [room.x1, -room.w1], [room.x0 + .04, -room.w0]].map(w2), half: (x) => room.w0 + (room.w1 - room.w0) * clamp((x - room.x0) / (room.x1 - room.x0)) }
     };
   };
