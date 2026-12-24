@@ -202,8 +202,8 @@
     // フック、頂点の吊りベルト、足元の輪
     const hook = (p, q, w = .016) => { const d = norm(sub(q, p)); poles.tube([sub(p, mul(d, .013)), add(q, mul(d, .004))], w, C.black, HARD, 6); };
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      for (const t of [.27, .52, .80]) hook(aPole(sx, sz, t), legFab(sx, sz, t));
-      for (const a of [.10, .215, .315]) hook(cPole(sx, sz > 0 ? a : 1 - a), cFab(sx, sz > 0 ? a : 1 - a));
+      for (const t of [.22, .42, .74]) hook(aPole(sx, sz, t), legFab(sx, sz, t));
+      for (const a of [.09, .195, .30]) hook(cPole(sx, sz > 0 ? a : 1 - a), cFab(sx, sz > 0 ? a : 1 - a));
       const f = [sx * S.footX, .02, sz * S.footZ];
       poles.tube([add(f, [0, .03, 0]), add(f, [sx * .01, .0, sz * .13])], .009, C.black, HARD, 6);
       const e = [sx * S.endX, .03, sz * S.endZ];
@@ -216,9 +216,9 @@
     // 張り綱
     const cord = (a, b) => { cords.tube(range(10, (t) => { const p = mix(a, b, t); p[1] -= Math.sin(Math.PI * t) * .02; return p; }), .0028, C.cord, HARD, 5); cords.tube([mix(a, b, .28), mix(a, b, .31)], .008, C.black, HARD, 6); cords.tube([add(b, [0, .05, 0]), add(b, [0, -.05, 0])], .005, C.peg, HARD, 6); };
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      const peg = [sx * .97, .02, sz * 3.0], a = .20;
-      cord(cPole(sx, sz > 0 ? a : 1 - a), peg); cord(aPole(sx, sz, .5), peg);
-      cord(cPole(sx, sz > 0 ? .345 : .655), [sx * 3.45, .02, sz * 2.7]);
+      const peg = [sx * .97, .02, sz * 3.0], a = .182;
+      cord(cPole(sx, sz > 0 ? a : 1 - a), peg); cord(aPole(sx, sz, .405), peg);
+      cord(cPole(sx, sz > 0 ? .345 : .655), [sx * 3.9, .02, sz * 2.45]);
     }
 
     // 寝室（右側に吊り下げ）
@@ -227,11 +227,12 @@
       const s = Math.abs(z01), topY = 1.80 - .34 * Math.pow(s, 1.6), zt = .84 * z01, zb = F0 * z01;
       return [X0 + .12 * h, .02 + (topY - .02) * h, zb + (zt - zb) * h];
     };
-    // 入口は幅の広いアーチ形に開いている
-    const doorH = (z01) => { const q = Math.abs(z01) / .80; return q >= 1 ? 0 : .86 * Math.pow(1 - Math.pow(q, 2.6), 1 / 2.2); };
-    const zz = [...range(4, (t) => -1 + .2 * t), ...range(48, (t) => -.7999 * Math.cos(Math.PI * t)), ...range(4, (t) => .8 + .2 * t)];
-    inner.grid(zz.map((z) => { const h = Math.max(doorH(z), .0); return range(10, (t) => front(z, h + (1 - h) * t)); }), C.inner, IN, mid);
-    inner.tube(zz.filter((z) => Math.abs(z) < .8).map((z) => front(z, doorH(z))), .008, C.black, HARD, 6);
+    // 角の丸いドアを開けた状態。ドアの輪郭から壁の端までを面にする
+    const zz = range(48, (t) => -1 + 2 * t), RING = 96;
+    const hole = (t) => { const c = Math.cos(t * 2 * Math.PI), k = Math.sin(t * 2 * Math.PI), h = .47 + .385 * Math.sign(k) * Math.sqrt(Math.abs(k)); return [(.60 - .05 * h) * Math.sign(c) * Math.sqrt(Math.abs(c)), h]; };
+    const rim = (t) => { const c = Math.cos(t * 2 * Math.PI), k = Math.sin(t * 2 * Math.PI), q = 1 / Math.max(Math.abs(c), Math.abs(k)); return [c * q, .5 + .5 * k * q]; };
+    inner.grid(range(RING, (t) => range(8, (w) => { const p = hole(t), q = rim(t); return front(p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w); })), C.inner, IN, mid);
+    inner.tube(range(RING, (t) => front(...hole(t))), .008, C.black, HARD, 6);
     inner.grid(zz.map((z) => [add(front(z, 0), [-.006, 0, 0]), add(front(z, .05), [-.006, 0, 0])]), C.floor, [0, .1, .62, 2], mid);
     const roofBack = (z01) => [1.90, 1.55 - .09 * z01 * z01, .72 * z01];
     inner.grid(range(24, (t) => { const z = -1 + 2 * t; return range(10, (w) => { const q = mix(front(z, 1), roofBack(z), w); q[1] -= Math.sin(Math.PI * w) * .03; return q; }); }), C.inner, IN, mid);
