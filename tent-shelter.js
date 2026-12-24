@@ -119,7 +119,8 @@
   const legLine = (sx, sz) => range(60, (t) => legFab(sx, sz, t));
   const atHeight = (line, y) => { for (let i = 1; i < line.length; i++) if (line[i][1] >= y) return mix(line[i - 1], line[i], (y - line[i - 1][1]) / (line[i][1] - line[i - 1][1])); return line[line.length - 1]; };
 
-  const build = () => {
+  // opts：ドームMのように、同じ骨組みで寝室・すそ・入口だけ違うときに使う
+  const build = (opts = {}) => {
     const fly = new Mesh(), poles = new Mesh(), inner = new Mesh(), net = new Mesh(), closed = new Mesh(), open = new Mesh(), cords = new Mesh();
 
     // 屋根：A型＋上の棒 から C型 まで
@@ -135,9 +136,12 @@
       const zs = S.cSleeve, a0 = Math.acos(Math.pow(zs / S.footZ, 1 / .94)) / Math.PI;
       const K = (z) => [sx * S.endX, .012, z];
       const top = range(24, (t) => cFab(sx, a0 + (1 - 2 * a0) * t));
-      fly.grid(top.map((p, i) => range(16, (w) => {
+      (opts.endDoor === sx ? closed : fly).grid(top.map((p, i) => range(16, (w) => {
         const q = mix(p, K(S.endZ * (1 - 2 * i / 24)), w); q[1] -= Math.sin(Math.PI * w) * .045; return q;
       })), C.door, FLY(.38, .8));
+      if (opts.endDoor === sx) {
+        open.tube(top.map((p) => add(p, [sx * .05, -.05, 0])), (t) => .046 + .005 * Math.sin(t * 23), C.roll, CLOTH, 12);
+      }
       // 端のドアの両脇の面
       for (const sz of [-1, 1]) {
         const edge = resample(range(50, (t) => cFab(sx, sz > 0 ? a0 * t : 1 - a0 * t)), 30), D = edge[30];
@@ -166,8 +170,8 @@
       for (const e of [0, 1]) fly.tube(range(20, (t) => row(.012 + (v - .012) * t, .13)[e]), .009, C.skirt, CLOTH, 6);
       fly.tube(range(8, (b) => mix(...row(v, .02), b)), .010, C.skirt, CLOTH, 6);
       // ドア：手前は開閉できる。奥は閉じたまま
-      (sz > 0 ? closed : fly).grid(range(18, (t) => { const y = .012 + (v - .012) * t, [l, r] = row(y, .13); return range(18, (b) => add(mix(l, r, b), [0, 0, -sz * .03 * Math.sin(Math.PI * b) * Math.sin(Math.PI * t)])); }), C.door, FLY(.38, .8));
-      if (sz > 0) {
+      (sz > 0 && !opts.endDoor ? closed : fly).grid(range(18, (t) => { const y = .012 + (v - .012) * t, [l, r] = row(y, .13); return range(18, (b) => add(mix(l, r, b), [0, 0, -sz * .03 * Math.sin(Math.PI * b) * Math.sin(Math.PI * t)])); }), C.door, FLY(.38, .8));
+      if (sz > 0 && !opts.endDoor) {
         const [l, r] = row(v - .055, .13);
         open.tube(range(24, (b) => add(mix(l, r, b), [0, -.012 * Math.sin(Math.PI * b), -.02])), (t) => .046 + .005 * Math.sin(t * 23), C.roll, CLOTH, 12);
         for (const b of [.25, .75]) open.tube(range(12, (t) => { const c = add(mix(l, r, b), [0, -.01, -.02]); return add(c, [0, Math.cos(t * 6.283) * .054, Math.sin(t * 6.283) * .054]); }), .005, C.black, HARD, 5);
@@ -176,7 +180,7 @@
 
     // すその布
     const foot = [[S.endX, S.endZ], [S.footX, S.footZ], [-S.footX, S.footZ], [-S.endX, S.endZ], [-S.endX, -S.endZ], [-S.footX, -S.footZ], [S.footX, -S.footZ], [S.endX, -S.endZ]];
-    foot.forEach((p, i) => {
+    if (opts.skirt !== false) foot.forEach((p, i) => {
       const q = foot[(i + 1) % 8], d = norm([q[0] - p[0], 0, q[1] - p[1]]); let n = [d[2], 0, -d[0]];
       if (n[0] * (p[0] + q[0]) + n[2] * (p[1] + q[1]) < 0) n = mul(n, -1);
       const steps = 24;
@@ -222,6 +226,7 @@
     }
 
     // 寝室（右側に吊り下げ）
+    if (opts.inner === false) return { cords, fly, poles, inner, closed, open, net };
     const IN = [.12, .25, .62, 2], X0 = .75, X1 = 2.95, F0 = 1.69, F1 = 1.31, mid = [1.55, .8, 0];
     const front = (z01, h) => { // 正面の壁：下端から上端へ
       const s = Math.abs(z01), topY = 1.80 - .34 * Math.pow(s, 1.6), zt = .84 * z01, zb = F0 * z01;
