@@ -199,6 +199,11 @@
     .visual .photo { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
     .visual figcaption { font-size: .8125rem; color: var(--text-sub); margin-top: 8px; line-height: 1.7; }
     /* 商品内の区切り：背景は白のまま、見出しの線と余白で示す */
+    .walk { display: grid; gap: 14px; margin-top: 28px; text-decoration: none; }
+    .walk img { width: 100%; height: auto; border-radius: 8px; }
+    .walk-text b { display: block; font-size: 1.125rem; line-height: 1.5; }
+    .walk + .part { margin-top: 32px; }
+    @media (min-width: 768px) { .walk { grid-template-columns: 1fr auto; align-items: center; } .walk img { grid-column: 1 / -1; } .walk .btn { min-width: 180px; } }
     .part { padding: 28px 16px 32px; margin: 0 -16px; }
     .visual + .part, .bestfor + .part { margin-top: 32px; }
     .tent h4 { font-size: 1.1875rem; font-weight: 800; line-height: 1.5; margin: 0 0 18px; padding: 0 0 10px 14px; border-bottom: 1px solid #cfcac0; position: relative; }
@@ -761,6 +766,7 @@
     /* =========================================================
        商品データ
        ・about … どんなテントか、why / features … 評価が高い理由とその中身、sources … 参考にしたページ [名前, URL]
+       ・walk / walkImage … 3Dで中を歩けるページと、その入口の画像（あるテントだけ）
        ・outer … 設営サイズ [長さ, 幅, 高さ] cm、inner … 寝室 [幅, 奥行, 高さ] cm。不明なら null
        ・front … 寝室の前が狭いテントで、図の「リビング」を「前室」と書きたいとき
        ・affiliate … 楽天アフィリエイトなどで発行した「画像リンクのHTML」をそのまま貼る欄。
@@ -778,6 +784,8 @@
     const TENTS = [
       {
         id: "landnest-shelter",
+        walk: "tent-walk.html",
+        walkImage: "image/tent-guide/landnest-walk.jpg",
         name: "ランドネストシェルター",
         maker: "スノーピーク",
         type: "2ルーム",
@@ -1536,6 +1544,11 @@
         <p class="tagline">${t.tagline}</p>
         <p class="bestfor"><b>向いている人</b>${t.bestFor}</p>
         ${photo || planFig}
+        ${t.walk ? `<a class="walk" href="${t.walk}">
+          <img src="${t.walkImage}" alt="林間サイトに張った${t.name}の3D画面" width="1200" height="675" loading="lazy" />
+          <span class="walk-text"><b>林間サイトで、中を歩いてみる</b>テーブルや寝袋を置いた広さを、3Dで確かめられます。</span>
+          <span class="btn main">3Dで歩く</span>
+        </a>` : ""}
         <section class="part"><h4>評価が高い理由</h4>
         <p>${mk(t.about)}${mk(t.why)}</p>
         <dl class="feat">${t.features.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
