@@ -1,10 +1,10 @@
-/* 10張りのテントの形。tent-shelter.js のあとに読み込む。
+/* テント10選のテントの形（アポロンは資料がないため保留）。tent-shelter.js のあとに読み込む。
    単位は m。どのテントも、まず「長さ方向が x、寝室が +x 側」で組み立てる。
    前（-x側）が入口のテントは、最後に90度回して、入口を焚き火の側へ向ける。
    basis … 何をもとに形を作ったか（ページの設定欄に出る） */
 (() => {
   "use strict";
-  const { build: buildShelter, Mesh, HARD, CLOTH, range, v: { add, sub, mul, norm, mix, clamp, len } } = window.CampTent;
+  const { build: buildShelter, Mesh, HARD, CLOTH, range, v: { add, mul, norm, mix, clamp, smooth } } = window.CampTent;
   const BLACK = [.06, .06, .06], SILVER = [.80, .81, .82], POLE = [0, 0, 1, 4], NET = [0, 0, 1, 3], CORD = [.85, .82, .74];
   const FLY = (sheer, wrinkle = .7) => [sheer, wrinkle, 1, 0];
 
@@ -49,14 +49,15 @@
     for (const [a, b] of [[0, va], [1 - va, 1]]) patch(T.fly, S, [a, b], [0, 1], 16, 14, st.wall, FLY(st.sheer, .9));
     const D = (t, w) => S(va + (1 - 2 * va) * t, w), full = [0, 1, 0, 1];
     if (o.door) {
-      patch(T.closed, D, [0, 1], [0, 1], 24, 16, st.wall, FLY(st.sheer, .8));
+      if (o.doorNet) { const H = [.12, .88, .06, .50]; around(T.closed, D, H, st.wall, FLY(st.sheer, .6), 10); patch(T.closed, D, [H[0], H[1]], [H[2], H[3]], 12, 10, BLACK, NET); }
+      else patch(T.closed, D, [0, 1], [0, 1], 24, 16, st.wall, FLY(st.sheer, .8));
       if (o.canopy) { // ドアの布を、ポール2本で跳ね上げる
         const hw = Math.abs(D(0, 0)[2]), y0 = D(0, 0)[1], y1 = o.canopy[1], x1 = arc(.5)[0] + s * o.canopy[0];
         T.open.grid(range(20, (t) => range(12, (w) => { const p = D(t, 0), q = [x1, y1, hw * 1.05 * (1 - 2 * t)], m = mix(p, q, w); m[1] -= Math.sin(Math.PI * w) * .05 + w * Math.sin(Math.PI * t) * .05; return m; })), st.wall, FLY(st.sheer, .4), [x1 - s, -2, 0]);
         for (const z of [-1, 1]) { const top = [x1, y1 + .02, z * hw * 1.05]; T.open.tube([[x1, 0, z * hw * 1.05], top], .010, st.canopyPole || BLACK, POLE); guy(T, top, [x1 + s * .9, .02, z * (hw * 1.05 + .55)], st.cord); }
       } else roll(T.open, range(24, (t) => add(D(t, 0), [s * .05, -.05, 0])), st.wall);
     } else if (o.net) {
-      const H = [.05, .95, .10, .86]; around(T.fly, D, H, st.wall, FLY(st.sheer, .6), 8); patch(T.net, D, [H[0], H[1]], [H[2], H[3]], 16, 16, BLACK, NET); edge(T.fly, D, H, st.trim, .009, true);
+      const H = o.net === true ? [.05, .95, .10, .86] : o.net; around(T.fly, D, H, st.wall, FLY(st.sheer, .6), 8); patch(T.net, D, [H[0], H[1]], [H[2], H[3]], 16, 16, BLACK, NET); edge(T.fly, D, H, st.trim, .009, true);
     } else patch(T.fly, D, [0, 1], [0, 1], 24, 16, st.wall, FLY(st.sheer, .8));
     for (const t of [0, 1]) T.fly.tube(range(20, (w) => add(D(t, w), [s * .004, .004, 0])), .011, st.trim, CLOTH, 6);
   };
@@ -78,23 +79,31 @@
     T.inner.grid([[[r.x0, .025, -r.w0], [r.x0, .025, r.w0]], [[r.x1, .025, -r.w1], [r.x1, .025, r.w1]]], floor, [0, .3, .45, 2], [mid[0], -2, 0]);
   };
 
+  // 2本のアーチの間に張る布。near/far … 側面をどうするか（door=開けられる入口、net=全面の網、win=窓、null=布）
+  const bay = (T, c1, c2, span, o, near, far, st) => {
+    const S = (t, v) => { const q = mix(c1(v), c2(v), t), s = Math.sin(Math.PI * t) * span * (o.sag ?? .035); q[1] = Math.max(.012, q[1] - s * Math.sin(Math.PI * v)); q[2] -= Math.sign(q[2]) * s * .6 * Math.sin(Math.PI * Math.min(1, 2 * Math.min(v, 1 - v))); return q; };
+    const vTop = atY(c1, o.eave ?? 1.62), m = .06 / span + .03;
+    // 屋根と、両側の壁
+    patch(T.fly, S, [0, 1], [vTop, 1 - vTop], 14, 34, st.roof, FLY(st.sheerRoof ?? st.sheer * .5, .45));
+    for (const far_ of [0, 1]) {
+      const kind = far_ ? far : near, W = (t, w) => S(t, far_ ? 1 - w * vTop : w * vTop), H = kind === "win" ? [m + .06, .94 - m, .36, .88] : [m, 1 - m, kind === "door" ? 0 : .12, .93];
+      if (!kind) { patch(T.fly, W, [0, 1], [0, 1], 16, 20, st.wall, FLY(st.sheer, .9)); continue; }
+      around(T.fly, W, H, st.wall, FLY(st.sheer, .6), 8); edge(T.fly, W, H, st.trim, .009, kind !== "door");
+      if (kind !== "door") patch(T.net, W, [H[0], H[1]], [H[2], H[3]], 12, 16, BLACK, NET);
+      else { patch(T.closed, W, [H[0], H[1]], [H[2], H[3]], 16, 18, st.wall, FLY(st.sheer, .8)); roll(T.open, range(24, (t) => add(W(H[0] + (H[1] - H[0]) * t, H[3]), [0, -.05, .03])), st.wall); }
+    }
+  };
+  // 頂点のあるポールを、布から少し浮かせて留める
+  const hooked = (T, c, col, ts, from = 0, to = 1) => {
+    const out = (v, d) => { const q = c(v), n = norm([0, q[1] * .8, q[2]]); return add(q, mul(n, d)); };
+    T.poles.tube(range(70, (t) => out(from + (to - from) * t, .03)), .0095, col, POLE);
+    for (const v of ts) T.poles.tube([out(v, -.004), out(v, .040)], .014, BLACK, HARD, 6);
+  };
+
   // ---------- トンネル型 ----------
   const tunnel = (p) => {
     const T = newTent(), st = p.style, A = p.arches.map((a) => arch(a.x, a.w, a.h, a.n ?? p.n, a.lean ?? 0));
-    for (let i = 0; i < A.length - 1; i++) {
-      const span = Math.abs(p.arches[i + 1].x - p.arches[i].x);
-      const S = (t, v) => { const q = mix(A[i](v), A[i + 1](v), t), s = Math.sin(Math.PI * t) * span * (p.sag ?? .035); q[1] = Math.max(.012, q[1] - s * Math.sin(Math.PI * v)); q[2] -= Math.sign(q[2]) * s * .6 * Math.sin(Math.PI * Math.min(1, 2 * Math.min(v, 1 - v))); return q; };
-      const vTop = atY(A[i], p.eave ?? 1.62), m = .06 / span + .03;
-      // 屋根と、両側の壁（入口・網・ふつうの布）
-      patch(T.fly, S, [0, 1], [vTop, 1 - vTop], 14, 34, st.roof, FLY(st.sheerRoof ?? st.sheer * .5, .45));
-      for (const far of [0, 1]) {
-        const kind = (far ? p.far : p.near)[i], W = (t, w) => S(t, far ? 1 - w * vTop : w * vTop), H = [m, 1 - m, kind === "door" ? 0 : .12, .93];
-        if (!kind) { patch(T.fly, W, [0, 1], [0, 1], 16, 20, st.wall, FLY(st.sheer, .9)); continue; }
-        around(T.fly, W, H, st.wall, FLY(st.sheer, .6), 8); edge(T.fly, W, H, st.trim, .009, kind !== "door");
-        if (kind === "net") patch(T.net, W, [H[0], H[1]], [H[2], H[3]], 12, 16, BLACK, NET);
-        else { patch(T.closed, W, [H[0], H[1]], [H[2], H[3]], 16, 18, st.wall, FLY(st.sheer, .8)); roll(T.open, range(24, (t) => add(W(H[0] + (H[1] - H[0]) * t, H[3]), [0, -.05, .03])), st.wall); }
-      }
-    }
+    for (let i = 0; i < A.length - 1; i++) bay(T, A[i], A[i + 1], Math.abs(p.arches[i + 1].x - p.arches[i].x), p, p.near[i], p.far[i], st);
     const [a0, a1] = [A[0], A[A.length - 1]];
     arcEnd(T, a0, p.front[0], p.front[1], p.front[2] ?? .24, st, p.frontOpt); arcEnd(T, a1, p.back[0], p.back[1], p.back[2] ?? .24, st, p.backOpt);
     // ポール
@@ -124,9 +133,9 @@
   // ---------- 交差ポールのドーム ----------
   // 四隅から頂点へ上がるポール。壁は、となり合う2本の間に張る
   // 足元からほぼまっすぐ立ち上がり、肩で折れて頂点へ向かう曲線（タフスクリーンの写真に合わせた）
-  const crossDome = (x0, x1, w0, w1, h) => {
+  const crossDome = (x0, x1, w0, w1, h, [k1, y1, k2, y2] = [.87, .62, .72, .94]) => {
     const cx = (x0 + x1) / 2;
-    const leg = (sx, sz) => (t) => { const u = 1 - t, k = u * u * u + 3 * u * u * t * .87 + 3 * u * t * t * .72, y = 3 * u * u * t * .62 + 3 * u * t * t * .94 + t * t * t; return [cx + ((sx < 0 ? x0 : x1) - cx) * k, h * y, sz * (sx < 0 ? w0 : w1) * k]; };
+    const leg = (sx, sz) => (t) => { const u = 1 - t, k = u * u * u + 3 * u * u * t * k1 + 3 * u * t * t * k2, y = 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t; return [cx + ((sx < 0 ? x0 : x1) - cx) * k, h * y, sz * (sx < 0 ? w0 : w1) * k]; };
     return { leg, cx, h };
   };
   const face = (a, b, sag = .05, dir = [0, 0, 1]) => ruled(a, b, (t, w) => { const s = -sag * Math.sin(Math.PI * w) * Math.sin(Math.PI * Math.min(1, t * 1.2)); return [dir[0] * s, dir[1] * s, dir[2] * s]; });
@@ -160,7 +169,7 @@
   const turnMesh = (m) => { const v = m.v; for (let i = 0; i < v.length; i += 15) for (const k of [0, 3]) { const x = v[i + k], z = v[i + k + 2]; v[i + k] = z; v[i + k + 2] = -x; } };
   const recolor = (m, map) => { const v = m.v; for (let i = 0; i < v.length; i += 15) for (const [a, b] of map) if (Math.abs(v[i + 8] - a[0]) + Math.abs(v[i + 9] - a[1]) + Math.abs(v[i + 10] - a[2]) < .004) { v[i + 8] = b[0]; v[i + 9] = b[1]; v[i + 10] = b[2]; break; } };
 
-  // ---------- 10張り ----------
+  // ---------- 9張り ----------
   const sand = { roof: [.60, .51, .37], wall: [.63, .54, .40], trim: [.42, .35, .25], skirt: [.40, .34, .25], pole: BLACK, inner: [.70, .65, .55], sheer: .28 };
   const MODELS = {
     "landnest-shelter": {
@@ -203,32 +212,56 @@
       set: { table: [-1.35, -.30], shelf: [-1.0, -1.38], cooler: [-2.35, -1.05], lamp: [-1.3, 1.52, -.2] }
     },
     "landnest-dome": {
-      name: "ランドネストドームM", basis: "骨組みが同じ系列のランドネストシェルターの図を、ドームMの寸法に合わせて作りました。写真や図での確認はまだです。", turn: true, dome: true,
-      make: () => { const T = buildShelter({ endDoor: -1, skirt: false, inner: false }), k = [450 / 620, 170 / 210, 280 / 360]; for (const m of Object.values(T)) scaleMesh(m, k); return { T, st: { inner: [.66, .60, .51], sheer: .3 }, foot: [[-3.1, 1.4], [-1.22, 1.8], [1.22, 1.8], [3.1, 1.4], [3.1, -1.4], [1.22, -1.8], [-1.22, -1.8], [-3.1, -1.4]].map(([x, z]) => [x * k[0], z * k[2]]) }; },
-      door: { at: [-2.25, 0], n: [-1, 0], half: 1.02, top: .55, h: 1.38, in: .9 }, room: { x0: -.62, x1: 2.03, w0: 1.325, w1: 1.08, h: 1.56, back: [.62, 1.20], top: .55, corner: .74, crown: .07, lean: .22, gap: .60 }
+      name: "ランドネストドームM", basis: "取扱説明書の、上と横から見た図と寸法をもとに作りました。色は推測です。", turn: true, dome: true,
+      make: () => {
+        const T = newTent(), st = { roof: [.36, .315, .265], wall: [.43, .38, .325], trim: [.17, .15, .135], skirt: [.17, .15, .135], pole: SILVER, inner: [.66, .60, .51], sheer: .28 };
+        // 中央の骨組み：逆Y字。頂点のアーチが、左右の節（高さ0.99m）で2本の足に分かれる
+        const node = (s) => [0, .99, s * 1.02], leg = (sx, s) => bend([sx * .70, .012, s * 1.40], node(s), [sx * .015, .02, s * .03]);
+        const M = (sx) => (v) => v < .3 ? leg(sx, 1)(v / .3) : v > .7 ? leg(sx, -1)((1 - v) / .3) : (() => { const a = (v - .3) / .4 * Math.PI, c = Math.cos(a); return [0, .99 + .71 * Math.pow(Math.max(0, Math.sin(a)), .86), 1.02 * Math.sign(c) * Math.pow(Math.abs(c), .86)]; })();
+        const C = (sx) => arch(sx * .70, 1.40, 1.46, 2.1, sx * .67);
+        for (const sx of [-1, 1]) {
+          patch(T.fly, ruled(M(sx), C(sx), (v, w) => { const k = Math.sin(Math.PI * w) * Math.sin(Math.PI * v); return [0, -.05 * k, -Math.sign(.5 - v) * .03 * k]; }), [0, 1], [0, 1], 80, 16, st.roof, FLY(.12, .5));
+          hooked(T, C(sx), SILVER, [.07, .15, .23, .77, .85, .93]); T.fly.tube(range(40, (t) => add(C(sx)(.28 + .44 * t), [sx * .01, .022, 0])), .030, st.trim, CLOTH, 8);
+          for (const s of [-1, 1]) { T.poles.tube(range(20, (t) => add(leg(sx, s)(t), [0, .01, s * .025])), .0095, SILVER, POLE); guy(T, C(sx)(s > 0 ? .20 : .80), [sx * 2.0, .02, s * 2.15]); }
+        }
+        // 側面の三角窓
+        for (const s of [-1, 1]) {
+          const S = ruled(leg(-1, s), leg(1, s)), H = [.24, .86, .12, .88]; around(T.fly, S, H, st.wall, FLY(st.sheer, .4), 10); patch(T.net, S, [H[0], H[1]], [H[2], H[3]], 10, 10, BLACK, NET); edge(T.fly, S, H, st.trim, .008, true);
+          T.poles.tube([add(node(s), [0, -.03, s * .03]), add(node(s), [0, .04, s * .025])], .017, BLACK, HARD, 8); guy(T, node(s), [0, .02, s * 2.25]);
+        }
+        hooked(T, M(1), SILVER, [.33, .67], .3, .7); T.fly.tube(range(40, (t) => add(M(1)(.36 + .28 * t), [0, .025, 0])), .034, st.trim, CLOTH, 8);
+        arcEnd(T, C(-1), -2.25, 1.12, .37, st, { door: true }); arcEnd(T, C(1), 2.25, 1.12, .37, st);
+        return { T, st, foot: [[-2.25, 1.12], [-.70, 1.40], [.70, 1.40], [2.25, 1.12], [2.25, -1.12], [.70, -1.40], [-.70, -1.40], [-2.25, -1.12]] };
+      },
+      door: { at: [-2.25, 0], n: [-1, 0], half: 1.0, top: .55, h: 1.40, in: .9 }, room: { x0: -.62, x1: 2.03, w0: 1.325, w1: 1.0, h: 1.58, lean: .55, back: [.70, 1.31], top: .52, corner: .78, gap: .60 }
     },
     toughdome: {
-      name: "タフドームエアー/3025+", basis: "寸法と、公式の仕様（交差する2本の主ポール、前ポール、前後の土間）をもとに作りました。写真での確認はまだです。", turn: true, dome: true,
+      name: "タフドームエアー/3025+", basis: "ひとつ前の型（タフドーム/3025+）の取扱説明書の図と写真に、エアーの寸法を合わせて作りました。前の布は巻き上げた状態です。", turn: true, dome: true,
       make: () => {
-        const T = newTent(), st = { roof: [.69, .74, .80], wall: [.66, .71, .77], trim: [.72, .13, .13], pole: SILVER, inner: [.13, .13, .14], floor: [.10, .10, .11], sheer: .05, dark: true, cord: [.9, .9, .9] };
-        const D = crossDome(-.70, 2.02, 1.50, 1.50, 1.80), mat = FLY(st.sheer, .5);
-        for (const s of [1, -1]) patch(T.fly, face(D.leg(-1, s), D.leg(1, s), .04, [0, 0, s]), [0, 1], [0, 1], 26, 20, st.wall, mat);
-        const inFront = over((s) => D.leg(-1, s)), hoop = arch(-1.22, 1.40, 1.60, 2.4, -.10);
-        patch(T.fly, ruled(inFront, hoop, (v, w) => [0, -.05 * Math.sin(Math.PI * w) * Math.sin(Math.PI * v), 0]), [0, 1], [0, 1], 50, 12, st.roof, mat);
-        T.poles.tube(range(60, (v) => add(hoop(v), [-.01, .02, 0])), .0075, SILVER, POLE);
-        arcEnd(T, hoop, -2.25, 1.05, .235, { ...st, canopyPole: BLACK }, { door: true, canopy: [1.75, 1.68] });
-        arcEnd(T, over((s) => D.leg(1, s)), 2.25, 1.15, .16, st, { sag: -.10 });
-        domePoles(T, D, SILVER); for (const s of [-1, 1]) { guy(T, D.leg(-1, s)(.36), [-.95, .02, s * 2.5], st.cord); guy(T, D.leg(1, s)(.36), [2.75, .02, s * 2.2], st.cord); }
-        return { T, st, foot: [[-2.25, 1.05], [-1.22, 1.40], [-.70, 1.50], [2.02, 1.50], [2.25, 1.15], [2.25, -1.15], [2.02, -1.50], [-.70, -1.50], [-1.22, -1.40], [-2.25, -1.05]] };
+        const T = newTent(), st = { roof: [.69, .74, .80], wall: [.66, .71, .77], trim: [.40, .43, .47], pole: SILVER, inner: [.13, .13, .14], floor: [.10, .10, .11], sheer: .05, dark: true, cord: [.80, .74, .58] };
+        const D = crossDome(-.90, 1.60, 1.50, 1.50, 1.80, [.82, .52, .55, .99]), mat = FLY(st.sheer, .5), hoop = arch(-.92, 1.50, 1.62, 2.3, -.36);
+        for (const s of [1, -1]) {
+          const S = face(D.leg(-1, s), D.leg(1, s), .04, [0, 0, s]); patch(T.fly, S, [0, 1], [0, 1], 26, 20, st.wall, mat);
+          // 屋根の換気口：網と、つっぱった覆い
+          const V = (t, w) => add(S(.66 + .10 * t, .34 + .32 * w), [0, .012, s * .012]); patch(T.net, V, [0, 1], [0, 1], 4, 8, BLACK, NET); edge(T.fly, V, [0, 1, 0, 1], st.trim, .007, true);
+          T.fly.grid(range(8, (w) => [V(1, w), add(V(.25, w), [0, .07 * Math.sin(Math.PI * w), s * .12 * Math.sin(Math.PI * w)])]), st.roof, mat);
+          guy(T, S(.42, .5), [.35, .02, s * 2.5], st.cord); guy(T, D.leg(-1, s)(.40), [-1.6, .02, s * 2.35], st.cord); guy(T, D.leg(1, s)(.40), [2.35, .02, s * 2.2], st.cord);
+        }
+        patch(T.fly, ruled(over((s) => D.leg(-1, s)), hoop, (v, w) => [0, -.04 * Math.sin(Math.PI * w) * Math.sin(Math.PI * v), 0]), [0, 1], [0, 1], 50, 12, st.roof, mat);
+        T.poles.tube(range(60, (v) => { const q = hoop(v); return [q[0] + .03, q[1] * .97, q[2] * .97]; }), .0075, BLACK, POLE);
+        arcEnd(T, hoop, -2.25, 1.28, .33, st, { door: true });
+        // 後ろは、1点のペグに向かってすぼまる
+        arcEnd(T, over((s) => D.leg(1, s)), 2.25, .06, .30, st, { sag: .02 });
+        return { T, st, foot: [[-2.25, 1.28], [-.90, 1.50], [1.60, 1.50], [2.25, .06], [2.25, -.06], [1.60, -1.50], [-.90, -1.50], [-2.25, -1.28]] };
       },
-      door: { at: [-2.25, 0], n: [-1, 0], half: .95, top: .80, h: 1.40, in: .85 }, room: { x0: -.58, x1: 1.92, w0: 1.44, w1: 1.44, h: 1.30, back: [.40, 1.12], top: .66, crown: .50, lean: .25, gap: .68 }
+      door: { at: [-2.25, 0], n: [-1, 0], half: 1.15, top: .62, h: 1.55, in: .9 }, room: { x0: -.84, x1: 1.56, w0: 1.44, w1: 1.44, h: 1.20, back: [.50, 1.08], top: .54, crown: .52, lean: .42, gap: .68 }
     },
     kamaboko: {
-      name: "カマボコテント3M", basis: "同じシリーズの商品写真と、3Mの寸法・ポールの本数をもとに作りました。側面の入口の位置は推測です。",
+      name: "カマボコテント3M", basis: "取扱説明書の図と、寸法をもとに作りました。夏向きに、前とリビングの横を網にした状態です。",
       make: () => { const st = { roof: [.55, .46, .38], wall: [.56, .47, .39], trim: [.34, .28, .23], skirt: [.50, .42, .35], pole: BLACK, inner: [.62, .56, .48], sheer: .22, cord: [.9, .88, .82] }, a = (x, lean = 0) => ({ x, w: 1.5, h: 1.93, lean });
-        return { ...tunnel({ n: 2.15, sag: .03, eave: 1.52, style: st, arches: [a(-2.10, -.08), a(-.72), a(.72), a(2.10, .08)], near: [null, "door", null], far: [null, "net", null], front: [-3.2, 1.18, .25], back: [3.2, 1.18, .25], frontOpt: { net: true } }), st }; },
-      door: { at: [0, 1.5], n: [0, 1], half: .62, top: .58, h: 1.40, in: .14 }, room: { x0: .78, x1: 2.98, w0: 1.38, w1: 1.24, h: 1.68, back: [.62, 1.35], top: .62, corner: .80, gap: .72 },
-      set: { table: [-1.45, -.10], shelf: [-.05, -1.10], cooler: [-2.45, -.85], lamp: [-1.4, 1.48, 0], chairX: .74 }
+        return { ...tunnel({ n: 2.15, sag: .03, eave: 1.52, style: st, arches: [a(-2.24, -.05), a(-.75), a(.75), a(2.24, .05)], near: ["net", "door", null], far: ["net", "net", null], front: [-3.2, 1.0, .30], back: [3.2, 1.0, .30], frontOpt: { net: [.17, .83, .08, .88] } }), st }; },
+      door: { at: [0, 1.5], n: [0, 1], half: .65, top: .61, h: 1.40, in: .14 }, room: { x0: .78, x1: 2.98, w0: 1.38, w1: 1.10, h: 1.68, back: [.62, 1.35], top: .62, corner: .80, gap: .72 },
+      set: { table: [-1.50, -.10], shelf: [-.05, -1.10], cooler: [-2.48, -.80], lamp: [-1.4, 1.48, 0], chairX: .74 }
     },
     moonlight: {
       name: "ムーンライトキャビン4", basis: "商品写真と寸法をもとに作りました。",
@@ -261,25 +294,49 @@
       set: { table: [-1.30, -.32], shelf: [-.85, -1.02], cooler: [-2.05, -.92], lamp: [-1.25, 1.62, -.1], chairX: .70, two: true }
     },
     landlock: {
-      name: "ランドロック", basis: "寸法と、公式のポール構成（A型2本、C型2本、中央1本、上の棒1本）をもとに作りました。写真や図での確認はまだです。寝室の寸法は公表値がなく、マット4枚分として作っています。",
-      make: () => { const st = { roof: [.68, .61, .49], wall: [.62, .55, .44], trim: [.30, .24, .19], skirt: [.30, .25, .20], pole: SILVER, inner: [.70, .64, .54], sheer: .24 };
-        return { ...tunnel({ n: 2.35, sag: .035, eave: 1.60, style: st, arches: [{ x: -2.05, w: 1.90, h: 1.80, lean: -.18, sleeve: false }, { x: -1.02, w: 2.0, h: 1.99, sleeve: false, n: 2.15 }, { x: 0, w: 2.025, h: 2.03, sleeve: false }, { x: 1.02, w: 2.0, h: 1.99, sleeve: false, n: 2.15 }, { x: 2.05, w: 1.90, h: 1.80, lean: .18, sleeve: false }], near: [null, "door", null, null], far: [null, "net", null, null], front: [-3.125, 1.50, .23], back: [3.125, 1.50, .23], frontOpt: { net: true }, ridges: [.5] }), st }; },
-      door: { at: [-.51, 2.01], n: [0, 1], half: .42, top: .40, h: 1.48, in: .14 }, room: { x0: .70, x1: 2.90, w0: 1.62, w1: 1.42, h: 1.88, back: [.55, 1.45], top: .66, gap: .84 },
-      set: { table: [-1.62, -.35], shelf: [-.35, -1.50], cooler: [-1.55, -1.45], lamp: [-1.5, 1.52, -.2] }
-    },
-    apollon: {
-      name: "アポロン", basis: "寸法と、レビュー記事のポール構成（アーチ4本、屋根の縦3本）や色の説明をもとに作りました。写真や図での確認はまだです。",
-      make: () => { const st = { roof: [.70, .62, .49], wall: [.68, .60, .47], trim: [.26, .20, .16], skirt: [.28, .22, .18], pole: SILVER, inner: [.72, .66, .55], sheer: .16 }, b = [.28, .22, .18], a = (x, w, h, lean = 0) => ({ x, w, h, lean, sleeve: b });
-        return { ...tunnel({ n: 2.6, sag: .02, eave: 1.62, style: st, arches: [a(-2.02, 1.52, 1.86, -.12), a(-.68, 1.6, 2.0), a(.68, 1.6, 2.0), a(2.02, 1.42, 1.80, .10)], near: ["net", "door", null], far: ["net", "net", null], front: [-2.925, 1.22, .22], back: [2.925, 1.05, .22], ridges: [.38, .5, .62], roofFly: { over: .22, v: .27, color: [.66, .58, .45] } }), st }; },
-      door: { at: [0, 1.6], n: [0, 1], half: .58, top: .55, h: 1.50, in: .10 }, room: { x0: .72, x1: 2.80, w0: 1.5, w1: .93, h: 1.88, back: [.80, 1.55], top: .74, gap: .78 },
-      set: { table: [-1.42, -.10], shelf: [-.05, -1.22], cooler: [-2.35, -.88], lamp: [-1.4, 1.55, 0], chairX: .74 }
+      name: "ランドロック", basis: "取扱説明書の、上と横から見た図と写真、寸法をもとに作りました。色は推測です。",
+      make: () => {
+        const T = newTent(), st = { roof: [.33, .29, .245], wall: [.40, .355, .305], trim: [.16, .14, .125], skirt: [.16, .14, .125], pole: SILVER, inner: [.68, .62, .53], sheer: .26 }, W = 2.025, n = 2.2;
+        const at = (v) => { const a = Math.PI * v, c = Math.cos(a); return [Math.pow(Math.max(0, Math.sin(a)), 2 / n), W * Math.sign(c) * Math.pow(Math.abs(c), 2 / n)]; };
+        // A型（足は外、頂点は内）とC型（足は内、頂点は外）が、側面で×の字に交差する
+        const Ap = (g) => (v) => { const [s, z] = at(v); return [g * (2.22 - .92 * s), 1.77 * s + .20 * smooth(.62, 1, s), z]; }, Cp = (g) => (v) => { const [s, z] = at(v); return [g * (.88 + 1.04 * s), 1.77 * s, z]; };
+        const swap = (p, q) => (v) => mix(p(v), q(v), smooth(.60, .77, at(v)[0])), O = (g) => swap(Ap(g), Cp(g)), I = (g) => swap(Cp(g), Ap(g)), mid = (v) => { const [s, z] = at(v); return [0, 2.03 * s, z]; }, o = { sag: .03, eave: 1.60 };
+        bay(T, O(-1), I(-1), .8, o, null, null, st); bay(T, I(-1), mid, 1.0, o, "door", "net", st); bay(T, mid, I(1), 1.0, o, "win", "win", st); bay(T, I(1), O(1), .8, o, null, null, st);
+        for (const g of [-1, 1]) {
+          arcEnd(T, O(g), g * 3.125, 1.48, .365, st);
+          hooked(T, Ap(g), SILVER, [.06, .13, .20, .28, .72, .80, .87, .94]); hooked(T, Cp(g), SILVER, [.05, .12, .20, .28, .72, .80, .88, .95]);
+          T.fly.tube(range(40, (t) => add(Cp(g)(.33 + .34 * t), [g * .01, .024, 0])), .032, st.trim, CLOTH, 8);
+          for (const z of [-1, 1]) { const v = z > 0 ? .215 : .785; guy(T, Cp(g)(v), [g * 1.55, .02, z * 3.0]); guy(T, Cp(g)(z > 0 ? .30 : .70), [g * 3.35, .02, z * 2.35]); guy(T, mid(z > 0 ? .25 : .75), [0, .02, z * 2.95]); }
+        }
+        hooked(T, mid, SILVER, [.05, .12, .19, .81, .88, .95]); T.fly.tube(range(50, (t) => add(mid(.24 + .52 * t), [0, .022, 0])), .032, st.trim, CLOTH, 8);
+        T.poles.tube(range(30, (t) => { const x = -1.32 + 2.64 * t; return [x, 2.075 - .06 * (x / 1.3) ** 2, 0]; }), .0095, SILVER, POLE); T.fly.tube(range(24, (t) => { const x = -.95 + 1.9 * t; return [x, 2.055 - .06 * (x / 1.3) ** 2, 0]; }), .030, st.trim, CLOTH, 8);
+        // 屋根の換気口
+        for (const z of [-1, 1]) { const V = (t, w) => { const q = mix(mix(I(-1)(z > 0 ? .30 + .06 * t : .70 - .06 * t), mid(z > 0 ? .30 + .06 * t : .70 - .06 * t), .55 + .3 * w), [0, 0, 0], 0); return add(q, [0, .015, z * .01]); }; patch(T.net, V, [0, 1], [0, 1], 4, 8, BLACK, NET); T.fly.grid(range(8, (w) => [V(1, w), add(V(0, w), [0, .05 * Math.sin(Math.PI * w), z * .10 * Math.sin(Math.PI * w)])]), st.roof, FLY(.1, .4)); }
+        const foot = [[-3.125, 1.48], [-2.22, W], [2.22, W], [3.125, 1.48], [3.125, -1.48], [2.22, -W], [-2.22, -W], [-3.125, -1.48]]; skirt(T.fly, foot, st.skirt); return { T, foot, st };
+      },
+      door: { at: [-.44, 2.025], n: [0, 1], half: .37, top: .50, h: 1.48, in: .14 }, room: { x0: .17, x1: 2.87, w0: 1.79, w1: 1.42, h: 1.90, back: [.87, 1.62], top: .62, gap: .84 },
+      set: { table: [-1.30, -.35], shelf: [-.45, -1.36], cooler: [-1.70, -1.38], lamp: [-1.4, 1.52, -.2] }
     },
     airseconds: {
-      name: "AIR SECONDS 4.1 F&B", basis: "寸法と、販売店の説明（空気の柱3本、外は白、寝室は黒）をもとに作りました。写真や図での確認はまだで、入口の位置は推測です。",
-      make: () => { const st = { roof: [.76, .77, .76], wall: [.74, .75, .74], trim: [.45, .50, .53], pole: [.55, .58, .60], inner: [.10, .10, .11], floor: [.30, .32, .34], sheer: .10, dark: true, cord: [.85, .85, .85] }, a = (x, w, h, lean = 0) => ({ x, w, h, lean, sleeve: false });
-        return { ...tunnel({ n: 2.35, sag: .02, eave: 1.55, style: st, air: .055, arches: [a(-1.45, 1.36, 1.86, -.12), a(.02, 1.4, 1.90), a(1.50, 1.36, 1.72, .10)], near: ["door", null], far: ["net", null], front: [-2.2, 1.10, .22], back: [2.25, 1.10, .20] }), st }; },
-      door: { at: [-.72, 1.38], n: [0, 1], half: .60, top: .56, h: 1.42, in: .12 }, room: { x0: .10, x1: 2.17, w0: 1.34, w1: 1.10, h: 1.65, back: [.66, 1.28], top: .62, gap: .68 },
-      set: { table: [-1.05, -.50], shelf: null, cooler: [-.18, -.98], lamp: [-1.05, 1.45, -.5], two: true, chairX: .62 }
+      name: "AIR SECONDS 4.1 F&B", basis: "取扱説明書の図をもとに作りました。長さは販売店の480cmの表記に合わせています。空気の柱の間隔は、図から読み取った目安です。", turn: true,
+      make: () => {
+        const T = newTent(), st = { roof: [.76, .77, .76], wall: [.74, .75, .74], trim: [.45, .50, .53], inner: [.10, .10, .11], floor: [.30, .32, .34], sheer: .10, dark: true, cord: [.85, .85, .85] }, o = { sag: .02, eave: 1.30 };
+        const beam = [[-.95, 1.45, 1.88], [.35, 1.40, 1.70], [1.10, 1.34, 1.44]].map(([x, w, h]) => arch(x, w, h, 2.35)), hoop = arch(-1.35, 1.36, 1.74, 2.3, -.18);
+        bay(T, hoop, beam[0], .5, o, null, null, st); bay(T, beam[0], beam[1], 1.3, { ...o, eave: 1.45 }, "win", "win", st); bay(T, beam[1], beam[2], .75, o, null, null, st);
+        for (const [i, c] of beam.entries()) {
+          T.poles.tube(range(60, (v) => { const q = c(v); return [q[0], q[1] * 1.012, q[2] * 1.012]; }), .058, st.trim, HARD, 12);
+          for (const s of [-1, 1]) for (const v of [.10, .17]) guy(T, mul(c(s > 0 ? v : 1 - v), 1.03), [[-1.0, .5, 1.45][i], .02, s * [2.45, 2.3, 2.15][i]], st.cord);
+        }
+        // 正面：下は布、上は網の入口。その上に、ポールで張り出したひさし
+        arcEnd(T, hoop, -2.40, 1.05, .22, st, { door: true, doorNet: true });
+        const lip = (v) => { const q = hoop(v), k = Math.sin(Math.PI * clamp((v - .18) / .64)); return [q[0] - .55 * k, q[1] - .10 * k, q[2] * (1 + .04 * k)]; };
+        T.fly.grid(range(40, (t) => { const v = .18 + .64 * t; return range(8, (w) => { const q = mix(hoop(v), lip(v), w); q[1] += .05 * Math.sin(Math.PI * w); return q; }); }), st.roof, FLY(st.sheer, .4), [-1.6, -2, 0]); T.fly.tube(range(40, (t) => lip(.18 + .64 * t)), .013, BLACK, CLOTH, 6);
+        for (const s of [-1, 1]) guy(T, lip(s > 0 ? .36 : .64), [-3.2, .02, s * 1.55], st.cord);
+        arcEnd(T, beam[2], 2.40, .95, .24, st);
+        return { T, st, foot: [[-2.40, 1.05], [-1.35, 1.37], [-.95, 1.45], [.35, 1.40], [1.10, 1.34], [2.40, .95], [2.40, -.95], [1.10, -1.34], [.35, -1.40], [-.95, -1.45], [-1.35, -1.37], [-2.40, -1.05]] };
+      },
+      door: { at: [-2.40, 0], n: [-1, 0], half: .92, top: .62, h: 1.62, in: .75 }, room: { x0: -.12, x1: 1.98, w0: 1.36, w1: 1.04, h: 1.62, back: [.82, 1.28], top: .62, gap: .68 },
+      set: { table: [-1.0, -.60], shelf: null, cooler: [-.62, 1.0], lamp: [-1.05, 1.42, -.62], two: true, chairX: .62 }
     }
   };
 
@@ -295,7 +352,7 @@
     const w2 = m.turn ? ([x, z]) => [z, -x] : (p) => p;
     if (m.turn) for (const k of Object.values(T)) turnMesh(k);
     return {
-      id, planes, sd, toModel, name: m.name, basis: m.basis, dome: !!m.dome, dark: !!st?.dark, turn: !!m.turn, set: m.set, parts: T, dropped, w2,
+      id, planes, sd, toModel, name: m.name, basis: m.basis, dome: !!m.dome, dark: !!st?.dark, turn: !!m.turn, set: m.set, parts: T, dropped, w2, yaw: m.turn ? -Math.PI / 2 : 0,
       foot: foot.map(w2), door: { ...m.door, at: w2(m.door.at), n: w2(m.door.n) }, room: { ...room, quad: [[room.x0 + .04, room.w0], [room.x1, room.w1], [room.x1, -room.w1], [room.x0 + .04, -room.w0]].map(w2), half: (x) => room.w0 + (room.w1 - room.w0) * clamp((x - room.x0) / (room.x1 - room.x0)) }
     };
   };

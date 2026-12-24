@@ -57,10 +57,10 @@
   const FIRE = [.35, .42, 5.35];
   // tent … CampModels.create の結果。ceil(x, z) … 外の布の高さ（ランタンを下げる位置に使う）
   const buildGear = (tent, ceil) => {
-    const m = new Mesh(), glow = new Mesh(), boxes = [];
+    const spin = tent.turn && !tent.dome, all = new Mesh(), glowAll = new Mesh(), boxes = []; let m = new Mesh(), glow = new Mesh();
     // 2ルームは中のリビングに、ドーム型は外に食卓を置く
     const set = tent.dome ? { table: [-3.1, 2.7], shelf: [-3.35, 1.25], cooler: [-2.55, 1.35], lamp: null } : tent.set;
-    const T = set.table, cx = set.chairX ?? .77, box0 = (x, z, w, h) => boxes.push([x, z, w, h]);
+    const T = set.table, cx = set.chairX ?? .77, box0 = (x, z, w, h) => boxes.push(spin ? [z, -x, h, w] : [x, z, w, h]);
     // テーブル 70×120cm、高さ50cm
     for (let i = 0; i < 7; i++) box(m, [T[0] - .30 + i * .10, .49, T[1]], [.094, .018, 1.2], mul(col.wood, .94 + .1 * rnd()), WOODEN);
     for (const s of [-1, 1]) for (const e of [-1, 1]) m.tube([[T[0] + s * .27, .48, T[1] + e * .48], [T[0] - s * .27, .01, T[1] + e * .52]], .011, col.black, METAL);
@@ -77,7 +77,7 @@
     // ランタン：2ルームは天井から下げ、ドーム型は食卓に置く
     let lamp;
     if (set.lamp) {
-      const [x, , z] = set.lamp, h = ceil(x, z); lamp = [x, Math.min(set.lamp[1], h - .34), z];
+      const [x, , z] = set.lamp, h = spin ? ceil(z, -x) : ceil(x, z); lamp = [x, Math.min(set.lamp[1], h - .34), z];
       lantern(m, glow, [x, lamp[1] - .08, z], 1.1); m.tube([[x, lamp[1] + .15, z], [x, h, z]], .003, col.black, HARD, 5);
     } else { lamp = add(at(0, .20), [0, .12, 0]); lantern(m, glow, at(0, .20), 1.1); }
     // 棚と、その上の道具
@@ -94,6 +94,9 @@
     { const [X, Z] = set.cooler;
       box(m, [X, .20, Z], [.60, .32, .36], col.cream); box(m, [X, .385, Z], [.62, .055, .38], [.36, .42, .38]); box(m, [X, .03, Z], [.56, .03, .33], col.black);
       m.tube([[X - .31, .33, Z], [X - .34, .28, Z], [X - .31, .23, Z]], .012, col.black); box0(X, Z, .32, .20); }
+    for (const [a, b] of [[all, m], [glowAll, glow]]) stamp(a, b, [0, 0, 0], spin ? Math.PI / 2 : 0);
+    if (spin) lamp = [lamp[2], lamp[1], -lamp[0]];
+    m = all; glow = glowAll;
     // 寝室：マットと寝袋4人分（入口側が頭）。奥がすぼまる寝室では、マットを細くして外側を斜めに置く
     const r = tent.room, depth = r.x1 - r.x0, head = r.x0 + Math.min(.23, (depth - 1.86) * .6), foot = head + 1.86, kid = r.w1 < 1.2 ? 1.30 : 1.86, bed = new Mesh();
     let W = .60, zh, zf; const mid = (x) => zh + (zf - zh) * (x - head) / 1.86;

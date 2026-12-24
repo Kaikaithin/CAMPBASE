@@ -226,13 +226,13 @@
   // 食卓を見渡せる所に立つ
   const living = () => {
     if (tent.dome) return { label: "食卓", x: -1.75, z: 4.35, yaw: Math.atan2(-1.35, 1.65), pitch: .22 };
-    const [tx, tz] = tent.set.table, x = Math.min(tx + 1.5, tent.room.x0 - .42), z = tz + .85; return { label: "リビング", x, z, yaw: Math.atan2(tx - x, z - tz) - .08, pitch: tent.set.two ? .32 : .20 };
+    const [tx, tz] = tent.set.table, x = Math.min(tx + 1.5, tent.room.x0 - .42), z = tz + .85; const p = tent.w2([x, z]); return { label: "リビング", x: p[0], z: p[1], yaw: Math.atan2(tx - x, z - tz) - .08 + tent.yaw, pitch: tent.set.two ? .32 : .20 };
   };
   const PLACES = {
     around: { label: "全体", orbit: true, yaw: -.35, pitch: .24, dist: 8.6 },
     outside: { label: "サイト", x: -3.3, z: 6.5, yaw: .52, pitch: .06 },
     living: living(),
-    bed: (() => { const r = tent.room, [x, z] = tent.w2([r.x0 + .37, -(r.w0 - .74)]); return { label: "寝室", x, z, yaw: 140 * DEG - (tent.turn ? Math.PI / 2 : 0), pitch: .42 }; })(),
+    bed: (() => { const r = tent.room, [x, z] = tent.w2([r.x0 + .37 + (r.lean ?? 0) * .9, -(r.w0 - .74)]); return { label: "寝室", x, z, yaw: 140 * DEG + tent.yaw, pitch: .42 }; })(),
     fire: { label: "焚き火", x: -1.15, z: 6.35, yaw: 46 * DEG, pitch: .20 }
   };
   const cam = { x: 0, z: 0, y: 1.55, yaw: 0, pitch: 0, dist: 9, orbit: false };

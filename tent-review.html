@@ -766,7 +766,7 @@
     /* =========================================================
        商品データ
        ・about … どんなテントか、why / features … 評価が高い理由とその中身、sources … 参考にしたページ [名前, URL]
-       ・walk / walkImage … 3Dで中を歩けるページと、その入口の画像（あるテントだけ）。walkRough … 形を写真や図で確かめていないとき true（入口にその旨が出る）
+       ・walk / walkImage … 3Dで中を歩けるページと、その入口の画像（あるテントだけ）
        ・outer … 設営サイズ [長さ, 幅, 高さ] cm、inner … 寝室 [幅, 奥行, 高さ] cm。不明なら null
        ・front … 寝室の前が狭いテントで、図の「リビング」を「前室」と書きたいとき
        ・affiliate … 楽天アフィリエイトなどで発行した「画像リンクのHTML」をそのまま貼る欄。
@@ -937,7 +937,6 @@
         id: "landnest-dome",
         walk: "tent-walk.html?tent=landnest-dome",
         walkImage: "image/tent-guide/walk-landnest-dome.jpg",
-        walkRough: true,
         name: "ランドネストドームM",
         maker: "スノーピーク",
         type: "ドーム型",
@@ -985,7 +984,6 @@
         id: "toughdome",
         walk: "tent-walk.html?tent=toughdome",
         walkImage: "image/tent-guide/walk-toughdome.jpg",
-        walkRough: true,
         name: "タフドームエアー/3025+",
         maker: "コールマン",
         type: "ドーム型",
@@ -1143,7 +1141,6 @@
         id: "landlock",
         walk: "tent-walk.html?tent=landlock",
         walkImage: "image/tent-guide/walk-landlock.jpg",
-        walkRough: true,
         name: "ランドロック",
         maker: "スノーピーク",
         type: "大型2ルーム",
@@ -1198,9 +1195,6 @@
       },
       {
         id: "apollon",
-        walk: "tent-walk.html?tent=apollon",
-        walkImage: "image/tent-guide/walk-apollon.jpg",
-        walkRough: true,
         name: "アポロン",
         maker: "ogawa（オガワ）",
         type: "トンネル型2ルーム",
@@ -1254,7 +1248,6 @@
         id: "airseconds",
         walk: "tent-walk.html?tent=airseconds",
         walkImage: "image/tent-guide/walk-airseconds.jpg",
-        walkRough: true,
         name: "AIR SECONDS 4.1 F&B",
         maker: "ケシュア（デカトロン）",
         type: "エア式",
@@ -1569,7 +1562,7 @@
         ${photo || planFig}
         ${t.walk ? `<a class="walk" href="${t.walk}">
           <img src="${t.walkImage}" alt="林間サイトに張った${t.name}の3D画面" width="1200" height="675" loading="lazy" />
-          <span class="walk-text"><b>林間サイトで、中を歩いてみる</b>テーブルや寝袋を置いた広さを、3Dで確かめられます。${t.walkRough ? "公表されている寸法と骨組みから作った、おおよその形です。" : ""}</span>
+          <span class="walk-text"><b>林間サイトで、中を歩いてみる</b>テーブルや寝袋を置いた広さを、3Dで確かめられます。</span>
           <span class="btn main">3Dで歩く</span>
         </a>` : ""}
         <section class="part"><h4>評価が高い理由</h4>
