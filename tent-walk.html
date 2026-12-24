@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="テント10選のテントを林間サイトに張った様子を、3Dの1人称視点で歩いて確かめられます。広さや天井の高さ、装備を置いたときの余裕がわかります。" />
+<title>テントの中を歩く｜CAMP BASE</title>
+<link rel="icon" type="image/png" href="image/icon-512.png">
+<style>
+  :root { color-scheme: light; --ink: #1f1f1e; --sub: #57544e; --line: #e3dfd5; --edge: #b9b4a8; --green: #2d5a3f; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #3c4638; color: var(--ink); font: 14px/1.6 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; -webkit-user-select: none; user-select: none; }
+  body { display: flex; flex-direction: column; }
+  canvas { display: block; flex: 1; min-height: 0; width: 100%; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  button { min-height: 44px; padding: 0 12px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--edge); border-radius: 6px; cursor: pointer; }
+  button[aria-pressed="true"], button[aria-expanded="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .back { position: fixed; left: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); display: flex; align-items: center; min-height: 44px; padding: 0 14px; background: #fff; border-radius: 6px; color: var(--ink); text-decoration: none; }
+  .hint { position: fixed; left: 50%; top: calc(66px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 6px 14px; background: rgb(20 24 20 / .72); color: #fff; border-radius: 6px; text-align: center; transition: opacity .5s; pointer-events: none; }
+  .hint.is-off { opacity: 0; }
+  .bar { position: relative; flex: none; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; }
+  .places { display: flex; gap: 6px; max-width: 640px; margin: 0 auto; }
+  .places button { flex: 1 1 auto; padding: 0 6px; white-space: nowrap; }
+  .panel { position: absolute; left: 0; right: 0; bottom: 100%; padding: 14px max(12px, calc(50% - 320px)) 4px; background: rgb(255 255 255 / .96); }
+  .panel fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; padding: 0; border: 0; }
+  .panel legend { float: left; width: 60px; padding: 0; color: var(--sub); }
+  .tent { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .tent label { flex: none; width: 54px; color: var(--sub); }
+  .tent select { flex: 1; min-width: 0; max-width: 360px; min-height: 44px; padding: 0 10px; font: inherit; font-size: 16px; color: inherit; background: #fff; border: 1px solid var(--edge); border-radius: 6px; }
+  .panel p { margin: 0; font-size: 12px; color: var(--sub); }
+  .stick { position: fixed; left: 22px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); width: 112px; height: 112px; border-radius: 50%; background: rgb(255 255 255 / .28); border: 2px solid rgb(255 255 255 / .65); touch-action: none; display: none; }
+  .stick i { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: rgb(255 255 255 / .85); }
+  @media (pointer: coarse) { .stick { display: block; } }
+  .stick[hidden], [hidden] { display: none !important; }
+  #fail { position: fixed; inset: 35% 24px auto; color: #fff; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="林間サイトに張ったテントの3D表示"></canvas>
+<p id="fail" hidden>お使いのブラウザでは3Dを表示できませんでした。</p>
+<a class="back" id="back" href="tent-review.html">テント10選へ戻る</a>
+<p class="hint" id="hint" role="status"></p>
+<div class="stick" id="stick" aria-hidden="true"><i></i></div>
+<div class="bar" id="bar">
+  <div class="panel" id="panel" hidden>
+    <div class="tent"><label for="setTent">テント</label><select id="setTent"></select></div>
+    <fieldset id="setTime"><legend>時間</legend></fieldset>
+    <fieldset id="setEye"><legend>目線</legend></fieldset>
+    <fieldset id="setShow"><legend>表示</legend></fieldset>
+    <p><span id="basis"></span>再現イメージなので、色や生地の質感は実物と異なります。装備と車は大きさの目安で、テントには付属しません。</p>
+  </div>
+  <div class="places" id="places" role="group" aria-label="移動する場所"></div>
+</div>
+<script src="tent-shelter.js"></script>
+<script src="tent-models.js"></script>
+<script src="tent-site.js"></script>
+<script src="tent-engine.js"></script>
+<script src="tent-walk.js"></script>
+</body>
+</html>
