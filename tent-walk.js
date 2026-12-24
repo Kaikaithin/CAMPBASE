@@ -1,400 +1,331 @@
-/* ランドネストシェルター（TP-259）の3D再現。単位は m、x=長さ方向、y=高さ、z=幅方向
-   寸法の根拠は docs/superpowers/specs/2026-12-24-tent-walk-design.md */
+/* 描画と操作。tent-shelter.js（テントの形）と tent-site.js（景色と装備）のあとに読み込む */
 (() => {
   "use strict";
-  // ---------- ベクトル ----------
-  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-  const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
-  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const len = (a) => Math.hypot(...a);
-  const norm = (a) => mul(a, 1 / (len(a) || 1));
-  const mix = (a, b, t) => add(mul(a, 1 - t), mul(b, t));
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const { build, S, v: { add, sub, mul, dot, norm, clamp } } = window.CampTent, Site = window.CampSite;
+  const $ = (id) => document.getElementById(id), DEG = Math.PI / 180;
+  const canvas = $("view"), photo = /photo/.test(location.hash);
+  const gl = canvas.getContext("webgl2", { antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: photo });
+  if (!gl) { $("fail").hidden = false; $("bar").hidden = true; return; }
 
-  // ---------- 寸法 ----------
-  const S = {
-    footX: 1.22, footZ: 1.80,          // A型とC型のポールの足元
-    endX: 3.10, endZ: 1.40,            // 両端の角
-    ridgeY: 2.10, apexY: 1.98, apexZ: 1.04, // 上の棒の頂点と、A型の頂点
-    cX: 1.87, cY: 1.80,                // C型ポールの頂点
-    ridgeSleeve: .60, cSleeve: .72,    // 筒状の布でポールを包む範囲（中央からの距離）
-    ventY: 1.50,                       // 三角ドアの上端
-    skirt: .22
-  };
-
-  // ---------- ポールの曲線 ----------
-  const cPole = (sx, a) => { // a: 0=手前の足元, 1=奥の足元
-    const t = a * Math.PI, c0 = Math.cos(t), c = Math.sign(c0) * Math.pow(Math.abs(c0), .94), k = Math.pow(Math.max(0, Math.sin(t)), .94);
-    return [sx * (S.footX + (S.cX - S.footX) * Math.pow(k, 1.15)), S.cY * k, S.footZ * c];
-  };
-  const aPole = (sx, sz, t) => { // t: 0=足元, 1=頂点
-    const m = [S.footX / 2 + .12, S.apexY / 2 + .39, (S.footZ + S.apexZ) / 2 + .02], u = 1 - t;
-    return [sx * (u * u * S.footX + 2 * u * t * m[0]), 2 * u * t * m[1] + t * t * S.apexY,
-      sz * (u * u * S.footZ + 2 * u * t * m[2] + t * t * S.apexZ)];
-  };
-  const ridge = (z) => [0, S.ridgeY - (S.ridgeY - S.apexY) * (z / S.apexZ) ** 2, z];
-
-  // ---------- 生地の縁（ポールから少し内側に下がる） ----------
-  const HEART = [0, .7, 0];
-  const inward = (p, d) => add(p, mul(norm(sub([HEART[0] + p[0] * .55, HEART[1], p[2] * .45], p)), d));
-  const cFab = (sx, a) => {
-    const p = cPole(sx, a), z = Math.abs(p[2]);
-    const gap = z < S.cSleeve ? .055 : .055 * smooth(0, .35, p[1]);
-    return inward(p, gap);
-  };
-  const APEX_FAB = S.apexY - .19;
-  const legFab = (sx, sz, t) => {
-    const p = aPole(sx, sz, t);
-    const drop = .19 * smooth(.62, 1, t) ;
-    return [p[0] * (1 - .03 * smooth(0, .3, t)), p[1] - drop, p[2] - sz * .03 * smooth(0, .3, t)];
-  };
-  const ridgeFab = (z) => {
-    const s = Math.abs(z), top = (q) => ridge(q)[1] - .075;
-    if (s <= S.ridgeSleeve) return [0, top(s), z];
-    const t = (s - S.ridgeSleeve) / (S.apexZ - .03 - S.ridgeSleeve);
-    return [0, top(S.ridgeSleeve) + (APEX_FAB - top(S.ridgeSleeve)) * Math.pow(clamp(t), .8), z];
-  };
-  // 折れ線を長さで等分し直す
-  const resample = (pts, n) => {
-    const d = [0];
-    for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + len(sub(pts[i], pts[i - 1])));
-    const out = []; let j = 0;
-    for (let i = 0; i <= n; i++) {
-      const q = d[d.length - 1] * i / n;
-      while (j < d.length - 2 && d[j + 1] < q) j++;
-      out.push(mix(pts[j], pts[j + 1], (q - d[j]) / (d[j + 1] - d[j] || 1)));
-    }
-    return out;
-  };
-  const range = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
-
-  // ---------- 形の組み立て ----------
-  const C = { roof: [.36, .315, .265], wall: [.43, .38, .325], door: [.45, .40, .345], skirt: [.17, .15, .135], pole: [.80, .81, .82], black: [.05, .05, .05], inner: [.66, .60, .51], floor: [.20, .17, .15], cord: [.85, .82, .74], sleeve: [.24, .21, .18], peg: [.55, .56, .58], roll: [.52, .47, .41] };
-  class Mesh {
-    constructor() { this.v = []; }
-    tri(p, n, uv, col, m) { for (let i = 0; i < 3; i++) this.v.push(...p[i], ...n[i], ...uv[i], ...col, ...m); }
-    // g[i][j] の格子。out を渡すと、その点から外へ向く面を表にする。m=[透け, しわ, 室内の暗さ, 種類]
-    grid(g, col, m, out = HEART) {
-      const R = g.length, K = g[0].length, N = [];
-      const at = (i, j) => g[clamp(i, 0, R - 1)][clamp(j, 0, K - 1)];
-      let s = 0;
-      for (let i = 0; i < R; i++) { N.push([]); for (let j = 0; j < K; j++) {
-        let n = cross(sub(at(i + 1, j), at(i - 1, j)), sub(at(i, j + 1), at(i, j - 1)));
-        N[i].push(norm(n)); if (out) s += dot(N[i][j], sub(at(i, j), out));
-      } }
-      const f = out && s < 0 ? -1 : 1;
-      for (const r of N) for (let j = 0; j < r.length; j++) {
-        if (len(r[j]) < .5) r[j] = r[j ? j - 1 : j + 1];
-        r[j] = mul(r[j], f);
-      }
-      for (let i = 0; i < R - 1; i++) for (let j = 0; j < K - 1; j++) {
-        const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
-        for (const t of [[0, 1, 2], [0, 2, 3]]) {
-          const k = f > 0 ? t : [t[0], t[2], t[1]];
-          this.tri(k.map((x) => g[q[x][0]][q[x][1]]), k.map((x) => N[q[x][0]][q[x][1]]), k.map((x) => [q[x][0] / (R - 1), q[x][1] / (K - 1)]), col, m);
-        }
-      }
-    }
-    tube(pts, r, col, m = [0, 0, 1, 1], sides = 8) {
-      let u = [0, 1, 0]; const g = [];
-      pts.forEach((p, i) => {
-        const d = norm(sub(pts[Math.min(i + 1, pts.length - 1)], pts[Math.max(i - 1, 0)]));
-        if (Math.abs(dot(u, d)) > .95) u = [1, 0, .1];
-        u = norm(sub(u, mul(d, dot(u, d)))); const w = cross(d, u);
-        g.push(Array.from({ length: sides + 1 }, (_, k) => { const a = k / sides * 2 * Math.PI, rr = typeof r === "function" ? r(i / (pts.length - 1)) : r; return add(p, add(mul(u, Math.cos(a) * rr), mul(w, Math.sin(a) * rr))); }));
-      });
-      for (let i = 0; i < g.length - 1; i++) for (let k = 0; k < sides; k++) {
-        const P = [[i, k], [i + 1, k], [i + 1, k + 1], [i, k + 1]], pt = P.map(([a, b]) => g[a][b]), nn = P.map(([a, b]) => norm(sub(g[a][b], pts[a])));
-        for (const t of [[0, 2, 1], [0, 3, 2]]) this.tri(t.map((x) => pt[x]), t.map((x) => nn[x]), t.map(() => [0, 0]), col, m);
-      }
-    }
-  }
-  const FLY = (sheer, wrinkle) => [sheer, wrinkle, 1, 0];
-  const HARD = [0, 0, 1, 1], CLOTH = [.15, .2, 1, 2], MESH = [0, 0, 1, 3];
-
-  // 三角ドア側の面。a=高さの割合, b=左右
-  const legLine = (sx, sz) => range(60, (t) => legFab(sx, sz, t));
-  const atHeight = (line, y) => { for (let i = 1; i < line.length; i++) if (line[i][1] >= y) return mix(line[i - 1], line[i], (y - line[i - 1][1]) / (line[i][1] - line[i - 1][1])); return line[line.length - 1]; };
-
-  const build = () => {
-    const fly = new Mesh(), poles = new Mesh(), inner = new Mesh(), net = new Mesh(), closed = new Mesh(), open = new Mesh(), cords = new Mesh();
-
-    // 屋根：A型＋上の棒 から C型 まで
-    for (const sx of [-1, 1]) {
-      const A = resample([...range(40, (t) => legFab(sx, 1, t)), ...range(40, (t) => ridgeFab((S.apexZ - .04) * (1 - 2 * t))), ...range(40, (t) => legFab(sx, -1, 1 - t))], 96);
-      const B = resample(range(160, (a) => cFab(sx, a)), 96);
-      fly.grid(A.map((p, i) => range(18, (w) => {
-        const b = B[i], span = len(sub(b, p)), q = mix(p, b, w), s = Math.sin(Math.PI * Math.pow(w, .8));
-        return add(q, [-sx * s * span * .015, -s * span * .05, -Math.sign(q[2]) * s * span * .03 * smooth(0, .8, Math.abs(q[2]))]);
-      })), C.roof, FLY(.10, .55));
-
-      // 端のドア：C型の上端から地面まで
-      const zs = S.cSleeve, a0 = Math.acos(Math.pow(zs / S.footZ, 1 / .94)) / Math.PI;
-      const K = (z) => [sx * S.endX, .012, z];
-      const top = range(24, (t) => cFab(sx, a0 + (1 - 2 * a0) * t));
-      fly.grid(top.map((p, i) => range(16, (w) => {
-        const q = mix(p, K(S.endZ * (1 - 2 * i / 24)), w); q[1] -= Math.sin(Math.PI * w) * .045; return q;
-      })), C.door, FLY(.38, .8));
-      // 端のドアの両脇の面
-      for (const sz of [-1, 1]) {
-        const edge = resample(range(50, (t) => cFab(sx, sz > 0 ? a0 * t : 1 - a0 * t)), 30), D = edge[30];
-        const seam = (t) => { const q = mix(K(sz * S.endZ), D, t); q[1] -= Math.sin(Math.PI * t) * .045; return q; };
-        fly.grid(edge.map((p, i) => range(14, (w) => {
-          const q = mix(p[1] < .012 ? [p[0], .012, p[2]] : p, seam(i / 30), w), s = Math.sin(Math.PI * w) * Math.sin(Math.PI * Math.min(1, i / 30 + .02));
-          return add(q, [-sx * s * .02, 0, -sz * s * .06]);
-        })), C.wall, FLY(.30, 1));
-        fly.tube(range(30, seam), .013, C.skirt, CLOTH, 6);
-      }
-    }
-
-    // 三角ドア側（前後2面）
-    for (const sz of [-1, 1]) {
-      const L = legLine(-1, sz), R = legLine(1, sz), v = S.ventY;
-      const row = (y, inset = 0) => { const l = atHeight(L, y), r = atHeight(R, y), k = inset / (len(sub(r, l)) || 1); return [mix(l, r, k), mix(r, l, k)]; };
-      const hood = (b, y) => { const k = Math.sin(Math.PI * b); return [0, k * .085 * (1 - smooth(v, v + .24, y)), sz * k * .12 * (1 - smooth(v, v + .26, y))]; };
-      // 換気口から上
-      fly.grid(range(12, (t) => { const y = v + (APEX_FAB - v - .01) * t, [l, r] = row(y); return range(16, (b) => add(mix(l, r, b), hood(b, y))); }), C.wall, FLY(.30, .5));
-      // 換気口の網とつっかえ棒
-      const [vl, vr] = row(v);
-      net.grid([range(16, (b) => mix(vl, vr, b)), range(16, (b) => add(mix(vl, vr, b), hood(b, v)))], C.black, MESH);
-      fly.tube([add(mix(vl, vr, .5), [0, .0, 0]), add(mix(vl, vr, .5), mul(hood(.5, v), .97))], .008, C.black, HARD, 6);
-      // ドアの左右に残る帯
-      for (const e of [0, 1]) fly.grid(range(20, (t) => { const y = .012 + (v - .012) * t, a = row(y)[e], b = row(y, .13)[e]; return [a, mix(a, b, .5), b]; }), C.wall, FLY(.30, .3));
-      for (const e of [0, 1]) fly.tube(range(20, (t) => row(.012 + (v - .012) * t, .13)[e]), .009, C.skirt, CLOTH, 6);
-      fly.tube(range(8, (b) => mix(...row(v, .02), b)), .010, C.skirt, CLOTH, 6);
-      // ドア：手前は開閉できる。奥は閉じたまま
-      (sz > 0 ? closed : fly).grid(range(18, (t) => { const y = .012 + (v - .012) * t, [l, r] = row(y, .13); return range(18, (b) => add(mix(l, r, b), [0, 0, -sz * .03 * Math.sin(Math.PI * b) * Math.sin(Math.PI * t)])); }), C.door, FLY(.38, .8));
-      if (sz > 0) {
-        const [l, r] = row(v - .055, .13);
-        open.tube(range(24, (b) => add(mix(l, r, b), [0, -.012 * Math.sin(Math.PI * b), -.02])), (t) => .046 + .005 * Math.sin(t * 23), C.roll, CLOTH, 12);
-        for (const b of [.25, .75]) open.tube(range(12, (t) => { const c = add(mix(l, r, b), [0, -.01, -.02]); return add(c, [0, Math.cos(t * 6.283) * .054, Math.sin(t * 6.283) * .054]); }), .005, C.black, HARD, 5);
-      }
-    }
-
-    // すその布
-    const foot = [[S.endX, S.endZ], [S.footX, S.footZ], [-S.footX, S.footZ], [-S.endX, S.endZ], [-S.endX, -S.endZ], [-S.footX, -S.footZ], [S.footX, -S.footZ], [S.endX, -S.endZ]];
-    foot.forEach((p, i) => {
-      const q = foot[(i + 1) % 8], d = norm([q[0] - p[0], 0, q[1] - p[1]]); let n = [d[2], 0, -d[0]];
-      if (n[0] * (p[0] + q[0]) + n[2] * (p[1] + q[1]) < 0) n = mul(n, -1);
-      const steps = 24;
-      fly.grid(range(steps, (t) => {
-        const b = [p[0] + (q[0] - p[0]) * t, 0, p[1] + (q[1] - p[1]) * t], wob = .012 * Math.sin(t * 19 + i * 2) + .008 * Math.sin(t * 41 + i), w = S.skirt + wob;
-        const flare = (t - .5) * 2 * .05;
-        return [[b[0], .05, b[2]], add(b, add(mul(n, w * .45), [0, .028 + wob * .6, 0])), add(b, add(add(mul(n, w), mul(d, flare)), [0, .008, 0]))];
-      }), C.skirt, FLY(.02, .5), [0, -2, 0]);
-    });
-
-    // ポールと、ポールを包む布
-    const r = .00875, silver = [0, 0, 1, 4];
-    for (const sx of [-1, 1]) {
-      poles.tube(range(90, (a) => cPole(sx, a)), .008, C.pole, silver);
-      const a0 = Math.acos(Math.pow(S.cSleeve / S.footZ, 1 / .94)) / Math.PI;
-      const arc = range(30, (t) => a0 + (1 - 2 * a0) * t);
-      for (const o of [-.011, .011]) fly.grid(arc.map((a) => { const p = cPole(sx, a), q = cFab(sx, a), u = norm(sub(p, q)); return [add(q, [sx * o, 0, 0]), add(add(p, mul(u, .004)), [sx * o, 0, 0]), add(p, mul(u, .012))]; }), C.sleeve, FLY(.02, .2));
-      for (const sz of [-1, 1]) poles.tube(range(40, (t) => aPole(sx, sz, t)), r, C.pole, silver);
-    }
-    poles.tube(range(40, (t) => ridge((S.apexZ + .05) * (1 - 2 * t))), r, C.pole, silver);
-    for (const o of [-.011, .011]) fly.grid(range(24, (t) => { const z = S.ridgeSleeve * (1 - 2 * t), p = ridge(z), q = ridgeFab(z); return [add(q, [o * 1.6, -.005, 0]), add(p, [o, .004, 0]), add(p, [0, .012, 0])]; }), C.sleeve, FLY(.02, .2));
-
-    // フック、頂点の吊りベルト、足元の輪
-    const hook = (p, q, w = .016) => { const d = norm(sub(q, p)); poles.tube([sub(p, mul(d, .013)), add(q, mul(d, .004))], w, C.black, HARD, 6); };
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      for (const t of [.22, .42, .74]) hook(aPole(sx, sz, t), legFab(sx, sz, t));
-      for (const a of [.09, .195, .30]) hook(cPole(sx, sz > 0 ? a : 1 - a), cFab(sx, sz > 0 ? a : 1 - a));
-      const f = [sx * S.footX, .02, sz * S.footZ];
-      poles.tube([add(f, [0, .03, 0]), add(f, [sx * .01, .0, sz * .13])], .009, C.black, HARD, 6);
-      const e = [sx * S.endX, .03, sz * S.endZ];
-      poles.tube([e, add(e, [sx * .09, -.02, sz * .09])], .009, C.black, HARD, 6);
-    }
-    for (const sz of [-1, 1]) {
-      poles.tube([ridge(sz * S.apexZ), [0, APEX_FAB, sz * (S.apexZ - .03)]], .012, C.black, HARD, 6);
-      poles.tube([[-.05, S.apexY - .035, sz * (S.apexZ + .002)], [0, S.apexY, sz * S.apexZ], [.05, S.apexY - .035, sz * (S.apexZ + .002)]], .013, [.62, .63, .64], HARD, 8);
-    }
-    // 張り綱
-    const cord = (a, b) => { cords.tube(range(10, (t) => { const p = mix(a, b, t); p[1] -= Math.sin(Math.PI * t) * .02; return p; }), .0028, C.cord, HARD, 5); cords.tube([mix(a, b, .28), mix(a, b, .31)], .008, C.black, HARD, 6); cords.tube([add(b, [0, .05, 0]), add(b, [0, -.05, 0])], .005, C.peg, HARD, 6); };
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      const peg = [sx * .97, .02, sz * 3.0], a = .182;
-      cord(cPole(sx, sz > 0 ? a : 1 - a), peg); cord(aPole(sx, sz, .405), peg);
-      cord(cPole(sx, sz > 0 ? .345 : .655), [sx * 3.9, .02, sz * 2.45]);
-    }
-
-    // 寝室（右側に吊り下げ）
-    const IN = [.12, .25, .62, 2], X0 = .75, X1 = 2.95, F0 = 1.69, F1 = 1.31, mid = [1.55, .8, 0];
-    const front = (z01, h) => { // 正面の壁：下端から上端へ
-      const s = Math.abs(z01), topY = 1.80 - .34 * Math.pow(s, 1.6), zt = .84 * z01, zb = F0 * z01;
-      return [X0 + .12 * h, .02 + (topY - .02) * h, zb + (zt - zb) * h];
-    };
-    // 角の丸いドアを開けた状態。ドアの輪郭から壁の端までを面にする
-    const zz = range(48, (t) => -1 + 2 * t), RING = 96;
-    const hole = (t) => { const c = Math.cos(t * 2 * Math.PI), k = Math.sin(t * 2 * Math.PI), h = .47 + .385 * Math.sign(k) * Math.sqrt(Math.abs(k)); return [(.60 - .05 * h) * Math.sign(c) * Math.sqrt(Math.abs(c)), h]; };
-    const rim = (t) => { const c = Math.cos(t * 2 * Math.PI), k = Math.sin(t * 2 * Math.PI), q = 1 / Math.max(Math.abs(c), Math.abs(k)); return [c * q, .5 + .5 * k * q]; };
-    inner.grid(range(RING, (t) => range(8, (w) => { const p = hole(t), q = rim(t); return front(p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w); })), C.inner, IN, mid);
-    inner.tube(range(RING, (t) => front(...hole(t))), .008, C.black, HARD, 6);
-    inner.grid(zz.map((z) => [add(front(z, 0), [-.006, 0, 0]), add(front(z, .05), [-.006, 0, 0])]), C.floor, [0, .1, .62, 2], mid);
-    const roofBack = (z01) => [1.90, 1.55 - .09 * z01 * z01, .72 * z01];
-    inner.grid(range(24, (t) => { const z = -1 + 2 * t; return range(10, (w) => { const q = mix(front(z, 1), roofBack(z), w); q[1] -= Math.sin(Math.PI * w) * .03; return q; }); }), C.inner, IN, mid);
-    const back = (z01, h) => mix([X1, .02, F1 * z01], roofBack(z01), h);
-    inner.grid(range(24, (t) => range(12, (h) => { const q = back(-1 + 2 * t, h); q[1] -= Math.sin(Math.PI * h) * .03; return q; })), C.inner, IN, mid);
-    const mz = F1 + (F0 - F1) * .5;
-    for (const sz of [-1, 1]) inner.grid(range(14, (h) => range(14, (w) => {
-      const b = mix([X0, .02, sz * F0], [X1, .02, sz * F1], w), t = mix(front(sz, 1), roofBack(sz), w); return add(mix(b, t, h), [0, 0, -sz * .03 * Math.sin(Math.PI * h) * Math.sin(Math.PI * w)]);
-    })), C.inner, IN, mid);
-    inner.grid([[[X0, .025, -F0], [X0, .025, F0]], [[(X0 + X1) / 2, .025, -mz], [(X0 + X1) / 2, .025, mz]], [[X1, .025, -F1], [X1, .025, F1]]], C.floor, [0, .3, .45, 2], [1.8, -2, 0]);
-
-    // 地面
-    const ground = new Mesh(), G = 60;
-    ground.grid([[[-G, 0, -G], [-G, 0, G]], [[G, 0, -G], [G, 0, G]]], [.42, .40, .28], [0, 0, 1, 5], [0, -5, 0]);
-    return { cords, fly, poles, inner, closed, open, ground, net };
-  };
-
-  // ---------- 描画 ----------
-  const canvas = document.getElementById("view");
-  const gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: /shot/.test(location.hash) });
-  if (!gl) { document.getElementById("fail").hidden = false; return; }
+  // ---------- シェーダー ----------
   const program = (vs, fs) => {
     const p = gl.createProgram();
     for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, "#version 300 es\nprecision highp float;\n" + s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
-    ["aP", "aN", "aUV", "aC", "aM"].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p);
-    return { p, u: (n) => gl.getUniformLocation(p, n) };
+    ["aP", "aN", "aUV", "aC", "aM", "aI"].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p);
+    const memo = {}; return { p, u: (n) => memo[n] ?? (memo[n] = gl.getUniformLocation(p, n)) };
   };
   const main = program(`
-    in vec3 aP,aN,aC; in vec2 aUV; in vec4 aM; uniform mat4 uVP; out vec3 P,N,K; out vec2 T; out vec4 M;
-    void main(){P=aP;N=aN;K=aC;T=aUV;M=aM;gl_Position=uVP*vec4(aP,1.);}`, `
-    in vec3 P,N,K; in vec2 T; in vec4 M; out vec4 o;
-    uniform vec3 uEye,uSun; uniform mat4 uLight; uniform highp sampler2DShadow uShadow; uniform bool uCover;
-    float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-    float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-    float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+7.1;a*=.5;}return s;}
-    float shadow(vec3 p){vec4 q=uLight*vec4(p,1.);vec3 c=q.xyz*.5+.5;if(any(lessThan(c,vec3(0)))||any(greaterThan(c,vec3(1))))return 1.;float s=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)s+=texture(uShadow,vec3(c.xy+vec2(x,y)*.0007,c.z-.0006));return s/9.;}
-    float inFoot(vec2 p){p=abs(p);float z=p.x<1.22?1.8:mix(1.8,1.4,(p.x-1.22)/1.88);return smoothstep(.25,-.35,max(p.x-3.1,p.y-z));}
+    in vec3 aP,aN,aC; in vec2 aUV; in vec4 aM,aI; uniform mat4 uVP; uniform vec3 uRight; uniform float uTime; out vec3 P,N,K; out vec2 T; out vec4 M;
     void main(){
-      int kind=int(M.w+.5); vec3 n=normalize(N); bool back=!gl_FrontFacing; vec3 base=pow(K,vec3(2.2));
-      if(kind==3){vec2 g=fract(P.xy*420.);o=vec4(.03,.03,.03,.72);return;}
-      if(kind==0||kind==2){ // 生地のしわ
+      float c=cos(aI.w),s=sin(aI.w); vec3 p=aP*aI.z; p=vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c)+vec3(aI.x,0,aI.y);
+      N=vec3(aN.x*c+aN.z*s,aN.y,-aN.x*s+aN.z*c); K=aC;
+      int k=int(aM.w+.5);
+      if(k==8){p=aP+uRight*aN.x+vec3(0,aN.y,0);N=vec3(0,1,0);}
+      if(k==6){float w=uTime*1.1+p.x*.7+p.z*.9;p+=vec3(sin(w),.3*sin(w*1.7),cos(w*.83))*aM.y*(aM.z>1.5?aUV.y:1.);K*=.86+.28*fract(aI.x*3.7+aI.y*5.3);}
+      P=p;T=aUV;M=aM;gl_Position=uVP*vec4(p,1.);}`, `
+    in vec3 P,N,K; in vec2 T; in vec4 M; out vec4 o;
+    uniform vec3 uEye,uSun,uSunC,uSky,uGnd,uFog,uLamp,uLampC,uFire,uFireC; uniform vec4 uRoad;
+    uniform mat4 uLight; uniform highp sampler2DShadow uShadow; uniform sampler2D uNoise,uLeaf;
+    uniform float uTime,uCover,uOpen,uSite,uExpo;
+    float fbm(vec2 p){return texture(uNoise,p/32.).r;}
+    float shadow(vec3 p){vec4 q=uLight*vec4(p,1.);vec3 c=q.xyz*.5+.5;if(any(lessThan(c,vec3(.003)))||any(greaterThan(c,vec3(.997))))return 1.;float s=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)s+=texture(uShadow,vec3(c.xy+vec2(x,y)*.0006,c.z-.0008));return s/9.;}
+    // 木漏れ日：枝葉の高さに置いた模様を、日の向きに落とす
+    float dapple(vec3 p){if(uSite<.5)return 1.;vec2 q=p.xz-uSun.xz/max(uSun.y,.25)*(p.y-9.)+.10*vec2(sin(uTime*.7),cos(uTime*.53));float a=fbm(q*.42+3.),b=fbm(q*1.9);return .10+.90*smoothstep(.44,.56,a*.62+b*.38);}
+    float inFoot(vec2 p){p=abs(p);float z=p.x<1.22?1.8:mix(1.8,1.4,(p.x-1.22)/1.88);return smoothstep(.10,-.12,max(p.x-3.1,p.y-z));}
+    float doorway(vec3 a,vec3 b){float t=(1.5-a.z)/(b.z-a.z+1e-5);if(t<=0.||t>=1.)return 0.;vec3 m=mix(a,b,t);return uOpen*smoothstep(.10,-.10,max(abs(m.x)-mix(1.05,.35,m.y/1.5),m.y-1.45));}
+    void main(){
+      int kind=int(M.w+.5); vec3 n=normalize(N), base=pow(K,vec3(2.2)); bool back=!gl_FrontFacing; float trans=M.x, spec=0., gloss=20., gao=1.;
+      float dist=length(uEye-P);
+      if(kind==3){o=vec4(.03,.03,.03,.72);return;}
+      if(kind==8){vec2 q=vec2((T.x-.5)*2.,T.y);float w=fbm(vec2(q.x*2.2+K.x*9.,q.y*2.6-uTime*2.3+K.x*5.))-.48,v=fbm(vec2(q.x*5.+K.x*3.,q.y*5.-uTime*4.))-.48;q.x+=(w*2.2+v*.7)*q.y;float f=(1.-abs(q.x)*(1.15+q.y*1.9))-q.y*.75+w*1.1;f*=smoothstep(0.,.10,T.y);float a=smoothstep(.0,.42,f);vec3 c=mix(vec3(1.3,.22,.02),vec3(2.2,1.25,.42),smoothstep(.10,.75,f));o=vec4(c*a,0.);return;}
+      if(kind==10){vec3 c=mix(base*(uSky*1.2+.25),vec3(3.2,2.1,1.05),clamp(uLampC.r,0.,1.));o=vec4(pow(c/(1.+c)*1.15,vec3(1./2.2)),1.);return;}
+      if(kind==6){vec2 uv=(vec2(mod(M.z,2.),floor(M.z*.5))+vec2(T.x,1.-T.y))*.5;vec4 t=texture(uLeaf,uv);if(t.a*(1.+min(dist*.03,.9))<.5)discard;base*=pow(t.rgb,vec3(1.6));trans=.9;if(back)n=-n;n=normalize(n+vec3(0,.35,0));}
+      if(kind==0||kind==2){
         float a=fbm(vec2(T.x*26.+T.y*5.,T.y*3.5)), b=fbm(P.xz*7.+P.y*5.);
         vec3 t=normalize(cross(n,vec3(.31,.9,.27))), u=cross(n,t); float e=.05;
         float a1=fbm(vec2((T.x+e*.1)*26.+T.y*5.,T.y*3.5)), a2=fbm(vec2(T.x*26.+(T.y+e)*5.,(T.y+e)*3.5));
         n=normalize(n+M.y*(.55*(a1-a)*t+.45*(a2-a)*u)+M.y*.05*(b-.5)*t); base*=.95+.1*b;
       }
-      vec3 V=normalize(uEye-P); if(back&&kind!=1&&kind!=4)n=-n;
-      float under=uCover?inFoot(P.xz):0.;
-      if(kind==5){float f=fbm(P.xz*1.7),g=fbm(P.xz*14.);base=mix(vec3(.115,.085,.052),vec3(.085,.10,.045),smoothstep(.35,.65,f));base*=.55+.9*g;}
-      float d=dot(n,uSun); vec3 sp=P+n*sign(d)*.03;
-      float sh=shadow(sp+uSun*.02);
-      vec3 sun=vec3(1.0,.93,.80)*2.55, sky=vec3(.55,.66,.78)*1.0, gnd=vec3(.34,.31,.22)*.85;
-      vec3 amb=mix(gnd,sky,n.y*.5+.5); float ao=1.;
-      if(kind==0&&back)ao=.85; else if(kind==2||kind==5||kind==1||kind==4)ao=mix(1.,kind==5?.6:.75,under*(P.y<1.9?1.:0.));
-      if((kind==1||kind==4)&&P.y>.0&&!back){ao=1.;}
-      if(kind==2)ao*=M.z>0.?M.z*1.5:1.;
-      vec3 c=base*(amb*ao+sun*max(d,0.)*sh*(kind==0&&back?.9:1.));
-      if(M.x>0.){float s2=shadow(P-n*.05+uSun*.05);c+=base*base*sun*max(-d,0.)*s2*M.x*1.7;c+=base*sky*M.x*1.6*(back?1.:.2);}
-      vec3 H=normalize(V+uSun); float sp1=pow(max(dot(n,H),0.),kind==4?60.:22.);
-      c+=sun*sh*sp1*(kind==4?.6:kind==0&&!back?.07:.0);
-      if(kind==4)c+=.22*sky*(.6+.4*n.y);
-      float fog=1.-exp(-max(length(uEye-P)-26.,0.)*.035); c=mix(c,vec3(.66,.74,.76),fog*step(4.5,M.w));
-      c=c*(1.+c*.12)/(1.+c); o=vec4(pow(c*1.18,vec3(1./2.2)),1.);
+      if(kind==7){float g=fbm(vec2(atan(N.x,N.z)*5.,P.y*1.1)),h2=fbm(vec2(atan(N.x,N.z)*13.,P.y*4.));base*=.45+.7*g+.5*h2;base=mix(base,vec3(.05,.075,.025),smoothstep(.5,.62,fbm(vec2(P.y*1.3+N.x*2.,N.z*2.)))*.7*smoothstep(2.6,0.,P.y));n=normalize(n+vec3(h2-.48,0,g-.48)*.9);}
+      if(kind==11)base*=.75+.5*fbm(P.xz*vec2(18.,5.)+P.y*24.);
+      vec3 V=normalize(uEye-P); if(back&&(kind==0||kind==2||kind==4||kind==9))n=-n;
+      float foot=uCover*inFoot(P.xz)*step(P.y,2.05), in_=kind==0?(back?1.:0.):foot;
+      if(kind==5){
+        float f=fbm(P.xz*.9),g=fbm(P.xz*7.),l=fbm(P.xz*23.),q=texture(uNoise,P.xz*.61).g; float near=smoothstep(26.,4.,dist);
+        vec3 soil=mix(vec3(.080,.058,.036),vec3(.125,.088,.050),g), litter=mix(vec3(.16,.095,.045),vec3(.22,.15,.075),q), moss=mix(vec3(.045,.065,.022),vec3(.075,.10,.035),g);
+        base=mix(soil,litter,smoothstep(.46,.56,l*.6+f*.4)*.75*near+.25*(1.-near)); base=mix(base,moss,smoothstep(.50,.62,f*.7+l*.3));
+        float rd=smoothstep(.35,-.35,max(abs(P.x-uRoad.x)-uRoad.y+(g-.5)*.8,-1.)), dr=smoothstep(.3,-.3,max(abs(P.x-uRoad.z)-1.5,abs(P.z-uRoad.w)-3.2)+(g-.5)*.9);
+        base=mix(base,mix(vec3(.12,.11,.095),vec3(.24,.225,.20),texture(uNoise,P.xz*1.7).g)*(.7+.6*g),max(rd,dr*.55)); base*=.62+.8*l;
+        vec2 fd=P.xz-uFire.xz; base*=mix(.35,1.,smoothstep(.15,.75,length(fd)+(g-.5)*.4));
+        n=normalize(vec3((fbm(P.xz*23.+vec2(.4,0))-l)*1.6*near,1.,(fbm(P.xz*23.+vec2(0,.4))-l)*1.6*near));
+      }
+      if(kind==4){spec=.6;gloss=60.;} if(kind==9){spec=.45;gloss=90.;} if(kind==0&&!back)spec=.05; if(kind==1)spec=.04;
+      float d=dot(n,uSun), dp=dapple(P);
+      float sh=shadow(P+n*sign(d)*.03+uSun*.02)*dp;
+      vec3 amb=mix(uGnd,uSky,n.y*.5+.5); float ao=mix(1.,kind==5?.45:.62,in_*(kind==0?0.:1.));
+      if(kind==0&&back)ao=.62; if(kind==5)ao*=mix(.55,1.,smoothstep(.0,.5,max(max(abs(P.x)-3.2,abs(P.z)-1.9),0.)))*(uCover>.5?1.:1.); if(kind==6&&M.z>1.5)ao*=.45+.55*T.y;
+      vec3 c=base*(amb*ao+uSunC*max(d,0.)*sh);
+      if(trans>0.){float s2=(kind==6?1.:shadow(P-n*.05+uSun*.05))*dp;c+=base*mix(base,vec3(.35,.42,.12),kind==6?.5:0.)*uSunC*max(-d,0.)*s2*trans*1.7;if(kind==0||kind==2)c+=base*uSky*trans*1.3*(back?1.:.2);}
+      // ランタンと焚き火
+      if(uLampC.r>0.){
+        vec3 L=uLamp-P;float d2=dot(L,L);L/=sqrt(d2);float at=1./(d2+.35),bed=mix(1.,.42,smoothstep(.75,.95,P.x));bed=max(bed,.62);
+        float w=max(dot(n,L),0.)*.8+.2, th=in_>.5?bed:doorway(uLamp,P);
+        c+=base*uLampC*at*w*th;
+        if(in_>.5)c+=base*uLampC*.055*bed;
+        if(kind==0&&!back)c+=base*uLampC*(.75*at+.045)*M.x*2.4*bed;
+      }
+      if(uFireC.r>0.){
+        vec3 L=uFire-P;float d2=dot(L,L);L/=sqrt(d2);float fl=.86+.28*(fbm(vec2(uTime*2.7,1.3))-.2),w=kind==6?.55:max(dot(n,L),0.)*.85+.15;
+        c+=base*uFireC*fl*w/(d2+.5)*(in_>.5?doorway(uFire,P):1.);
+      }
+      vec3 H=normalize(V+uSun); c+=uSunC*sh*pow(max(dot(n,H),0.),gloss)*spec;
+      if(kind==4||kind==9){vec3 r=reflect(-V,n);float fr=.25+.75*pow(1.-max(dot(n,V),0.),3.);c+=mix(uGnd,uSky*(.4+1.1*fbm(r.xz*3.+r.y*2.)),smoothstep(-.1,.5,r.y))*fr*(kind==4?.30:.42)*mix(1.,.3,in_);}
+      float fog=1.-exp(-pow(max(dist-7.,0.)*.030,1.35)); if(uSite<.5)fog=0.; c=mix(c,uFog,fog);
+      c*=uExpo; c=c*(1.+c*.12)/(1.+c); o=vec4(pow(c*1.18,vec3(1./2.2)),1.);
     }`);
+  const skyP = program(`in vec3 aP; out vec2 q; void main(){q=aP.xy;gl_Position=vec4(aP.xy,.99999,1.);}`, `
+    in vec2 q; out vec4 o; uniform vec3 uR,uU,uF,uFog,uTop; uniform float uExpo,uStars; uniform sampler2D uNoise;
+    void main(){vec3 d=normalize(uF+uR*q.x+uU*q.y);float h=max(d.y,0.);vec3 c=mix(uFog,uTop,smoothstep(.02,.55,h));
+      vec2 s=d.xz/(1.+d.y)*2.2;float st=texture(uNoise,s).g;c+=uStars*smoothstep(.985,1.,st)*smoothstep(.1,.4,h);
+      c*=uExpo;c=c*(1.+c*.12)/(1.+c);o=vec4(pow(c*1.18,vec3(1./2.2)),1.);}`);
   const depth = program(`in vec3 aP; uniform mat4 uVP; void main(){gl_Position=uVP*vec4(aP,1.);}`, `out vec4 o; void main(){o=vec4(1);}`);
 
-  const parts = {};
-  for (const [k, m] of Object.entries(build())) {
-    const vao = gl.createVertexArray(), f = new Float32Array(m.v), st = 15 * 4;
+  // ---------- 形を送る ----------
+  const tent = build(), forest = Site.buildForest(), parts = {};
+  const upload = (name, mesh, at) => {
+    const vao = gl.createVertexArray(), f = new Float32Array(mesh.v);
     gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, f, gl.STATIC_DRAW);
-    [[3, 0], [3, 3], [2, 6], [3, 8], [4, 11]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, st, o * 4); });
-    parts[k] = { vao, n: f.length / 15 };
-  }
-  // 行列は列優先
-  const mat = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
-  const viewMat = (e, yaw, pitch, roll = 0) => {
-    const [cy, sy, cp, sp, cr, sr] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch), Math.cos(roll), Math.sin(roll)];
-    let x = [cy, 0, sy], y = [sp * sy, cp, -sp * cy], z = [-cp * sy, sp, cp * cy];
-    [x, y] = [sub(mul(x, cr), mul(y, sr)), add(mul(x, sr), mul(y, cr))];
-    return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]);
+    [[3, 0], [3, 3], [2, 6], [3, 8], [4, 11]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 60, o * 4); });
+    if (at) { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(at.flat()), gl.STATIC_DRAW); gl.enableVertexAttribArray(5); gl.vertexAttribPointer(5, 4, gl.FLOAT, false, 16, 0); gl.vertexAttribDivisor(5, 1); }
+    parts[name] = { vao, n: f.length / 15, count: at ? at.length : 0 };
   };
-  const persp = (fov, asp, n = .05, f = 150) => { const t = 1 / Math.tan(fov / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); };
+  for (const [k, m] of Object.entries({ ...tent, ...Site.buildGear(), ...Site.buildGround(), car: Site.buildCar(), flame: Site.buildFlame() })) upload(k, m);
+  const woods = [], leaves = ["tuft", "fern"];
+  forest.kinds.forEach((k, i) => { upload("wood" + i, k.wood, k.at); upload("leaf" + i, k.leaf, k.at); woods.push("wood" + i); leaves.push("leaf" + i); });
+  upload("tuft", forest.tuft.mesh, forest.tuft.at); upload("fern", forest.fern.mesh, forest.fern.at);
+  upload("sky", { v: [[-1, -1], [3, -1], [-1, 3]].flatMap(([x, y]) => [x, y, ...Array(13).fill(0)]) });
+  gl.bindVertexArray(null);
 
-  const SUN = norm([-.62, .80, .42]);
-  const lightVP = (() => {
-    const yaw = Math.atan2(-SUN[0], SUN[2]), pitch = Math.asin(SUN[1]), v = viewMat(mul(SUN, 12), yaw, pitch), w = 5.2;
-    return mat(new Float32Array([1 / w, 0, 0, 0, 0, 1 / w, 0, 0, 0, 0, -2 / 23, 0, 0, 0, -25 / 23, 1]), v);
+  // ---------- 模様 ----------
+  const texture = (unit, set, params) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); set(); for (const [k, v] of params) gl.texParameteri(gl.TEXTURE_2D, gl["TEXTURE_" + k], gl[v]); return t; };
+  const noise = (() => {
+    const n = 512, out = new Float32Array(n * n * 2), hash = (x, y, o) => { const h = Math.sin(x * 127.1 + y * 311.7 + o * 74.7) * 43758.5453; return h - Math.floor(h); };
+    for (let o = 0, amp = .5, cells = 32; o < 4; o++, amp *= .5, cells *= 2) {
+      const lat = new Float32Array(cells * cells); for (let i = 0; i < lat.length; i++) lat[i] = hash(i % cells, Math.floor(i / cells), o);
+      const step = cells / n, f = (t) => t * t * (3 - 2 * t);
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        const X = x * step, Y = y * step, i = Math.floor(X), j = Math.floor(Y), u = f(X - i), v = f(Y - j), i1 = (i + 1) % cells, j1 = ((j + 1) % cells) * cells, j0 = j * cells;
+        out[(y * n + x) * 2] += amp * ((lat[j0 + i] * (1 - u) + lat[j0 + i1] * u) * (1 - v) + (lat[j1 + i] * (1 - u) + lat[j1 + i1] * u) * v);
+      }
+    }
+    for (let i = 0; i < n * n; i++) out[i * 2 + 1] = hash(i % n, Math.floor(i / n), 9);
+    return out;
   })();
-  const SM = 2048, tex = gl.createTexture(), fbo = gl.createFramebuffer();
-  gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM);
-  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]);
+  texture(1, () => { for (let n = 512, d = noise, l = 0; ; l++) {
+      gl.texImage2D(gl.TEXTURE_2D, l, gl.RG16F, n, n, 0, gl.RG, gl.FLOAT, d); if (n === 1) break;
+      const h = n / 2, q = new Float32Array(h * h * 2);
+      for (let y = 0; y < h; y++) for (let x = 0; x < h; x++) for (let c = 0; c < 2; c++) q[(y * h + x) * 2 + c] = (d[(y * 2 * n + x * 2) * 2 + c] + d[(y * 2 * n + x * 2 + 1) * 2 + c] + d[((y * 2 + 1) * n + x * 2) * 2 + c] + d[((y * 2 + 1) * n + x * 2 + 1) * 2 + c]) / 4;
+      d = q; n = h;
+    } }, [["MIN_FILTER", "LINEAR_MIPMAP_LINEAR"], ["MAG_FILTER", "LINEAR"]]);
+  texture(2, () => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, Site.paintLeaves()); gl.generateMipmap(gl.TEXTURE_2D); }, [["MIN_FILTER", "LINEAR_MIPMAP_LINEAR"], ["MAG_FILTER", "LINEAR"], ["WRAP_S", "CLAMP_TO_EDGE"], ["WRAP_T", "CLAMP_TO_EDGE"]]);
+  const SM = matchMedia("(pointer: coarse)").matches ? 2048 : 4096, fbo = gl.createFramebuffer();
+  const smap = texture(0, () => gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM), [["MIN_FILTER", "LINEAR"], ["MAG_FILTER", "LINEAR"], ["COMPARE_MODE", "COMPARE_REF_TO_TEXTURE"], ["WRAP_S", "CLAMP_TO_EDGE"], ["WRAP_T", "CLAMP_TO_EDGE"]]);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, smap, 0); gl.drawBuffers([gl.NONE]);
 
-  // ---------- 見る場所 ----------
-  const DEG = Math.PI / 180;
-  // orbit: 中心を回る / look: その場で見回す
-  const VIEWS = {
-    "斜め前": { orbit: [0, .85, 0], yaw: .52, pitch: .12, dist: 10.5, fov: 38 },
-    "入口側": { orbit: [0, .85, 0], yaw: 0, pitch: .05, dist: 10.5, fov: 38 },
-    "端のドア側": { orbit: [0, .85, 0], yaw: 90 * DEG, pitch: .05, dist: 10.5, fov: 38 },
-    "真上": { orbit: [0, .5, 0], yaw: 0, pitch: 89 * DEG, dist: 11, fov: 38 },
-    "リビング": { look: [-1.75, 1.35, .3], yaw: 96 * DEG, pitch: .10, fov: 70 },
-    "寝室": { look: [2.02, .92, -.25], yaw: -88 * DEG, pitch: .02, fov: 72 },
-    "写真の角度": { look: [-7.26, 1.517, 12.171], yaw: .522, pitch: .046, roll: -.009, fov: 18.12, shift: [.0445, -.0076], hidden: true }
+  // ---------- 行列（列優先） ----------
+  const mat = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+  const axes = (yaw, pitch, roll = 0) => {
+    const [cy, sy, cp, sp, cr, sr] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch), Math.cos(roll), Math.sin(roll)];
+    const x = [cy, 0, sy], y = [sp * sy, cp, -sp * cy];
+    return [sub(mul(x, cr), mul(y, sr)), add(mul(x, sr), mul(y, cr)), [-cp * sy, sp, cp * cy]];
   };
-  const cam = {}; const show = { open: true, bones: false, inner: true };
-  let shadowDirty = true, queued = false;
-  const list = () => ["ground", "cords", "poles", ...(show.inner ? ["inner"] : []), ...(show.bones ? [] : ["fly", show.open ? "open" : "closed"])];
-  const drawParts = (names) => names.forEach((k) => { gl.bindVertexArray(parts[k].vao); gl.drawArrays(gl.TRIANGLES, 0, parts[k].n); });
+  const viewMat = (e, [x, y, z]) => new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]);
+  const persp = (fov, asp, n = .05, f = 160) => { const t = 1 / Math.tan(fov / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); };
+  const lightVP = (sun) => { const w = 7.6, v = viewMat(add(mul(sun, 16), [.6, 0, 1.2]), axes(Math.atan2(-sun[0], sun[2]), Math.asin(sun[1]))); return mat(new Float32Array([1 / w, 0, 0, 0, 0, 1 / w, 0, 0, 0, 0, -2 / 32, 0, 0, 0, -1, 1]), v); };
+
+  // ---------- 時間 ----------
+  const TIMES = {
+    day: { label: "昼", sun: norm([-.62, .80, .42]), sunC: [4.3, 3.9, 3.1], sky: [.66, .78, .66], gnd: [.27, .27, .16], fog: [.36, .45, .31], top: [.70, .84, .90], lamp: 0, fire: 0, expo: 1.12, stars: 0 },
+    dusk: { label: "夕方", sun: norm([-.80, .34, .50]), sunC: [2.5, 1.15, .42], sky: [.34, .30, .34], gnd: [.16, .12, .09], fog: [.27, .18, .14], top: [.42, .36, .46], lamp: .75, fire: .9, expo: 1.2, stars: 0 },
+    night: { label: "夜", sun: norm([.45, .78, -.30]), sunC: [.050, .068, .105], sky: [.020, .028, .046], gnd: [.010, .012, .014], fog: [.0075, .0105, .016], top: [.012, .018, .036], lamp: 1, fire: 1, expo: 1.75, stars: .8 }
+  };
+  const EYES = { adult: ["大人", 1.55], child: ["子ども", 1.0], sit: ["座る", .74] };
+  const state = { time: "day", eye: "adult", gear: true, open: true, inner: true };
+
+  // ---------- 天井の高さ（頭がぶつかる所ではかがむ） ----------
+  const CELL = .05, NX = 136, NZ = 84, X0 = -3.4, Z0 = -2.1;
+  const heights = (...meshes) => {
+    const g = new Float32Array(NX * NZ).fill(9);
+    for (const { v } of meshes) for (let i = 0; i < v.length; i += 45) {
+      const a = [v[i], v[i + 1], v[i + 2]], b = [v[i + 15], v[i + 16], v[i + 17]], c = [v[i + 30], v[i + 31], v[i + 32]];
+      if (Math.max(a[1], b[1], c[1]) < .3) continue;
+      const D = (b[0] - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (b[2] - a[2]); if (Math.abs(D) < 1e-7) continue;
+      const lo = (k, o, m) => clamp(Math.floor((Math.min(a[k], b[k], c[k]) - o) / CELL), 0, m - 1), hi = (k, o, m) => clamp(Math.ceil((Math.max(a[k], b[k], c[k]) - o) / CELL), 0, m - 1);
+      for (let x = lo(0, X0, NX); x <= hi(0, X0, NX); x++) for (let z = lo(2, Z0, NZ); z <= hi(2, Z0, NZ); z++) {
+        const px = X0 + x * CELL, pz = Z0 + z * CELL, s = ((px - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (pz - a[2])) / D, t = ((b[0] - a[0]) * (pz - a[2]) - (px - a[0]) * (b[2] - a[2])) / D;
+        if (s < -.01 || t < -.01 || s + t > 1.01) continue;
+        const y = a[1] + (b[1] - a[1]) * s + (c[1] - a[1]) * t; if (y > .3 && y < g[z * NX + x]) g[z * NX + x] = y;
+      }
+    }
+    return g;
+  };
+  const ceilFly = heights(tent.fly, tent.open), ceilInner = heights(tent.inner);
+  const inTent = (x, z) => { x = Math.abs(x); z = Math.abs(z); return x < S.endX && z < (x < S.footX ? S.footZ : S.footZ - (S.footZ - S.endZ) * (x - S.footX) / (S.endX - S.footX)); };
+  const inRoom = (x, z) => state.inner && x > .80 && x < 2.95 && Math.abs(z) < 1.69 - .173 * (x - .75);
+  const ceilAt = (x, z) => {
+    if (!inTent(x, z)) return 9; const g = inRoom(x, z) ? ceilInner : ceilFly; let m = 9;
+    for (const [a, b] of [[0, 0], [.12, 0], [-.12, 0], [0, .12], [0, -.12]]) { const i = Math.round((x + a - X0) / CELL), j = Math.round((z + b - Z0) / CELL); if (i >= 0 && j >= 0 && i < NX && j < NZ) m = Math.min(m, g[j * NX + i]); }
+    return m;
+  };
+
+  // ---------- ぶつかる所 ----------
+  const R = .20, trunks = forest.kinds.flatMap((k) => k.at.map(([x, z, s]) => [x, z, .24 * s])).filter(([x, z]) => Math.hypot(x, z) < 22);
+  const walls = () => {
+    const e = S.endX, f = S.footX, q = S.footZ, w = S.endZ, L = [[-e, -w, -f, -q], [-f, -q, f, -q], [f, -q, e, -w], [e, -w, e, w], [e, w, f, q], [-f, q, -e, w], [-e, w, -e, -w]];
+    if (state.open) L.push([-f, q, -1.08, q], [1.08, q, f, q]); else L.push([-f, q, f, q]);
+    if (state.inner) L.push([.80, -1.69, .80, -.88], [.80, .88, .80, 1.69]);
+    return L;
+  };
+  const resolve = (x, z) => {
+    for (let k = 0; k < 3; k++) {
+      const push = (px, pz, r) => { const dx = x - px, dz = z - pz, d = Math.hypot(dx, dz); if (d < r && d > 1e-6) { x = px + dx / d * r; z = pz + dz / d * r; } };
+      for (const [a, b, c, d] of walls()) { const t = clamp(((x - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2)); push(a + (c - a) * t, b + (d - b) * t, R); }
+      for (const [a, b, r] of trunks) push(a, b, r + R);
+      for (const [a, b, w, h] of [...(state.gear ? Site.gearBoxes : []), [Site.CAR[0], Site.CAR[1], .92, 2.35]]) {
+        const dx = x - a, dz = z - b;
+        if (Math.abs(dx) < w && Math.abs(dz) < h) { if (w - Math.abs(dx) < h - Math.abs(dz)) x = a + Math.sign(dx || 1) * (w + R); else z = b + Math.sign(dz || 1) * (h + R); }
+        else push(a + clamp(dx, -w, w), b + clamp(dz, -h, h), R);
+      }
+    }
+    const d = Math.hypot(x - 1, z - 2); if (d > 15) { x = 1 + (x - 1) / d * 15; z = 2 + (z - 2) / d * 15; }
+    return [x, z];
+  };
+  const LOW = .78; // これより天井が低い所へは進めない
+  const walk = (dx, dz) => {
+    const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .06));
+    for (let i = 0; i < n; i++) for (const [a, b] of [[dx / n, 0], [0, dz / n]]) {
+      const [x, z] = resolve(cam.x + a, cam.z + b), c = ceilAt(x, z);
+      if (inTent(x, z) !== inTent(cam.x, cam.z) && !(state.open && Math.abs(x) < 1.0 && z > 0)) continue;
+      if (c < LOW && c < ceilAt(cam.x, cam.z)) continue;
+      cam.x = x; cam.z = z;
+    }
+  };
+
+  // ---------- 場所 ----------
+  const PLACES = {
+    around: { label: "全体", orbit: true, yaw: -.35, pitch: .24, dist: 8.6 },
+    outside: { label: "サイト", x: -3.3, z: 6.5, yaw: .52, pitch: .06 },
+    living: { label: "リビング", x: .30, z: .85, yaw: -68 * DEG, pitch: .20 },
+    bed: { label: "寝室", x: 1.12, z: -.95, yaw: 140 * DEG, pitch: .42 },
+    fire: { label: "焚き火", x: -1.15, z: 6.35, yaw: 46 * DEG, pitch: .20 }
+  };
+  const cam = { x: 0, z: 0, y: 1.55, yaw: 0, pitch: 0, dist: 9, orbit: false };
+  const eyeGoal = () => Math.max(.5, Math.min(EYES[state.eye][1], ceilAt(cam.x, cam.z) - .13));
+
+  // ---------- 描画 ----------
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let adapt = 1, shadowDirty = true, scale = 1, clock = 0, slow = 0, count = 0;
+  const drawParts = (names) => names.forEach((k) => { const p = parts[k]; gl.bindVertexArray(p.vao); if (p.count) gl.drawArraysInstanced(gl.TRIANGLES, 0, p.n, p.count); else { gl.vertexAttrib4f(5, 0, 0, 1, 0); gl.drawArrays(gl.TRIANGLES, 0, p.n); } });
   const draw = () => {
-    queued = false;
-    const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr);
+    const t = TIMES[photo ? "day" : state.time], dpr = Math.min(devicePixelRatio || 1, 2) * scale, W = Math.max(1, Math.round(canvas.clientWidth * dpr)), H = Math.max(1, Math.round(canvas.clientHeight * dpr));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    gl.enable(gl.DEPTH_TEST);
+    const solid = ["poles", "fly", state.open ? "open" : "closed", ...(state.inner ? ["inner"] : []), ...(!photo ? ["car", "props", ...(state.gear ? ["gear"] : [])] : [])];
+    const LVP = lightVP(t.sun);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     if (shadowDirty) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(depth.p);
-      gl.uniformMatrix4fv(depth.u("uVP"), false, lightVP); drawParts(list().slice(2)); shadowDirty = false;
+      gl.uniformMatrix4fv(depth.u("uVP"), false, LVP); drawParts(solid); shadowDirty = false;
     }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(.81, .865, .875, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    // 下のボタンに隠れない範囲の中央にテントを置く
-    const bar = /shot/.test(location.hash) ? 0 : document.querySelector(".bar").offsetHeight, asp = W / H, free = 1 - bar / canvas.clientHeight;
-    let e, dist = cam.dist;
-    let fov = cam.fov * DEG;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const asp = W / H;
+    let fov = (asp < 1 ? 74 : 62) * DEG, e = [cam.x, cam.y, cam.z], yaw = cam.yaw, pitch = cam.pitch, roll = 0, off = [0, 0];
     if (cam.orbit) {
-      const a = asp / free; if (a < 1.6) dist *= Math.min(2.2, 1.6 / a);
-      e = add(cam.orbit, mul([-Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)], dist)); e[1] = Math.max(e[1], .15);
-    } else { e = cam.look; }
-    const P = persp(2 * Math.atan(Math.tan(fov / 2) / free), asp); P[8] = cam.shift ? cam.shift[0] : 0; P[9] = -(1 - free) + (cam.shift ? cam.shift[1] : 0);
-    const VP = mat(P, viewMat(e, cam.yaw, cam.pitch, cam.roll || 0));
-    gl.useProgram(main.p); gl.uniformMatrix4fv(main.u("uVP"), false, VP); gl.uniformMatrix4fv(main.u("uLight"), false, lightVP);
-    gl.uniform3fv(main.u("uEye"), e); gl.uniform3fv(main.u("uSun"), SUN); gl.uniform1i(main.u("uCover"), show.bones ? 0 : 1);
-    gl.bindTexture(gl.TEXTURE_2D, tex); drawParts(list());
-    if (!show.bones) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); drawParts(["net"]); gl.disable(gl.BLEND); }
+      fov = 44 * DEG; const d = cam.dist * clamp(1.25 / asp, 1, 1.55);
+      e = add([.3, .75, .5], mul([-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], d)); e[1] = Math.max(e[1], .3);
+    }
+    if (photo) { e = [-7.26, 1.517, 12.171]; yaw = .522; pitch = .046; roll = -.009; fov = 18.12 * DEG; off = [.0445, -.0076]; }
+    const ax = axes(yaw, pitch, roll), P = persp(fov, asp); P[8] = off[0]; P[9] = off[1];
+    const u = main.u, tan = Math.tan(fov / 2);
+    gl.useProgram(main.p); gl.uniformMatrix4fv(u("uVP"), false, mat(P, viewMat(e, ax))); gl.uniformMatrix4fv(u("uLight"), false, LVP);
+    for (const [k, v] of Object.entries({ uEye: e, uRight: ax[0], uSun: t.sun, uSunC: t.sunC, uSky: t.sky, uGnd: t.gnd, uFog: t.fog, uLamp: Site.LAMP, uFire: [Site.FIRE[0], .55, Site.FIRE[2]], uLampC: state.gear ? mul([2.5, 1.55, .72], t.lamp) : [0, 0, 0], uFireC: state.gear ? mul([7.5, 3.0, .80], t.fire) : [0, 0, 0] })) gl.uniform3fv(u(k), v);
+    gl.uniform4f(u("uRoad"), 10.4, 1.5, Site.CAR[0] + 1.6, Site.CAR[1] + .4);
+    for (const [k, v] of Object.entries({ uTime: clock, uCover: 1, uOpen: state.open ? 1 : 0, uSite: photo ? 0 : 1, uExpo: photo ? 1 : t.expo * adapt })) gl.uniform1f(u(k), v);
+    gl.uniform1i(u("uShadow"), 0); gl.uniform1i(u("uNoise"), 1); gl.uniform1i(u("uLeaf"), 2);
+    drawParts([...solid, "cords", ...(state.gear && !photo ? ["glow"] : []), ...(photo ? [] : [...woods, ...leaves]), ...(photo ? [] : ["ground"])]);
+    if (!photo) {
+      gl.useProgram(skyP.p); gl.uniform3fv(skyP.u("uR"), mul(ax[0], tan * asp)); gl.uniform3fv(skyP.u("uU"), mul(ax[1], tan)); gl.uniform3fv(skyP.u("uF"), mul(ax[2], -1));
+      gl.uniform3fv(skyP.u("uFog"), t.fog); gl.uniform3fv(skyP.u("uTop"), t.top); gl.uniform1f(skyP.u("uExpo"), t.expo * adapt); gl.uniform1f(skyP.u("uStars"), t.stars); gl.uniform1i(skyP.u("uNoise"), 1); drawParts(["sky"]); gl.useProgram(main.p);
+    }
+    gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); drawParts(["net"]);
+    if (!photo && state.gear && t.fire) { gl.blendFunc(gl.ONE, gl.ONE); drawParts(["flame"]); }
+    gl.depthMask(true); gl.disable(gl.BLEND);
   };
-  const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+
+  // ---------- 動かす ----------
+  const keys = new Set(), stick = { x: 0, y: 0 }; let last = 0, dirty = true, skip = false;
+  const frame = (now) => {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000), raw = now - last; last = now;
+    const has = (...k) => k.some((q) => keys.has(q)) ? 1 : 0;
+    let f = has("KeyW", "ArrowUp") - has("KeyS", "ArrowDown") - stick.y, s = has("KeyD", "ArrowRight") - has("KeyA", "ArrowLeft") + stick.x;
+    const m = Math.hypot(f, s); let moving = false;
+    if (m > .08 && !cam.orbit) {
+      const v = 1.7 * Math.min(1, m) * dt / m; walk((Math.sin(cam.yaw) * f + Math.cos(cam.yaw) * s) * v, (-Math.cos(cam.yaw) * f + Math.sin(cam.yaw) * s) * v); moving = true;
+      if (current) mark(null);
+    }
+    const g = eyeGoal(); if (!cam.orbit && Math.abs(g - cam.y) > .002) { cam.y += (g - cam.y) * (1 - Math.exp(-dt * 11)); moving = true; }
+    const want = !cam.orbit && inTent(cam.x, cam.z) ? { day: 2.1, dusk: 1.25, night: 1 }[state.time] : 1;
+    if (Math.abs(want - adapt) > .01) { adapt += (want - adapt) * (1 - Math.exp(-dt * 4)); moving = true; }
+    if (still.matches && !moving && !dirty) return;
+    if (!still.matches) clock += dt;
+    // 止まっているときは半分のコマ数で足りる
+    if (!moving && !dirty && (skip = !skip)) return;
+    // 重い端末では画面の細かさを下げる
+    if (moving && raw < 200) { slow += raw; if (++count === 24) { const a = slow / 24; if (a > 30 && scale > .5) scale = Math.max(.5, scale - .15); slow = count = 0; } }
+    dirty = false; draw();
+  };
+
+  // ---------- ボタン ----------
+  let current = null;
+  const mark = (k) => { current = k; for (const b of $("places").children) if (b.dataset.k) b.setAttribute("aria-pressed", b.dataset.k === k); };
+  const go = (k) => { const p = PLACES[k]; cam.orbit = !!p.orbit; if (p.orbit) cam.dist = p.dist; else { cam.x = p.x; cam.z = p.z; } cam.yaw = p.yaw; cam.pitch = p.pitch; cam.y = eyeGoal(); $("stick").hidden = cam.orbit; mark(k); dirty = true; };
+  const button = (box, text, fn, k) => { const b = document.createElement("button"); b.type = "button"; b.textContent = text; if (k) b.dataset.k = k; b.onclick = () => fn(b); box.append(b); return b; };
+  for (const [k, p] of Object.entries(PLACES)) button($("places"), p.label, () => go(k), k);
+  const setBtn = button($("places"), "設定", (b) => { const o = $("panel").hidden; $("panel").hidden = !o; b.setAttribute("aria-expanded", o); if (matchMedia("(pointer: coarse)").matches) $("stick").hidden = o || cam.orbit; dirty = true; });
+  setBtn.setAttribute("aria-expanded", "false"); setBtn.setAttribute("aria-controls", "panel");
+  const choose = (box, key, list) => { const bs = list.map(([k, label]) => { const b = button(box, label, () => set({ [key]: k })); b.dataset.v = k; return b; }); return () => bs.forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === state[key])); };
+  const sync = [choose($("setTime"), "time", Object.entries(TIMES).map(([k, t]) => [k, t.label])), choose($("setEye"), "eye", Object.entries(EYES).map(([k, e]) => [k, e[0]]))];
+  for (const [k, label] of [["gear", "装備を置く"], ["inner", "寝室を付ける"], ["open", "入口を開ける"]]) { const b = button($("setShow"), label, () => set({ [k]: !state[k] })); sync.push(() => b.setAttribute("aria-pressed", state[k])); }
+  function set(o) {
+    Object.assign(state, o); sync.forEach((f) => f()); shadowDirty = dirty = true;
+    [cam.x, cam.z] = resolve(cam.x, cam.z); // 装備を戻したときに、中に埋まらないようにする
+  }
 
   // ---------- 操作 ----------
-  const viewBtns = document.getElementById("views"), togs = document.getElementById("toggles");
-  const go = (name) => {
-    for (const k of ["orbit", "look", "roll", "dist", "shift"]) delete cam[k]; Object.assign(cam, VIEWS[name]);
-    [...viewBtns.children].forEach((b) => b.setAttribute("aria-pressed", b.textContent === name)); redraw();
-  };
-  const button = (box, text, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.onclick = () => fn(b); box.append(b); return b; };
-  Object.keys(VIEWS).filter((k) => !VIEWS[k].hidden).forEach((k) => button(viewBtns, k, () => go(k)));
-  for (const [key, text] of [["open", "入口を開ける"], ["inner", "寝室を付ける"], ["bones", "骨組みだけ"]])
-    button(togs, text, (b) => { show[key] = !show[key]; b.setAttribute("aria-pressed", show[key]); shadowDirty = true; redraw(); }).setAttribute("aria-pressed", show[key]);
-
+  const hint = $("hint"), hideHint = () => hint.classList.add("is-off");
+  hint.textContent = matchMedia("(pointer: coarse)").matches ? "左の丸で歩く、画面をなぞって見回す" : "W A S D か矢印キーで歩く、ドラッグで見回す";
+  setTimeout(hideHint, 9000);
   const pts = new Map(); let pinch = 0;
-  const zoom = (f) => { if (cam.orbit) cam.dist = clamp(cam.dist * f, 4.5, 20); else cam.fov = clamp(cam.fov * f, 35, 90); redraw(); };
   canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
   canvas.addEventListener("pointermove", (e) => {
     const p = pts.get(e.pointerId); if (!p) return;
-    const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(pinch / d); pinch = d; return; }
-    const s = cam.orbit ? .006 : -.004;
-    cam.yaw += dx * s; cam.pitch = cam.orbit ? clamp(cam.pitch + dy * s, .01, 1.555) : clamp(cam.pitch + dy * s, -1.3, 1.3); redraw();
+    const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); dirty = true;
+    if (pts.size === 2 && cam.orbit) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) cam.dist = clamp(cam.dist * pinch / d, 5, 11); pinch = d; return; }
+    const k = cam.orbit ? .006 : -.0042; cam.yaw += dx * k; cam.pitch = cam.orbit ? clamp(cam.pitch + dy * k, .02, 1.0) : clamp(cam.pitch + dy * k, -1.3, 1.3);
   });
   for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, (e) => { pts.delete(e.pointerId); pinch = 0; });
-  canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoom(Math.exp(e.deltaY * .001)); }, { passive: false });
-  addEventListener("resize", redraw);
-  canvas.addEventListener("webglcontextlost", () => location.reload());
+  canvas.addEventListener("wheel", (e) => { e.preventDefault(); if (cam.orbit) { cam.dist = clamp(cam.dist * Math.exp(e.deltaY * .001), 5, 11); dirty = true; } }, { passive: false });
+  const st = $("stick"), knob = st.firstElementChild; let sid = null;
+  const moveStick = (e) => { const r = st.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const d = Math.max(1, Math.hypot(x, y)); stick.x = x / d; stick.y = y / d; knob.style.transform = `translate(${stick.x * 34}px,${stick.y * 34}px)`; };
+  st.addEventListener("pointerdown", (e) => { sid = e.pointerId; st.setPointerCapture(sid); moveStick(e); hideHint(); });
+  st.addEventListener("pointermove", (e) => { if (e.pointerId === sid) moveStick(e); });
+  for (const t of ["pointerup", "pointercancel"]) st.addEventListener(t, (e) => { if (e.pointerId === sid) { sid = null; stick.x = stick.y = 0; knob.style.transform = ""; } });
+  addEventListener("keydown", (e) => { if (e.ctrlKey || e.metaKey || e.altKey || !/^(Key[WASD]|Arrow)/.test(e.code)) return; e.preventDefault(); if (cam.orbit) go("outside"); keys.add(e.code); hideHint(); });
+  addEventListener("keyup", (e) => keys.delete(e.code)); addEventListener("blur", () => keys.clear());
+  addEventListener("resize", () => { dirty = true; });
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); location.reload(); });
 
-  go("斜め前");
-  window.tentWalk = { build, go, show, S, refresh: () => { shadowDirty = true; draw(); } };
+  if (photo) for (const q of ["bar", "hint", "stick"]) $(q).hidden = true;
+  set({}); go("outside"); requestAnimationFrame(frame);
+  window.tentWalk = { go, set, state, cam, walk, build, ceilAt, inTent, draw: () => { cam.y = eyeGoal(); draw(); } };
 })();

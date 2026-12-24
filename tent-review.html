@@ -761,6 +761,7 @@
     /* =========================================================
        商品データ
        ・about … どんなテントか、why / features … 評価が高い理由とその中身、sources … 参考にしたページ [名前, URL]
+       ・walk … 3Dで中を歩けるページ（あるテントだけ）
        ・outer … 設営サイズ [長さ, 幅, 高さ] cm、inner … 寝室 [幅, 奥行, 高さ] cm。不明なら null
        ・front … 寝室の前が狭いテントで、図の「リビング」を「前室」と書きたいとき
        ・affiliate … 楽天アフィリエイトなどで発行した「画像リンクのHTML」をそのまま貼る欄。
@@ -778,6 +779,7 @@
     const TENTS = [
       {
         id: "landnest-shelter",
+        walk: "tent-walk.html",
         name: "ランドネストシェルター",
         maker: "スノーピーク",
         type: "2ルーム",
@@ -1552,6 +1554,7 @@
         </section>
         <p class="caution"><b>買う前に確認</b>${mk(t.caution)}</p>
         <div class="cta">
+          ${t.walk ? `<a class="btn" href="${t.walk}" style="grid-column:1/-1">林間サイトで中を歩いてみる（3D）</a>` : ""}
           <a class="btn main" href="${t.officialUrl}" target="_blank" rel="noopener noreferrer">公式ページで写真と在庫を見る</a>
           <a class="btn" href="${amazonHref(t.amazonUrl)}" target="_blank" rel="${AMAZON_TAG ? "nofollow sponsored noopener" : "noopener noreferrer"}">${t.amazonUrl.includes("/dp/") ? "Amazonで見る" : "Amazonで探す"}</a>
           <a class="btn" href="${t.rakutenUrl}" target="_blank" rel="noopener noreferrer">楽天市場で探す</a>
