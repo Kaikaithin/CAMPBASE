@@ -56,18 +56,20 @@
 
   const FIRE = [.35, .42, 5.35];
   // tent … CampModels.create の結果。ceil(x, z) … 外の布の高さ（ランタンを下げる位置に使う）
-  const buildGear = (tent, ceil) => {
-    const spin = tent.turn && !tent.dome, all = new Mesh(), glowAll = new Mesh(), boxes = []; let m = new Mesh(), glow = new Mesh();
+  // inside … true なら、テントの中に収まる物だけ（展示室用）
+  const buildGear = (tent, ceil, inside = false) => {
+    const spin = tent.turn && (inside || !tent.dome), all = new Mesh(), glowAll = new Mesh(), boxes = []; let m = new Mesh(), glow = new Mesh();
     // 2ルームは中のリビングに、ドーム型は外に食卓を置く
-    const set = tent.dome ? { table: [-3.1, 2.7], shelf: [-3.35, 1.25], cooler: [-2.55, 1.35], lamp: null } : tent.set;
+    const set = tent.dome && inside ? { cooler: tent.porch } : tent.dome ? { table: [-3.1, 2.7], shelf: [-3.35, 1.25], cooler: [-2.55, 1.35], lamp: null } : tent.set;
     const T = set.table, cx = set.chairX ?? .77, box0 = (x, z, w, h) => boxes.push(spin ? [z, -x, h, w] : [x, z, w, h]);
+    let lamp; const c1 = chair(col.sand), c2 = chair(col.olive);
+    if (T) {
     // テーブル 70×120cm、高さ50cm
     for (let i = 0; i < 7; i++) box(m, [T[0] - .30 + i * .10, .49, T[1]], [.094, .018, 1.2], mul(col.wood, .94 + .1 * rnd()), WOODEN);
     for (const s of [-1, 1]) for (const e of [-1, 1]) m.tube([[T[0] + s * .27, .48, T[1] + e * .48], [T[0] - s * .27, .01, T[1] + e * .52]], .011, col.black, METAL);
     for (const e of [-1, 1]) m.tube([[T[0] - .30, .47, T[1] + e * .48], [T[0] + .30, .47, T[1] + e * .48]], .010, col.black, METAL);
     box0(T[0], T[1], .36, .60);
     // イス4脚（リビングが狭いテントは、寝室側の2脚だけ）
-    const c1 = chair(col.sand), c2 = chair(col.olive);
     if (!set.two) { stamp(m, c1, [T[0] - cx, 0, T[1] + .36], 0); stamp(m, c2, [T[0] - cx, 0, T[1] - .36], 0); box0(T[0] - cx, T[1], .32, .66); }
     stamp(m, c2, [T[0] + cx, 0, T[1] + .33], Math.PI - .08); stamp(m, c1, [T[0] + cx, 0, T[1] - .40], Math.PI + .06); box0(T[0] + cx, T[1] - .03, .30, .64);
     // 食器
@@ -75,11 +77,11 @@
     for (const [x, z] of [[-.20, .34], [-.20, -.34], [.20, .34], [.20, -.36]]) { can(m, at(x, z), (t) => .075 + .03 * t, .022, col.cream); can(m, at(x + .02, z + .17), .036, .075, col.alu, METAL, 14); }
     const pot = at(0, -.02); can(m, pot, .10, .10, col.black, METAL); can(m, add(pot, [0, .10, 0]), (t) => .104 - .08 * t, .03, col.black, METAL); can(m, add(pot, [0, .13, 0]), .014, .025, col.wood);
     // ランタン：2ルームは天井から下げ、ドーム型は食卓に置く
-    let lamp;
     if (set.lamp) {
       const [x, , z] = set.lamp, h = spin ? ceil(z, -x) : ceil(x, z); lamp = [x, Math.min(set.lamp[1], h - .34), z];
       lantern(m, glow, [x, lamp[1] - .08, z], 1.1); m.tube([[x, lamp[1] + .15, z], [x, h, z]], .003, col.black, HARD, 5);
     } else { lamp = add(at(0, .20), [0, .12, 0]); lantern(m, glow, at(0, .20), 1.1); }
+    } else { lamp = [set.cooler[0], .49, set.cooler[1]]; lantern(m, glow, [set.cooler[0], .413, set.cooler[1]], 1.1); }
     // 棚と、その上の道具
     if (set.shelf) {
       const [X, Z] = set.shelf;
@@ -111,6 +113,7 @@
     };
     pad((x) => -mid(x), 1.86, 1.58, col.navy); pad(() => -(W + .02) / 2, kid, kid === 1.86 ? 1.15 : 1.0, col.rust); pad(() => (W + .02) / 2, kid, kid === 1.86 ? 1.15 : 1.0, [.62, .52, .24]); pad(mid, 1.86, 1.58, col.olive);
     if (tent.turn) stamp(m, bed, [0, 0, 0], Math.PI / 2); else stamp(m, bed, [0, 0, 0]);
+    if (inside) return { gear: m, glow, lamp, boxes };
     // 焚き火台と薪
     const [fx, , fz] = FIRE, plate = (r, y, c) => range(4, (t) => [fx + Math.cos(t * 6.2832 + .785) * r, y, fz + Math.sin(t * 6.2832 + .785) * r]);
     m.grid([plate(.30, .40), plate(.09, .18)], [.42, .42, .42], METAL, [fx, .9, fz]); m.grid([plate(.305, .398), plate(.095, .178)], [.36, .36, .36], METAL, [fx, .9, fz]);

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="テント10選のテントを、同じ縮尺で並べた3Dの展示室です。歩いて大きさを見比べたり、中に入って装備を置いた広さを確かめたりできます。" />
+<title>テントの展示室｜CAMP BASE</title>
+<link rel="icon" type="image/png" href="image/icon-512.png">
+<style>
+  :root { color-scheme: light; --ink: #1f1f1e; --sub: #57544e; --line: #e3dfd5; --edge: #b9b4a8; --green: #2d5a3f; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #4b5249; color: var(--ink); font: 14px/1.6 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; -webkit-user-select: none; user-select: none; }
+  body { display: flex; flex-direction: column; }
+  canvas { display: block; flex: 1; min-height: 0; width: 100%; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  button { min-height: 44px; padding: 0 12px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--edge); border-radius: 6px; cursor: pointer; }
+  button[aria-pressed="true"], button[aria-expanded="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .back { position: fixed; left: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); display: flex; align-items: center; min-height: 44px; padding: 0 14px; background: #fff; border-radius: 6px; color: var(--ink); text-decoration: none; }
+  .hint { position: fixed; left: 50%; top: calc(66px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 6px 14px; background: rgb(20 24 20 / .72); color: #fff; border-radius: 6px; text-align: center; transition: opacity .5s; pointer-events: none; }
+  .hint.is-off { opacity: 0; }
+  .bar { position: relative; flex: none; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; }
+  .stick { position: fixed; left: 22px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); width: 112px; height: 112px; border-radius: 50%; background: rgb(255 255 255 / .28); border: 2px solid rgb(255 255 255 / .65); touch-action: none; display: none; }
+  .stick i { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: rgb(255 255 255 / .85); }
+  @media (pointer: coarse) { .stick { display: block; } }
+  .stick[hidden], [hidden] { display: none !important; }
+  #fail { position: fixed; inset: 35% 24px auto; color: #fff; text-align: center; }
+  .in { max-width: 640px; margin: 0 auto; }
+  .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-height: 50px; margin: 0 0 8px; }
+  .now b { font-size: 16px; }
+  .now span { color: var(--sub); font-size: 13px; }
+  .row { display: flex; gap: 6px; margin-top: 6px; }
+  .row > * { flex: 1 1 0; padding: 0 4px; white-space: nowrap; }
+  .row a { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--green); border: 1px solid var(--edge); border-radius: 6px; text-decoration: none; }
+  .stick { bottom: calc(192px + env(safe-area-inset-bottom, 0px)); }
+  .load { position: fixed; left: 0; right: 0; top: 38%; margin: 0; text-align: center; color: #fff; font-size: 16px; }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="テントを左右に並べた展示室の3D表示"></canvas>
+<p id="fail" hidden>お使いのブラウザでは3Dを表示できませんでした。</p>
+<p class="load" id="load" role="status">テントを並べています</p>
+<a class="back" id="back" href="tent-review.html#hall">テント10選へ戻る</a>
+<p class="hint" id="hint" role="status"></p>
+<div class="stick" id="stick" aria-hidden="true"><i></i></div>
+<div class="bar" id="bar"><div class="in">
+  <p class="now" id="now" aria-live="polite"></p>
+  <div class="row">
+    <button type="button" id="prev">前のテント</button>
+    <button type="button" id="enter">中に入る</button>
+    <button type="button" id="next">次のテント</button>
+  </div>
+  <div class="row">
+    <button type="button" id="all">全体</button>
+    <a id="read">紹介を読む</a>
+    <a id="forest">林間サイトで見る</a>
+  </div>
+</div></div>
+<script src="tent-shelter.js"></script>
+<script src="tent-models.js"></script>
+<script src="tent-site.js"></script>
+<script src="tent-engine.js"></script>
+<script src="tent-hall.js"></script>
+</body>
+</html>
