@@ -270,7 +270,7 @@
     let f = has("KeyW", "ArrowUp") - has("KeyS", "ArrowDown") - stick.y, s = has("KeyD", "ArrowRight") - has("KeyA", "ArrowLeft") + stick.x;
     const m = Math.hypot(f, s); let moving = false;
     if (m > .08 && !cam.orbit) {
-      const v = 1.7 * Math.min(1, m) * dt / m; walk((Math.sin(cam.yaw) * f + Math.cos(cam.yaw) * s) * v, (-Math.cos(cam.yaw) * f + Math.sin(cam.yaw) * s) * v); moving = true;
+      const v = 2.6 * Math.min(1, m) * dt / m; walk((Math.sin(cam.yaw) * f + Math.cos(cam.yaw) * s) * v, (-Math.cos(cam.yaw) * f + Math.sin(cam.yaw) * s) * v); moving = true;
       if (current) mark(null);
     }
     const g = eyeGoal(); if (!cam.orbit && Math.abs(g - cam.y) > .002) { cam.y += (g - cam.y) * (1 - Math.exp(-dt * 11)); moving = true; }
