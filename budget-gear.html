@@ -28,33 +28,78 @@
     .block .lead { color: var(--text-sub); margin-bottom: 20px; }
     .en { font-family: var(--en); font-weight: 800; }
 
-    .packs { display: grid; gap: 20px; }
-    .pack { position: relative; display: flex; flex-direction: column; border: 1px solid var(--border-line); border-radius: 12px; overflow: hidden; }
-    .pack.pick { border: 2px solid var(--brand-red); }
-    .pack > img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-    .pack-badge { position: absolute; left: 12px; top: 12px; padding: 4px 12px; border-radius: 999px; background: var(--brand-red); color: #fff; font-size: .8125rem; font-weight: 700; }
-    .pack-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
-    .pack-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .pack h3 { font-family: var(--en); font-size: 1.375rem; font-weight: 800; line-height: 1.4; }
-    .pack h3 small { display: block; font-size: .75rem; color: var(--text-sub); line-height: 1.4; }
-    .pack-budget { font-size: .8125rem; font-weight: 700; color: var(--accent-green); }
-    .pack-copy { font-weight: 700; line-height: 1.6; margin-bottom: 10px; }
-    .pack li { position: relative; padding-left: 1.4em; font-size: .9375rem; line-height: 1.7; }
-    .pack li::before { content: ""; position: absolute; left: .2em; top: .5em; width: .75em; height: .4em; border: solid var(--accent-green); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
-    .pack-for { margin: 10px 0 14px; font-size: .8125rem; color: var(--text-sub); line-height: 1.7; }
-    .pack-total { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-line); font-size: .8125rem; font-weight: 700; }
-    .pack-total b { font-family: var(--en); font-size: 1.75rem; font-weight: 800; line-height: 1.4; margin-left: 8px; }
-    .pack .btn { margin-top: 10px; }
+    /* キャンプ場の舞台。箱を開けると道具が出て、その予算のキャンプが組み上がる */
+    .stage { position: relative; margin-top: 28px; scroll-margin-top: -16px; overflow: hidden; overflow: clip; isolation: isolate; color: #fff; --ground: #24402f; --far: #5b5570; --mid: #2c4a43; background: #24402f; }
+    .stage[data-pack="starter"] { --ground: #6f9a5f; --far: #a3c3a4; --mid: #7fa877; color: var(--text-main); }
+    .stage[data-pack="comfort"] { --ground: #1c3327; --far: #24384f; --mid: #1b2f33; }
+    .stage .air { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .9s; }
+    .stage[data-pack="starter"] .day, .stage[data-pack="balance"] .dusk, .stage[data-pack="comfort"] .night { opacity: 1; }
+    .day { background: linear-gradient(#8fc6e3, #e6f2f5 62%); }
+    .dusk { background: linear-gradient(#25364f, #37456b 16%, #7d5577 28%, #e08a62 40%); }
+    .night { background: linear-gradient(#0f1a2b, #1f3050 62%); }
+    .night i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #f4ead2; animation: twinkle 3.4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .25; } }
+    .orb { position: absolute; z-index: -1; right: 6%; top: 100px; width: 36px; height: 36px; border-radius: 50%; background: #ffd25e; box-shadow: 0 0 40px 12px rgb(255 214 110 / .55); transition: transform .9s cubic-bezier(.4,0,.2,1), background .9s, box-shadow .9s; }
+    .stage[data-pack="balance"] .orb { transform: translateY(52px); background: #ffb45e; }
+    .stage[data-pack="comfort"] .orb { background: #f7e8bd; box-shadow: 0 0 30px 4px rgb(247 232 189 / .3); transform: scale(.8); }
+    .stage h2 { padding-top: 32px; font-size: 1.625rem; font-weight: 800; line-height: 1.4; transition: color .6s; }
+    .stage .wrap { position: relative; z-index: 1; }
+    .stage .wrap > p { font-size: .9375rem; font-weight: 500; transition: color .6s; }
+    .scene { position: relative; width: min(100%, 700px); margin: 0 auto; }
+    .scene > svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+    .land { position: absolute; left: 50%; top: 0; width: 100vw; height: 58.8%; transform: translateX(-50%); pointer-events: none; }
+    .land svg { position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); width: max(100%, 890px); height: 130px; }
+    .land::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 900px; background: var(--ground); transition: background .9s; }
+    .land .far { fill: var(--far); } .land .mid { fill: var(--mid); } .land path { transition: fill .9s; }
+    .gear { cursor: pointer; outline: none; }
+    .gear > g, .who > g { transform-box: fill-box; transform-origin: 50% 100%; }
+    .gear .hit { fill: transparent; }
+    .gear:focus-visible .hit { stroke: #fff; stroke-width: 3; }
+    @media (hover: hover) { .gear:hover > g { filter: brightness(1.12); } }
+    .off { display: none; }
+    .glow { opacity: 0; transition: opacity .9s; pointer-events: none; }
+    .stage[data-pack="balance"] .glow { opacity: .75; } .stage[data-pack="comfort"] .glow { opacity: 1; }
+    .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame .7s ease-in-out infinite alternate; }
+    .flame + .flame { animation-duration: .5s; }
+    @keyframes flame { to { transform: scale(.9, 1.16) skewX(3deg); } }
+    .tag { position: absolute; z-index: 3; width: max-content; max-width: 236px; padding: 8px 12px; border-radius: 10px; background: #fff; color: var(--text-main); font-size: .8125rem; font-weight: 700; line-height: 1.5; transform: translate(-50%, -100%); box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+    .tag b { font-family: var(--en); font-weight: 800; }
+    .tag a { display: flex; align-items: center; min-height: 44px; margin-bottom: -8px; color: var(--accent-green); text-underline-offset: 4px; }
+
+    .boxes { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 780px; margin: 0 auto; padding: 34px 12px 28px; }
+    .box { --c: #c8792b; --d: #a45f1d; position: relative; padding: 0; border: 0; background: none; color: #fff; text-align: center; cursor: pointer; transition: transform .35s cubic-bezier(.3,1.5,.5,1); -webkit-tap-highlight-color: transparent; }
+    .box.starter { --c: #2d6f4c; --d: #1f5037; } .box.balance { --c: #d93829; --d: #a92619; } .box.comfort { --c: #3c5d9c; --d: #2a4376; }
+    .box > span { display: block; }
+    .box .in, .box .lid { pointer-events: none; }
+    .box .in { position: absolute; left: 3%; right: 3%; top: 6px; height: 24px; border-radius: 50%; background: #1c1712; opacity: 0; transition: opacity .15s; }
+    .box .in::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 50%; height: 48px; background: linear-gradient(to top, rgb(255 224 140 / .75), rgb(255 224 140 / 0)); clip-path: polygon(14% 100%, 86% 100%, 100% 0, 0 0); }
+    .box .lid { position: relative; z-index: 2; height: 18px; margin: 0 -3px; border-radius: 6px 6px 3px 3px; background: var(--c); box-shadow: inset 0 -5px 0 var(--d); transform-origin: 0 100%; transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+    .box .body { position: relative; z-index: 1; min-height: 104px; padding: 10px 4px 20px; border-radius: 0 0 8px 8px; background: linear-gradient(90deg, var(--d) 0 5%, var(--c) 5% 95%, var(--d) 95%); }
+    .box .name { display: block; font-family: var(--en); font-size: clamp(.875rem, 4vw, 1.375rem); font-weight: 800; line-height: 1.4; }
+    .box .cap { display: block; font-size: .75rem; font-weight: 700; line-height: 1.5; }
+    .box .yen { display: inline-block; margin-top: 6px; padding: 1px 8px; border-radius: 4px; background: #fff; color: var(--text-main); font-family: var(--en); font-size: clamp(.8125rem, 3.8vw, 1.25rem); font-weight: 800; line-height: 1.6; }
+    .box .flag { position: absolute; z-index: 3; left: 50%; bottom: -13px; padding: 2px 12px; border-radius: 999px; background: var(--marker); color: var(--text-main); font-size: .75rem; font-weight: 800; transform: translateX(-50%); white-space: nowrap; }
+    .box:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 8px; }
+    .box[aria-pressed="true"] { transform: translateY(-6px); }
+    .box[aria-pressed="true"] .in { opacity: 1; }
+    .box[aria-pressed="true"] .lid { transform: translate(-5%, -8px) rotate(-11deg); }
+    @media (hover: hover) { .box[aria-pressed="false"]:hover .lid { transform: translateY(-5px) rotate(-5deg); } .box[aria-pressed="false"]:hover .in { opacity: 1; } }
+
+    .won { display: grid; gap: 14px; padding: 24px 0 0; }
+    .won h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.5; }
+    .won-total { font-weight: 700; font-size: .875rem; }
+    .won-total b { display: block; font-family: var(--en); font-size: 2.75rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .won ul { display: grid; gap: 4px; }
+    .won li { position: relative; padding-left: 1.6em; font-weight: 500; line-height: 1.7; }
+    .won li::before { content: ""; position: absolute; left: .2em; top: .55em; width: .8em; height: .42em; border: solid var(--accent-green); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+    .won .for { font-size: .875rem; color: var(--text-sub); }
     .btn.line { border: 1px solid var(--accent-green); color: var(--accent-green); background: #fff; }
     .btn.line:hover { background: var(--accent-green-soft); }
 
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border-line); position: sticky; top: 60px; z-index: 5; background: #fff; }
     .tabs button { min-height: 52px; padding: 6px 2px; border: 0; border-bottom: 3px solid transparent; background: none; font-family: var(--en); font-size: .875rem; font-weight: 700; color: var(--text-sub); }
     .tabs [aria-selected="true"] { color: var(--brand-red); border-bottom-color: var(--brand-red); }
-    .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding: 16px 0 4px; }
-    .sum b { font-family: var(--en); font-size: 2rem; font-weight: 800; line-height: 1.3; }
-    .sum span { font-size: .875rem; font-weight: 700; color: var(--text-sub); }
-    .change { max-width: 44em; }
     .cat { margin-top: 22px; }
     .cat h3 { font-size: 1rem; font-weight: 800; padding-bottom: 6px; border-bottom: 1px solid var(--border-line); }
     .cat > p { margin-top: 10px; font-size: .875rem; color: var(--text-sub); }
@@ -67,6 +112,8 @@
     .item h4 { font-size: .9375rem; font-weight: 700; line-height: 1.5; }
     .item .price { font-family: var(--en); font-weight: 800; }
     .item .price small { font-size: .75rem; font-weight: 600; color: var(--text-sub); margin-left: 6px; }
+    .item.hello { animation: hello 1.6s; }
+    @keyframes hello { 0%, 60% { background: var(--marker); } }
     .item .from { font-size: .75rem; font-weight: 700; color: var(--amber); }
     .item .why { font-size: .875rem; line-height: 1.65; }
     .item .go { display: flex; flex-wrap: wrap; gap: 0 18px; }
@@ -89,10 +136,22 @@
     @media (min-width: 768px) {
       .block { padding-top: 56px; }
       .block h2, .next h2 { font-size: 1.75rem; }
-      .packs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+      .stage h2 { padding-top: 44px; font-size: 2.25rem; }
+      .stage .wrap { text-align: center; }
+      .scene { width: 760px; margin-top: -28px; }
+      .land svg { width: max(100%, 1300px); height: 190px; }
+      .orb { right: 12%; top: 84px; width: 44px; height: 44px; }
+      .stage[data-pack="balance"] .orb { transform: translateY(116px); }
+      .boxes { gap: 28px; padding: 48px 12px 40px; }
+      .box .body { min-height: 122px; padding-top: 12px; }
+      .won { grid-template-columns: 1.1fr 1fr auto; gap: 8px 48px; align-items: center; padding-top: 36px; }
+      .won-total b { font-size: 3.25rem; }
       .items { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
       .item + .item { border-top: 0; }
       .tabs button { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stage *, .stage *::after, .item.hello { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -100,7 +159,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="index.html" class="brand-logo">CAMP BASE <span class="brand-sub">GEAR</span></a>
-      <nav class="header-nav" aria-label="ページ内の移動"><a href="#packs">3つのパック</a><a href="#detail">セットの中身</a><a href="#next">次の準備</a></nav>
+      <nav class="header-nav" aria-label="ページ内の移動"><a href="#packs">3つの箱</a><a href="#detail">箱の中身</a><a href="#next">次の準備</a></nav>
     </div>
   </header>
 
@@ -113,19 +172,33 @@
     </div>
   </div>
 
-  <main class="wrap">
+  <div class="wrap">
     <nav class="crumb" aria-label="現在の位置"><a href="index.html">CAMP BASE</a> › ファミリーキャンプセット</nav>
     <p class="note">このページはアフィリエイト広告を利用しています。</p>
+  </div>
 
-    <section class="block" id="packs">
-      <h2>予算で選べる、3つのパック</h2>
-      <p class="lead">どれも大人2人と子ども2人の4人分です。</p>
-      <div class="packs" id="packList"></div>
-      <noscript><p>パックの表示にはJavaScriptが必要です。</p></noscript>
-    </section>
+  <section class="stage" id="packs" data-pack="balance" aria-labelledby="packsTitle">
+    <div class="air day"></div><div class="air dusk"></div><div class="air night" id="stars"></div><div class="orb"></div>
+    <div class="wrap">
+      <h2 id="packsTitle">どの箱をあける？</h2>
+      <p>予算で選べる4人分のキャンプ用品。箱をあけると、中の道具でキャンプができあがります。</p>
+    </div>
+    <div class="scene" id="scene">
+      <div class="land"><svg viewBox="0 0 1300 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="far" d="M0 190V104C110 60 190 62 300 100S500 118 600 82S760 60 860 104S1060 20 1160 40S1260 92 1300 100V190Z"/>
+        <path class="mid" d="M0 190V150H1300V190ZM10 85L24 122H18L30 152H-10L2 122H-4ZM59 94L71 126H66L76 152H42L52 126H47ZM97 70L114 115H107L121 152H73L87 115H80ZM141 95L153 126H148L158 152H124L134 126H129ZM197 99L208 128H204L213 152H181L190 128H186ZM240 65L258 113H251L266 152H214L229 113H222ZM284 97L296 127H291L300 152H268L277 127H272ZM340 67L358 114H351L365 152H315L329 114H322ZM377 77L393 118H386L399 152H355L368 118H361ZM418 107L428 132H424L431 152H405L412 132H408ZM467 103L477 130H473L481 152H453L461 130H457ZM515 114L523 135H520L526 152H504L510 135H507ZM559 102L569 130H565L574 152H544L553 130H549ZM608 107L617 132H614L621 152H595L602 132H599ZM656 102L667 129H662L671 152H641L650 129H645ZM701 111L710 134H706L713 152H689L696 134H692ZM749 84L763 122H758L769 152H729L740 122H735ZM790 92L803 125H798L808 152H772L782 125H777ZM836 107L846 132H842L849 152H823L830 132H826ZM883 93L895 125H890L900 152H866L876 125H871ZM938 95L950 126H945L955 152H921L931 126H926ZM967 81L982 120H976L988 152H946L958 120H952ZM1031 82L1046 120H1040L1052 152H1010L1022 120H1016ZM1075 81L1090 120H1084L1096 152H1054L1066 120H1060ZM1118 88L1131 123H1126L1137 152H1099L1110 123H1105ZM1160 73L1177 116H1170L1183 152H1137L1150 116H1143ZM1211 73L1228 116H1221L1234 152H1188L1201 116H1194ZM1250 90L1263 124H1258L1268 152H1232L1242 124H1237ZM1297 81L1312 120H1306L1318 152H1276L1288 120H1282Z"/></svg></div>
+      <svg viewBox="0 70 640 330" id="camp" role="group" aria-label="選んだ箱の道具でできあがるキャンプの絵"></svg>
+      <div class="tag" id="tag" hidden></div>
+    </div>
+    <div class="boxes" id="boxes" role="group" aria-label="箱を選ぶ"></div>
+    <noscript><p class="wrap">箱の中身の表示にはJavaScriptが必要です。</p></noscript>
+  </section>
+
+  <main class="wrap">
+    <div class="won" id="won" aria-live="polite"></div>
 
     <section class="block" id="detail">
-      <h2>セットの中身</h2>
+      <h2>箱の中身、ぜんぶ</h2>
       <div class="tabs" id="tabs" role="tablist" aria-label="パックを選ぶ"></div>
       <div id="panel" role="tabpanel" tabindex="-1"></div>
       <p class="without"><b>合計に含まれない物：</b>送料、食材、薪、ランタンの単一電池、焼き網、焚き火シート、テントの下に敷くブルーシート、キャンプ場の利用料。カセットコンロ、鍋、食器は家の物を使う前提です。</p>
@@ -199,18 +272,18 @@
     const CATS = { tent: "テント", sleep: "寝袋・マット", seat: "テーブル・チェア", light: "ランタン", cook: "調理用品・焚き火" };
     // items は [商品, 個数]。none は、そのパックに入っていない分類に出す一言
     const PACKS = [
-      { id: "starter", name: "STARTER", budget: "5万円以下", img: "image/budget/pack-starter.webp", alt: "林の中のキャンプ場に張られたドーム型テント",
+      { id: "starter", name: "STARTER", budget: "5万円以下",
         copy: "まずは家族キャンプを始めてみたい", points: ["寝る道具とランタン、焚き火台にしぼった", "食事はレジャーシートに座って", "夏の平地で使える寝袋"], target: "道具を最小限にして、夏に1回行ってみたい家族",
         change: "眠る場所と明かり、焚き火だけを買い、あとは家の物で済ませるセットです。",
         items: [["fieldoor", 1], ["leepwei", 4], ["eva", 4], ["lepro", 1], ["onoe", 1]],
         none: { seat: "このパックには入っていません。家のレジャーシートで代用します。" }, cookNote: "クーラーボックスは入っていません。家の保冷バッグで代用します。" },
-      { id: "balance", name: "BALANCE", budget: "5〜8万円", pick: true, img: "image/budget/pack-balance.webp", alt: "テントの前でテーブルを囲んで食事をする4人家族",
+      { id: "balance", name: "BALANCE", budget: "5〜8万円", pick: true,
         copy: "価格も快適性も妥協したくない", points: ["4人ともイスに座って食べられる", "子ども用の低いイスが2脚付く", "寝袋が少し暖かくなり、クーラーも付く"], target: "年に2〜4回、車で行く家族",
-        change: "STARTERとの違いは食事の時間です。イスとテーブルがそろうので、小さい子の食事を見守りやすく、大人の腰も楽になります。",
+        change: "イスとテーブルがそろうので、小さい子の食事を見守りやすく、大人の腰も楽になります。",
         items: [["fieldoor", 1], ["mx604", 4], ["eva", 4], ["moon", 2], ["kids", 2], ["table", 1], ["lepro", 1], ["logos", 1], ["cooler", 1]] },
-      { id: "comfort", name: "COMFORT", budget: "8〜12万円", img: "image/budget/pack-comfort.webp", alt: "広いテントの中でくつろぐ家族",
+      { id: "comfort", name: "COMFORT", budget: "8〜12万円",
         copy: "初めてでも快適なキャンプを楽しみたい", points: ["マットの厚さが2cmから5cmに", "夏の朝も暑くなりにくいテント", "ほかの道具はBALANCEと同じ"], target: "子どもがよく眠れるか心配な家族",
-        change: "BALANCEとの違いは眠りです。厚いマットで背中が痛くなりにくく、暗いテントで朝日に起こされにくくなります。",
+        change: "厚いマットで背中が痛くなりにくく、暗いテントで朝日に起こされにくくなります。",
         items: [["toughdome", 1], ["mx604", 4], ["mat5", 4], ["moon", 2], ["kids", 2], ["table", 1], ["lepro", 1], ["logos", 1], ["cooler", 1]] }
     ];
 
@@ -219,25 +292,124 @@
     const total = (p) => p.items.reduce((sum, [id, n]) => sum + ITEMS[id].price * n, 0);
     const link = ([text, url]) => `<a href="${url}"${url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;
 
-    $("packList").innerHTML = PACKS.map((p, i) => `
-      <article class="pack${p.pick ? " pick" : ""}">
-        <img src="${p.img}" alt="${p.alt}" width="720" height="480"${i ? ' loading="lazy"' : ""} />
-        ${p.pick ? '<span class="pack-badge">おすすめ</span>' : ""}
-        <div class="pack-body">
-          <div class="pack-head"><h3><small>PACK 0${i + 1}</small>${p.name}</h3><span class="pack-budget">予算 ${p.budget}</span></div>
-          <p class="pack-copy">${p.copy}</p>
-          <ul>${p.points.map((t) => `<li>${t}</li>`).join("")}</ul>
-          <p class="pack-for">こんな家族に：${p.target}</p>
-          <p class="pack-total">4人分の合計<b>${yen(total(p))}</b></p>
-          <a href="#${p.id}" class="btn ${p.pick ? "main" : "line"}" aria-label="${p.name}の詳細を見る">詳細を見る</a>
-        </div>
-      </article>`).join("");
+    /* ---------- キャンプの絵 ----------
+       [商品のキー（ITEMSにない物は人や家の物）, 出すパック, 絵, さわれる範囲 x y 幅 高さ]。後ろにある物から順に並べる */
+    const row = (f) => [118, 158, 198, 238].map(f).join("");
+    const bag = (c, d) => row((x) => `<path d="M${x - 17} 322v-14q0-13 17-13t17 13v14z" fill="${c}"/><path d="M${x - 17} 309q17-9 34 0" fill="none" stroke="${d}" stroke-width="3"/>`);
+    const tent = (o) => `<path d="M${o.l - 26} 334L${o.l + 20} 262M${o.r + 26} 334L${o.r - 20} 262" stroke="#f4ead2" stroke-width="1.5" opacity=".7"/>
+      <path d="M${o.l} 330Q${o.l + 22} ${o.t + 14} 178 ${o.t}Q${o.r - 22} ${o.t + 14} ${o.r} 330Z" fill="${o.c}"/><path d="M${o.l} 330Q${o.l + 22} ${o.t + 14} 178 ${o.t}Q${o.l + 70} ${o.t + 60} ${o.l + 48} 330Z" fill="${o.d}"/>
+      <path d="M92 330Q98 ${o.t + 52} 178 ${o.t + 40}Q258 ${o.t + 52} 264 330Z" fill="#3a2f26"/><path class="glow" d="M92 330Q98 ${o.t + 52} 178 ${o.t + 40}Q258 ${o.t + 52} 264 330Z" fill="#ffc66b"/>
+      <path d="M92 330Q98 ${o.t + 52} 178 ${o.t + 40}Q108 ${o.t + 80} 106 330ZM264 330Q258 ${o.t + 52} 178 ${o.t + 40}Q248 ${o.t + 80} 250 330Z" fill="${o.e}"/>`;
+    const chair = (x, y, k, c) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-17 0L15-26M17 0L-15-26" stroke="#2b2b29" stroke-width="4" stroke-linecap="round"/><path d="M-20-70Q0-62 20-70L23-24Q0-14-23-24Z" fill="${c}"/><path d="M-23-24Q0-14 23-24L20-32Q0-24-20-32Z" fill="#000" opacity=".22"/></g>`;
+    const person = (x, y, k, c, hair, extra = "") => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-10-2L-13 22M10-2L13 22" stroke="#4a4f63" stroke-width="10" stroke-linecap="round"/><path d="M-16 4V-22Q-16-38 0-38T16-22V4Z" fill="${c}"/><path d="M-14-24L-9-6L2-8M14-24L9-6L-2-8" fill="none" stroke="#f1c7a3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cy="-50" r="14" fill="#f1c7a3"/>${hair}<path d="M-6-49v2M6-49v2" stroke="#3a2a20" stroke-width="2.4" stroke-linecap="round"/><path d="M-4-43q4 4 8 0" fill="none" stroke="#a5553c" stroke-width="2" stroke-linecap="round"/>${extra}</g>`;
+    const HAIR = { dad: '<path d="M-14-51Q-15-66 0-66T14-51Q6-59-14-51Z" fill="#33261e"/>', mom: '<path d="M-14-50Q-16-67 0-67T14-50L17-36H11L12-54Q0-62-12-54L-11-36H-17Z" fill="#5b3a26"/>', kid: '<path d="M-14-52Q-14-67 0-67T14-52Z" fill="#d93829"/><path d="M-17-52H17" stroke="#b52b1e" stroke-width="4" stroke-linecap="round"/>', girl: '<path d="M-14-51Q-14-66 0-66T14-51Q0-60-14-51Z" fill="#4a2f20"/><circle cx="-15" cy="-58" r="6" fill="#4a2f20"/><circle cx="15" cy="-58" r="6" fill="#4a2f20"/>' };
+    const fire = (y) => `<circle class="glow" cx="562" cy="${y - 20}" r="92" fill="url(#gl)"/><path class="flame" d="M540 ${y}Q528 ${y - 26} 552 ${y - 40}Q552 ${y - 58} 564 ${y - 68}Q566 ${y - 48} 580 ${y - 36}Q592 ${y - 20} 584 ${y}Z" fill="#f0722b"/><path class="flame" d="M550 ${y}Q546 ${y - 18} 560 ${y - 34}Q576 ${y - 18} 573 ${y}Z" fill="#ffd25e"/><path d="M536 ${y + 2}L586 ${y - 10}M588 ${y + 2}L540 ${y - 9}" stroke="#6b4226" stroke-width="8" stroke-linecap="round"/>`;
+    const LAYERS = [
+      ["fieldoor", "starter balance", tent({ l: 42, r: 314, t: 152, c: "#3f7351", d: "#2f5b40", e: "#5c9a72" }), [40, 150, 274, 110]],
+      ["toughdome", "comfort", tent({ l: 14, r: 342, t: 116, c: "#a8442f", d: "#7f2f20", e: "#cf6a4c" }) + '<path d="M128 158Q178 118 228 158L286 176Q178 128 70 176Z" fill="#e8d8b4"/>', [16, 116, 324, 120]],
+      ["eva", "starter balance", row((x) => `<path d="M${x - 19} 322h38v5h-38z" fill="#9fcf8a"/>`), [96, 312, 166, 22]],
+      ["mat5", "comfort", row((x) => `<rect x="${x - 19}" y="313" width="38" height="16" rx="6" fill="#8fd0c0"/>`), [96, 308, 166, 26]],
+      ["leepwei", "starter", bag("#e39b3f", "#b87420"), [96, 268, 166, 44]],
+      ["mx604", "balance comfort", bag("#4f76bd", "#34548f"), [96, 262, 166, 44]],
+      ["-", "comfort", [118, 158].map((x, i) => `<circle cx="${x}" cy="284" r="11" fill="#f1c7a3"/><path d="M${x - 11} 283q0-13 11-13t11 13q-11-7-22 0z" fill="${i ? "#33261e" : "#4a2f20"}"/><path d="M${x - 6} 286q2 2 4 0m4 0q2 2 4 0" stroke="#3a2a20" stroke-width="1.6" fill="none"/>`).join("") + '<text x="142" y="258" fill="#fff" font-family="Manrope" font-weight="800" font-size="20">z</text><text x="156" y="242" fill="#fff" font-family="Manrope" font-weight="800" font-size="14">z</text>'],
+      ["lepro", "starter balance comfort", '<circle class="glow" cx="178" cy="226" r="70" fill="url(#gl)"/><path d="M168 212q10-20 20 0" fill="none" stroke="#f4ead2" stroke-width="3"/><rect x="166" y="211" width="24" height="7" rx="3" fill="#2b2b29"/><rect x="168" y="218" width="20" height="20" fill="#fff1b8"/><rect x="165" y="238" width="26" height="9" rx="3" fill="#2b2b29"/>', [146, 194, 64, 62]],
+      ["sheet", "starter", '<path d="M350 340H494L522 390H322Z" fill="#e9c24d"/><path d="M386 340L370 390M422 340V390M458 340L474 390M337 364H508" stroke="#fff" stroke-width="4" opacity=".6"/>', [322, 336, 200, 56]],
+      ["moon", "balance comfort", chair(362, 356, 1.05, "#38645a") + chair(494, 356, 1.05, "#38645a"), [334, 280, 188, 80]],
+      ["-", "balance comfort", person(362, 330, 1.05, "#5b86a8", HAIR.dad) + person(494, 330, 1.05, "#e0a05a", HAIR.mom)],
+      ["-", "starter", person(376, 352, 1, "#5b86a8", HAIR.dad) + person(468, 352, 1, "#e0a05a", HAIR.mom) + person(408, 370, .76, "#e8e2d2", HAIR.kid) + person(442, 370, .76, "#d98a9a", HAIR.girl)],
+      ["table", "balance comfort", '<path d="M386 386L402 340M470 386L454 340" stroke="#2b2b29" stroke-width="5" stroke-linecap="round"/><path d="M376 330H480L488 342H368Z" fill="#c99a62"/><path d="M368 342H488V348H368Z" fill="#8f6a3c"/><path d="M398 330v-9h16v9zM440 330v-12h12v12z" fill="#fff"/><ellipse cx="427" cy="331" rx="12" ry="4" fill="#d93829"/>', [368, 314, 120, 40]],
+      ["kids", "balance comfort", chair(400, 398, .72, "#d98a2b") + chair(456, 398, .72, "#d98a2b"), [380, 350, 96, 50]],
+      ["-", "balance", person(400, 380, .74, "#e8e2d2", HAIR.kid) + person(456, 380, .74, "#d98a9a", HAIR.girl)],
+      ["cooler", "balance comfort", '<path d="M296 354q28-24 56 0" fill="none" stroke="#e9e4d6" stroke-width="5"/><rect x="290" y="358" width="68" height="36" rx="5" fill="#3f7fa6"/><rect x="286" y="350" width="76" height="13" rx="4" fill="#f4f1e8"/><rect x="316" y="360" width="16" height="9" rx="2" fill="#f4f1e8"/>', [282, 334, 84, 62]],
+      ["onoe", "starter", fire(352) + '<path d="M534 392L590 356M590 392L534 356" stroke="#7d8488" stroke-width="5" stroke-linecap="round"/><path d="M526 350H598L590 364H534Z" fill="#c3c9cb"/>', [522, 282, 82, 114]],
+      ["logos", "balance comfort", fire(350) + '<path d="M516 350H608L582 386H542Z" fill="#c3c9cb"/><path d="M516 350H608L604 356H520Z" fill="#8f979a"/><path d="M540 394L546 384M584 394L578 384" stroke="#7d8488" stroke-width="5" stroke-linecap="round"/><path d="M530 340H594" stroke="#53585a" stroke-width="4"/>', [512, 280, 100, 116]]
+    ];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const ordered = [...LAYERS.keys()];
+    $("camp").innerHTML = '<defs><radialGradient id="gl"><stop offset="0" stop-color="#ffdf8a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb65e" stop-opacity="0"/></radialGradient></defs>' +
+      ordered.map((i) => {
+        const [key, , art, hit] = LAYERS[i], label = ITEMS[key] ? ITEMS[key].name : "レジャーシート";
+        return hit ? `<g class="gear off" data-i="${i}" tabindex="0" role="button" aria-label="${label}"><g>${art}</g><rect class="hit" x="${hit[0]}" y="${hit[1]}" width="${hit[2]}" height="${hit[3]}" rx="6"/></g>` : `<g class="who off" data-i="${i}" aria-hidden="true"><g>${art}</g></g>`;
+      }).join("");
+    $("stars").innerHTML = Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * i * 7.31 + i * 13.7) % 100}%;top:${(i * i * 3.17 + i * 5.9) % 48}%;animation-delay:-${(i * 0.7) % 3.4}s"></i>`).join("");
+
+    $("boxes").innerHTML = PACKS.map((p, i) => `
+      <button type="button" class="box ${p.id}" data-id="${p.id}" aria-pressed="false" aria-label="PACK 0${i + 1} ${p.name}、予算${p.budget}、合計${yen(total(p))}${p.pick ? "、おすすめ" : ""}">
+        <span class="in"></span><span class="lid"></span>
+        <span class="body"><span class="cap">PACK 0${i + 1}</span><span class="name">${p.name}</span><span class="yen">${yen(total(p))}</span><span class="cap">予算 ${p.budget}</span></span>
+        ${p.pick ? '<span class="flag">おすすめ</span>' : ""}
+      </button>`).join("");
+
+    // 選んだ箱から道具が飛び出し、いらない物は箱へ戻る。両方に入っている物は動かさない
+    const build = (id, animate) => {
+      const svg = $("camp"), k = svg.getBoundingClientRect().width / 640 || 1;
+      const from = document.querySelector(`.box[data-id="${id}"]`).getBoundingClientRect();
+      let n = 0;
+      svg.querySelectorAll("[data-i]").forEach((g) => {
+        const art = g.firstElementChild, want = LAYERS[g.dataset.i][1].split(" ").includes(id), had = !g.classList.contains("off") && !g.leaving;
+        art.getAnimations().forEach((a) => a.cancel());
+        g.leaving = false;
+        g.classList.toggle("off", !want);
+        if (!animate || want === had) return;
+        g.classList.remove("off");
+        const b = art.getBoundingClientRect();
+        const x = (from.left + from.width / 2 - b.left - b.width / 2) / k, y = (from.top - b.bottom) / k;
+        if (want) {
+          const who = g.classList.contains("who");
+          art.animate(who
+            ? [{ transform: "scale(0)" }, { transform: "scale(1.06, .94)", offset: .7 }, { transform: "none" }]
+            : [{ transform: `translate(${x}px, ${y}px) scale(.1)`, easing: "cubic-bezier(.2,.7,.4,1)" },
+               { transform: `translate(${x * .35}px, -${90 + Math.abs(x) * .1}px) scale(.8) rotate(${x > 0 ? -14 : 14}deg)`, offset: .5, easing: "cubic-bezier(.6,0,.9,.6)" },
+               { transform: "scale(1.1, .84)", offset: .8 }, { transform: "scale(.97, 1.05)", offset: .9 }, { transform: "none" }],
+            { duration: who ? 380 : 720, delay: 160 + (who ? 760 : 85 * n++), fill: "backwards" });
+        } else {
+          g.leaving = true;
+          art.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${x * .6}px, ${y}px) scale(.1)`, opacity: 0 }], { duration: 260, easing: "ease-in" })
+            .onfinish = () => { g.leaving = false; g.classList.add("off"); };
+        }
+      });
+    };
+    let counting;
+    const count = (el, to, animate) => {
+      cancelAnimationFrame(counting);
+      const from = animate ? count.now || 0 : to, t0 = performance.now();
+      const tick = (t) => {
+        const p = animate ? Math.min(1, Math.max(0, (t - t0) / 900)) : 1;
+        count.now = Math.round(from + (to - from) * (1 - (1 - p) ** 3));
+        el.textContent = yen(count.now);
+        if (p < 1) counting = requestAnimationFrame(tick);
+      };
+      tick(t0);
+    };
+    const hideTag = () => { $("tag").hidden = true; };
+    const openTag = (g) => {
+      const [key, , , [x, y, w]] = LAYERS[g.dataset.i], it = ITEMS[key], row = PACKS.find((p) => p.id === now).items.find(([i]) => i === key);
+      const tag = $("tag"), W = $("scene").clientWidth, k = W / 640;
+      tag.innerHTML = it ? `${it.name}<br><b>${yen(it.price * row[1])}</b>${row[1] > 1 ? `（${row[1]}個）` : ""}<a href="#item-${key}">くわしく見る</a>` : "レジャーシート<br>家にある物を使います";
+      tag.hidden = false;
+      const half = tag.offsetWidth / 2 + 8;
+      tag.style.left = Math.min(W - half, Math.max(half, (x + w / 2) * k)) + "px";
+      tag.style.top = Math.max(tag.offsetHeight - 30, (y - 70) * k - 4) + "px";
+    };
+    $("camp").addEventListener("click", (e) => { const g = e.target.closest(".gear"); if (g) openTag(g); });
+    $("camp").addEventListener("keydown", (e) => { const g = e.target.closest(".gear"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openTag(g); $("tag").querySelector("a")?.focus(); } });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".gear, .tag")) hideTag(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTag(); });
+    $("tag").addEventListener("click", (e) => {
+      const a = e.target.closest("a");
+      if (!a) return;
+      e.preventDefault();
+      const el = document.querySelector(a.hash);
+      hideTag();
+      el.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
+      el.classList.remove("hello"); void el.offsetWidth; el.classList.add("hello");
+    });
 
     const thumb = (it) => it.affiliate ? it.affiliate : it.photo ? `<img src="${it.photo}" alt="" loading="lazy" />`
       : `${it.svg || `<img src="${it.img}" alt="" loading="lazy" />`}<i>イメージ</i>`;
     const card = ([id, n]) => {
       const it = ITEMS[id];
-      return `<article class="item"><div class="thumb">${thumb(it)}</div><div>
+      return `<article class="item" id="item-${id}"><div class="thumb">${thumb(it)}</div><div>
         <h4>${it.name}</h4>
         <p class="price">${yen(it.price * n)}${n > 1 ? `<small>${yen(it.price)}×${n}</small>` : ""}</p>${it.from ? `
         <p class="from">${it.from}</p>` : ""}
@@ -246,12 +418,21 @@
     };
 
     $("tabs").innerHTML = PACKS.map((p) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="panel" data-id="${p.id}">${p.name}</button>`).join("");
-    const show = (id) => {
+    let now;
+    const show = (id, animate = !calm.matches) => {
       const p = PACKS.find((x) => x.id === id);
+      hideTag();
+      if (now !== id || !animate) build(id, animate);
+      now = id;
+      $("packs").dataset.pack = id;
+      document.querySelectorAll(".box").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === id));
+      $("won").innerHTML = `<div><h3>${p.copy}</h3><p>${p.change}</p><p class="for">こんな家族に：${p.target}</p></div>
+        <ul>${p.points.map((t) => `<li>${t}</li>`).join("")}</ul>
+        <div><p class="won-total">${p.name}、4人分の合計<b aria-hidden="true"></b><span class="sr">${yen(total(p))}</span></p><a href="#detail" class="btn main">箱の中身を見る</a></div>`;
+      count($("won").querySelector("b"), total(p), animate);
       document.querySelectorAll("#tabs button").forEach((b) => { const on = b.dataset.id === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
       $("panel").setAttribute("aria-labelledby", "tab-" + id);
-      $("panel").innerHTML = `<p class="sum"><b>${yen(total(p))}</b><span>${p.name}・4人分・税込</span></p><p class="change">${p.change}</p>` +
-        Object.entries(CATS).map(([cat, label]) => {
+      $("panel").innerHTML = Object.entries(CATS).map(([cat, label]) => {
           const list = p.items.filter(([i]) => ITEMS[i].cat === cat);
           return `<section class="cat"><h3>${label}</h3>${list.length ? `<div class="items">${list.map(card).join("")}</div>` : `<p>${p.none[cat]}</p>`}${cat === "cook" && p.cookNote ? `<p>${p.cookNote}</p>` : ""}</section>`;
         }).join("");
@@ -268,11 +449,26 @@
     const fromHash = () => {
       const id = location.hash.slice(1);
       if (!PACKS.some((p) => p.id === id)) return false;
-      show(id); $("detail").scrollIntoView(); return true;
+      show(id); $("packs").scrollIntoView(); return true;
     };
-    $("packList").addEventListener("click", (e) => { const a = e.target.closest("a"); if (a && a.hash === location.hash) { e.preventDefault(); fromHash(); } });
+    $("boxes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.id); });
     addEventListener("hashchange", fromHash);
-    show("balance"); fromHash();
+    addEventListener("resize", hideTag);
+    // 舞台が見えたら、最初の箱（おすすめ）が1回だけ開く
+    if (!fromHash()) {
+      show("balance", false);
+      if (!calm.matches && "IntersectionObserver" in window) {
+        const box = document.querySelector(".box.balance");
+        document.querySelectorAll("#camp [data-i]").forEach((g) => g.classList.add("off"));
+        box.setAttribute("aria-pressed", "false");
+        const io = new IntersectionObserver(([en]) => {
+          if (!en.isIntersecting) return;
+          io.disconnect();
+          if (box.getAttribute("aria-pressed") === "false" && now === "balance") { now = null; count.now = 0; show("balance"); }
+        }, { threshold: .6 });
+        io.observe($("camp"));
+      }
+    }
   </script>
 </body>
 </html>
