@@ -9,8 +9,8 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4人で約6万円から。コスパで選ぶファミリーキャンプ装備一式｜CAMP BASE</title>
-  <meta name="description" content="できるだけ安くキャンプを始めたい家族へ。テント、寝袋、マットなど8つを、有名メーカーにこだわらず価格と使えるかどうかで選びました。4人分で約6万円、家にある物を使えば約4万3千円。買わなくていい物もわかります。" />
+  <title>4人で約6万4千円。コスパで選ぶファミリーキャンプ装備一式｜CAMP BASE</title>
+  <meta name="description" content="できるだけ安くキャンプを始めたい家族へ。初めての人向けのレンタル5社と、価格と使えるかどうかで選んだ道具8つを紹介します。4人分で約6万4千円、家にある物を使えば約4万9千円です。" />
   <link rel="icon" type="image/png" href="image/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +21,9 @@
     html { scroll-padding-top: 76px; }
     dl, dd { margin: 0; }
     .hero img { object-position: 50% 60%; }
+    .hero::after { background: linear-gradient(to top, #20201e 28%, rgb(32 32 30 / .7) 62%, rgb(32 32 30 / 0) 92%); }
+    .hero .btn { margin: 0 8px 8px 0; }
+    .sub-btn { background: #fff; color: var(--text-main); }
     .crumb { font-size: .8125rem; color: var(--text-sub); padding-top: 4px; }
     .crumb a { display: inline-flex; align-items: center; min-height: 44px; }
     .page .sec > h2 { margin-bottom: 10px; }
@@ -43,12 +46,22 @@
     .calc-total { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; background: #fff; border-bottom: 2px solid var(--text-main); font-weight: 700; }
     .calc-total output { font-family: var(--en); font-size: 1.75rem; font-weight: 800; line-height: 1.3; color: var(--brand-red); }
     .calc + .note { margin-top: 12px; }
+    .rent-pic { width: 100%; height: auto; max-height: 380px; object-fit: cover; border-radius: 8px; margin: 8px 0 16px; }
+    .shops { border-top: 2px solid var(--text-main); }
+    .shop { padding: 18px 0 10px; border-bottom: 1px solid var(--border-line); }
+    .shop h4 { font-size: 1.125rem; font-weight: 800; }
+    .shop-price { font-family: var(--en); font-weight: 800; color: var(--brand-red); }
+    .shop > p:last-of-type { font-size: .9375rem; max-width: 42em; }
+    .shop > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 700; color: var(--accent-green); text-underline-offset: 4px; }
     /* 商品 */
     .gear { padding: 32px 0; border-top: 1px solid var(--border-line); scroll-margin-top: 76px; }
     .gear:first-of-type { margin-top: 24px; border-top: 2px solid var(--text-main); }
     .gear-kind { font-size: .875rem; font-weight: 700; color: var(--accent-green); }
     .gear h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.5; }
     .gear-price { font-family: var(--en); font-size: 1.375rem; font-weight: 800; color: var(--brand-red); }
+    .gear-pic { margin: 12px 0; max-width: 560px; }
+    .gear-pic :is(img, svg) { width: 100%; height: auto; border-radius: 8px; }
+    .gear-pic figcaption { margin-top: 6px; font-size: .75rem; color: var(--text-sub); }
     .gear-why { margin: 8px 0 14px; max-width: 42em; }
     .gear-spec { display: grid; gap: 0 28px; font-size: .9375rem; margin-bottom: 18px; }
     .gear-spec > div { padding: 8px 0; border-bottom: 1px solid var(--border-line); }
@@ -76,21 +89,21 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="index.html" class="brand-logo">CAMP BASE <span class="brand-sub">GEAR</span></a>
-      <nav class="header-nav" aria-label="ページ内の移動"><a href="#first">まずこれだけ</a><a href="#calc">いくらかかる</a><a href="#gears">選んだ8つ</a><a href="#home">買わなくていい物</a><a href="#dont">ケチらない所</a><a href="#rent">借りるか買うか</a></nav>
+      <nav class="header-nav" aria-label="ページ内の移動"><a href="#first">まずこれだけ</a><a href="#rent">初めてなら借りる</a><a href="#calc">いくらかかる</a><a href="#gears">選んだ8つ</a><a href="#home">買わなくていい物</a><a href="#dont">ケチらない所</a></nav>
       <button type="button" class="toc-open" id="tocOpen" aria-haspopup="dialog"><i aria-hidden="true"></i>目次</button>
     </div>
   </header>
   <dialog class="toc-sheet" id="tocSheet" aria-label="目次">
     <div class="toc-sheet-head">目次<button type="button" id="tocClose" aria-label="目次を閉じる">&times;</button></div>
-    <nav class="toc"><a class="toc-link" href="#first">まずこれだけ</a><a class="toc-link" href="#calc">いくらかかる</a><a class="toc-link" href="#gears">選んだ8つ</a><a class="toc-link" href="#home">買わなくていい物</a><a class="toc-link" href="#dont">ケチらない所</a><a class="toc-link" href="#rent">借りるか買うか</a><a class="toc-link" href="#about">選び方と出典</a></nav>
+    <nav class="toc"><a class="toc-link" href="#first">まずこれだけ</a><a class="toc-link" href="#rent">初めてなら借りる</a><a class="toc-link" href="#calc">いくらかかる</a><a class="toc-link" href="#gears">選んだ8つ</a><a class="toc-link" href="#home">買わなくていい物</a><a class="toc-link" href="#dont">ケチらない所</a><a class="toc-link" href="#about">選び方と出典</a></nav>
   </dialog>
 
   <div class="hero" id="top">
     <img src="image/tent-guide/meadow.jpg" alt="青空の下、草原のキャンプ場に張られたテント" fetchpriority="high" />
     <div class="wrap">
-      <h1>4人で約6万円から。<br />安くても使える、キャンプ装備一式</h1>
-      <p>有名メーカーにはこだわらず、値段と「ちゃんと使えるか」で8つに絞りました。家にある物を使えば、約4万3千円まで下がります。</p>
-      <a href="#calc" class="btn main">うちはいくらか計算する</a>
+      <h1>4人で約6万4千円。<br />安くても使える、キャンプ装備一式</h1>
+      <p>有名メーカーにはこだわらず、値段と「ちゃんと使えるか」で8つに絞りました。初めての人には、まず1万円台で借りる方法もすすめています。</p>
+      <a href="#rent" class="btn main">初めての人はこちら</a> <a href="#calc" class="btn sub-btn">買うといくら？</a>
     </div>
   </div>
 
@@ -98,23 +111,31 @@
     <nav class="crumb" aria-label="現在の位置"><a href="index.html">CAMP BASE</a> › コスパ装備一式</nav>
   </div>
   <div class="wrap page">
-    <aside class="side"><nav class="toc" aria-label="目次"><a class="toc-link" href="#first">まずこれだけ</a><a class="toc-link" href="#calc">いくらかかる</a><a class="toc-link" href="#gears">選んだ8つ</a><a class="toc-link" href="#home">買わなくていい物</a><a class="toc-link" href="#dont">ケチらない所</a><a class="toc-link" href="#rent">借りるか買うか</a><a class="toc-link" href="#about">選び方と出典</a></nav></aside>
+    <aside class="side"><nav class="toc" aria-label="目次"><a class="toc-link" href="#first">まずこれだけ</a><a class="toc-link" href="#rent">初めてなら借りる</a><a class="toc-link" href="#calc">いくらかかる</a><a class="toc-link" href="#gears">選んだ8つ</a><a class="toc-link" href="#home">買わなくていい物</a><a class="toc-link" href="#dont">ケチらない所</a><a class="toc-link" href="#about">選び方と出典</a></nav></aside>
     <main>
       <section class="sec first" id="first">
         <h2>安くそろえるコツは、まずこれだけ</h2>
         <p class="lead">全部を安くするのではなく、<mark>寝る道具にお金を回して、残りは家の物で済ませます</mark>。</p>
         <div class="first-row">
-          <h3>全部買うと</h3>
+          <h3>初めてなら</h3>
           <div>
-            <p class="first-price">約6万1千円<span>4人分・夏に使う場合</span></p>
-            <p>テント、寝袋、マット、ランタン、ペグ、イス、テーブル、クーラーボックスの合計です。春や秋も行くなら、寝袋を替えて約6万9千円です。</p>
+            <p class="first-key">1回目は、買わずに借りる</p>
+            <p>続けるかどうかは、行ってみないとわかりません。寝る道具だけなら、4人分を送料込みで1万円ほどから借りられます。</p>
+            <a href="#rent">借りられる会社を見る</a>
           </div>
         </div>
         <div class="first-row">
-          <h3>寝る道具だけ</h3>
+          <h3>全部買うと</h3>
           <div>
-            <p class="first-price">約4万3千円<span>テント・寝袋・マット・ランタン</span></p>
-            <p>1回目はこれで行けます。食事はレジャーシートに座り、家のカセットコンロと鍋で作ります。</p>
+            <p class="first-price">約6万4千円<span>4人分・夏に使う場合</span></p>
+            <p>テント、寝袋、マット、ランタン、焚き火台、イス、テーブル、クーラーボックスの合計です。春や秋も行くなら、寝袋を替えて約7万2千円です。</p>
+          </div>
+        </div>
+        <div class="first-row">
+          <h3>しぼって買うと</h3>
+          <div>
+            <p class="first-price">約4万9千円<span>寝る道具・ランタン・焚き火台</span></p>
+            <p>イスやテーブルは後回しにします。食事はレジャーシートに座り、家のカセットコンロと鍋で作ります。</p>
           </div>
         </div>
         <div class="first-row">
@@ -124,6 +145,34 @@
             <p>安い寝袋がいちばん困るのは寒さです。夏の平地から始めれば、高い寝袋はいりません。高原は夏でも冷えるので、キャンプ場の夜の気温を調べてから予約しましょう。</p>
           </div>
         </div>
+      </section>
+
+      <section class="sec" id="rent">
+        <h2>初めての人は、まず借りよう</h2>
+        <img class="rent-pic" src="image/web/step2-rentalset-4-605f8863.webp" alt="大きなテントの下にイスとテーブルが並ぶキャンプ道具一式" width="893" height="530" loading="lazy" />
+        <p class="lead">ネットで申し込むと、道具が家やキャンプ場に届きます。<mark>1回借りてみて、楽しかったら買う</mark>のが、失敗の少ない始め方です。</p>
+        <ul class="plain">
+          <li>合わない道具を買ってしまう心配がない</li>
+          <li>しまう場所がいらない</li>
+          <li>使ってみてから、自分に必要な物だけ買える</li>
+        </ul>
+        <h3 class="sub">4人分を借りられる5社</h3>
+        <div class="shops">
+          <div class="shop"><p class="gear-kind">いちばん安く試したい</p><h4>ダーリング</h4><p class="shop-price">8,250円〜（2日間）</p><p>テント、マット、寝袋4つ、ランタン2つ。イスやテーブルは付きません。関東・東北は往復送料2,420円。ランタン用の単三電池4本は自分で用意します。</p><a href="https://www.darling.co.jp/item/camp-tent-furniture-set-4person" target="_blank" rel="noopener">ダーリングの公式サイト</a></div>
+          <div class="shop"><p class="gear-kind">テントを選んで借りたい</p><h4>そらのした</h4><p class="shop-price">20,878円〜（1泊2日・夏）</p><p>4人用の夏キャンプセット。関東・中部は往復送料2,800円。ほかに保険料1,500円と保証金5,000円がかかります。</p><a href="https://www.soranoshita.net/_item/0683/" target="_blank" rel="noopener">そらのしたの公式サイト</a></div>
+          <div class="shop"><p class="gear-kind">有名メーカーの道具を試したい</p><h4>hinataレンタル</h4><p class="shop-price">25,900円〜（夏）</p><p>スノーピークのテントや、コールマンの寝袋が入った4人用スターターセット。イス、テーブル、ランタン付き。焚き火台は追加で借ります。送料は別です。</p><a href="https://rental.hinata.me/items/set/01FB3FDNJH10435PCFC0R78B1X" target="_blank" rel="noopener">hinataレンタルの公式サイト</a></div>
+          <div class="shop"><p class="gear-kind">送料込みで、日数に余裕がほしい</p><h4>New LEAVES</h4><p class="shop-price">27,800円〜（送料無料）</p><p>4人用のプレミアムセット。2泊3日の料金で3泊4日まで使えるキャンペーンが出ていました。</p><a href="https://newleaves.shop/view/item/000000000001" target="_blank" rel="noopener">New LEAVESの公式サイト</a></div>
+          <div class="shop"><p class="gear-kind">キャンプ場に直接届けてほしい</p><h4>OUTDOOR LIFE</h4><p class="shop-price">料金は公式サイトで確認</p><p>人数と季節に合わせたセットがそろい、キャンプ場への直送にも対応しています。</p><a href="https://outdoorlife.camp/" target="_blank" rel="noopener">OUTDOOR LIFEの公式サイト</a></div>
+        </div>
+        <h3 class="sub">申し込む前に確かめること</h3>
+        <ul class="plain">
+          <li><b>送料と補償を足した合計。</b>表示の料金に含まれないことがあります。</li>
+          <li><b>届く日と返す日。</b>前日に受け取って、家で一度広げておくと安心です。</li>
+          <li><b>キャンプ場のレンタル。</b>予約するときに「一式借りられますか」と聞いてみましょう。運ぶ手間もありません。</li>
+        </ul>
+        <h3 class="sub">3回行くなら、買ったほうが安い</h3>
+        <p>そらのしたを例にすると、送料と保険料を足して1回約2万5千円。3回で約7万6千円になり、全部買う約6万4千円を超えます。</p>
+        <p class="note">料金は2026年12月に調べた掲載価格で、季節や地域によって変わります。出典：各社の公式サイト、<a href="https://hikaku-labo.jp/camp-rental" target="_blank" rel="noopener">比較LABO（送料）</a>、<a href="https://outdoorlife.camp/blog/camp-rental-ranking/" target="_blank" rel="noopener">OUTDOOR LIFEの比較記事</a></p>
       </section>
 
       <section class="sec" id="calc">
@@ -155,9 +204,9 @@
                   <th scope="row"><label><input type="checkbox" checked /><span>ランタン<small>Lepro LEDランタン 1000ルーメン（乾電池式）</small></span></label></th>
                   <td class="qty">×1</td><td class="num">2,180円</td>
                 </tr>
-                <tr data-id="peg" data-price="2200">
-                  <th scope="row"><label><input type="checkbox" checked /><span>ペグ<small>M-STYLE 鍛造ペグ 20cm 8本セット</small></span></label></th>
-                  <td class="qty">×1</td><td class="num">2,200円</td>
+                <tr data-id="fire" data-price="5880">
+                  <th scope="row"><label><input type="checkbox" checked /><span>焚き火台<small>尾上製作所 ファイアグリル35 FG-35</small></span></label></th>
+                  <td class="qty">×1</td><td class="num">5,880円</td>
                 </tr>
                 <tr data-id="chair" data-price="1900" data-per>
                   <th scope="row"><label><input type="checkbox" checked /><span>イス<small>ワークマン 汚れが落ちやすいローチェア</small></span></label></th>
@@ -172,7 +221,7 @@
                   <td class="qty">×1</td><td class="num">4,051円</td>
                 </tr>
           </tbody></table>
-          <p class="calc-total"><span>合計</span><output id="calcTotal">60,786円</output></p>
+          <p class="calc-total"><span>合計</span><output id="calcTotal">64,466円</output></p>
         </form>
         <p class="note">価格は2026年12月に調べた、記事や販売ページの掲載価格です。掲載された時期はページごとに違い、送料やランタンの電池代は含みません。買う前に、今の価格を確かめてください。</p>
       </section>
@@ -183,6 +232,7 @@
           <article class="gear" id="gear-tent">
             <p class="gear-kind">テント</p>
             <h3>FIELDOOR フィールドキャンプドーム300</h3>
+            <figure class="gear-pic"><img src="image/budget/tent.webp" alt="林の中に張られたドーム型テント" width="500" height="333" loading="lazy" /><figcaption>ドーム型テントの例。写真は選んだ商品とは別の物です</figcaption></figure>
             <p class="gear-price">21,999円</p>
             <p class="gear-why">寝室が3m×3m。幅56cmのマットを4枚並べても、まだ荷物を置けます。</p>
             <dl class="gear-spec"><div><dt>寝室</dt><dd>300×300cm、高さ175cm</dd></div><div><dt>雨への強さ</dt><dd>耐水圧1,500mm以上</dd></div><div><dt>重さ</dt><dd>約7.5kg</dd></div></dl>
@@ -195,6 +245,7 @@
           <article class="gear" id="gear-bag">
             <p class="gear-kind">寝袋</p>
             <h3>LEEPWEI 封筒型 ／ Bears Rock MX-604</h3>
+            <figure class="gear-pic"><img src="image/budget/bag.webp" alt="収納袋が付いた封筒型の寝袋" width="900" height="600" loading="lazy" /><figcaption>封筒型寝袋の例。写真は選んだ商品とは別の物です</figcaption></figure>
             <p class="gear-price">1人分 2,549円〜</p>
             <p class="gear-why">夏だけならLEEPWEI、春や秋も行くならBears Rock MX-604。4人分の差は約7,700円です。</p>
             <dl class="gear-spec"><div><dt>LEEPWEI</dt><dd>2,549円。快適温度10〜25℃、約1kg</dd></div><div><dt>MX-604</dt><dd>4,480円。快適温度8〜28℃、約1.35kg</dd></div></dl>
@@ -207,6 +258,7 @@
           <article class="gear" id="gear-mat">
             <p class="gear-kind">マット</p>
             <h3>キャプテンスタッグ EVAフォームマット M-3318</h3>
+            <figure class="gear-pic"><svg viewBox="0 0 750 380" role="img" aria-label="じゃばらに折りたたむマットの絵"><rect width="750" height="380" fill="#eef5f0"/><g stroke="#1c3b29" stroke-width="3" stroke-linejoin="round"><path fill="#3d7353" d="M150 170l50 80 150-60-50 -80z"/><path fill="#2d5a3f" d="M200 250l50 -80 150-60-50 80z"/><path fill="#3d7353" d="M250 170l50 80 150-60-50 -80z"/><path fill="#2d5a3f" d="M300 250l50 -80 150-60-50 80z"/><path fill="#3d7353" d="M350 170l50 80 150-60-50 -80z"/><path fill="#2d5a3f" d="M400 250l50 -80 150-60-50 80z"/><path fill="#3d7353" d="M450 170l50 80 150-60-50 -80z"/><path fill="#2d5a3f" d="M500 250l50 -80 150-60-50 80z"/></g></svg><figcaption>じゃばらに折りたたむマットのイラスト</figcaption></figure>
             <p class="gear-price">1人分 2,220円</p>
             <p class="gear-why">寝袋より先に買いたい道具です。マットなしで寝て、翌朝体が痛くなったという体験談があります。</p>
             <dl class="gear-spec"><div><dt>大きさ</dt><dd>56×182cm、厚さ2cm</dd></div><div><dt>重さ</dt><dd>約270g</dd></div><div><dt>空気入れ</dt><dd>いらない。広げるだけ</dd></div></dl>
@@ -219,6 +271,7 @@
           <article class="gear" id="gear-light">
             <p class="gear-kind">ランタン</p>
             <h3>Lepro LEDランタン 1000ルーメン（乾電池式）</h3>
+            <figure class="gear-pic"><img src="image/budget/light.webp" alt="夜の森でランタンを持つ子どもたち" width="900" height="600" loading="lazy" /><figcaption>ランタンを使う様子。写真は選んだ商品とは別の物です</figcaption></figure>
             <p class="gear-price">2,180円</p>
             <p class="gear-why">食卓を照らす1台だけは、明るいものを買います。寝室やトイレ用は、家の懐中電灯で足ります。</p>
             <dl class="gear-spec"><div><dt>明るさ</dt><dd>最大1,000ルーメン。調光できる</dd></div><div><dt>電源</dt><dd>単一乾電池3本（別売り）</dd></div><div><dt>雨</dt><dd>IPX4の防滴</dd></div></dl>
@@ -228,21 +281,23 @@
             </div>
             <p class="note">出典：<a href="https://jp.lepro.com/products/3300002-og" target="_blank" rel="noopener">Lepro公式（仕様）</a>、<a href="https://search.kakaku.com/lepro%20led%E3%83%A9%E3%83%B3%E3%82%BF%E3%83%B3/" target="_blank" rel="noopener">価格.com（価格）</a></p>
           </article>
-          <article class="gear" id="gear-peg">
-            <p class="gear-kind">ペグ</p>
-            <h3>M-STYLE 鍛造ペグ 20cm 8本セット</h3>
-            <p class="gear-price">2,200円</p>
-            <p class="gear-why">安いテントに付いてくるペグは、細くて曲がりやすいもの。四隅と張り綱だけでも替えると安心です。</p>
-            <dl class="gear-spec"><div><dt>1本あたり</dt><dd>約275円</dd></div><div><dt>長さ</dt><dd>20cm</dd></div></dl>
+          <article class="gear" id="gear-fire">
+            <p class="gear-kind">焚き火台</p>
+            <h3>尾上製作所 フォールディングファイアグリル35 FG-35</h3>
+            <figure class="gear-pic"><img src="image/budget/fire.webp" alt="薪の火の上で料理をする鉄鍋" width="900" height="600" loading="lazy" /><figcaption>焚き火で料理する様子。写真は選んだ商品とは別の物です</figcaption></figure>
+            <p class="gear-price">5,880円</p>
+            <p class="gear-why">焚き火もバーベキューも、これ1台でできます。脚を広げてパネルを押し下げるだけなので、初めてでも迷いません。</p>
+            <dl class="gear-spec"><div><dt>大きさ</dt><dd>35×35cm、高さ28cm。2〜4人用</dd></div><div><dt>しまうと</dt><dd>厚さ5cm。専用の袋つき</dd></div><div><dt>重さ</dt><dd>約3kg</dd></div></dl>
             <div class="gear-cols">
-              <div class="good"><h4>安くても選んだ理由</h4><ul><li>硬い地面にも打ち込みやすい</li><li>テントを買い替えても使い続けられる</li></ul></div>
-              <div class="bad"><h4>わかって買うこと</h4><ul><li>打つには金づちがいる。家にあれば、それで足りる</li></ul></div>
+              <div class="good"><h4>安くても選んだ理由</h4><ul><li>サビに強いステンレス製</li><li>「大人2〜4人でも十分な大きさ」「安定感がある」という声がある</li></ul></div>
+              <div class="bad"><h4>わかって買うこと</h4><ul><li>灰受けが外れやすい、という声がある</li><li>焼き網は「付く」と書く店と「付かない」と書く店がある。注文前に確かめる</li><li>下に敷く焚き火シートは別に用意する</li></ul></div>
             </div>
-            <p class="note">出典：<a href="https://store.shopping.yahoo.co.jp/systemstyle/05-09-08-20cm-8.html" target="_blank" rel="noopener">Yahoo!ショッピング 地球問屋（価格）</a>、<a href="https://jibunoutdoor.com/hyakkin-camp-gear/" target="_blank" rel="noopener">100均で買わないほうがいい物</a></p>
+            <p class="note">出典：<a href="https://shop.onoess.co.jp/ja-jp/products/4907797040362" target="_blank" rel="noopener">尾上製作所公式（仕様）</a>、<a href="https://store.shopping.yahoo.co.jp/observations/4907797040362-a.html" target="_blank" rel="noopener">Yahoo!ショッピング（価格・口コミ）</a>、<a href="https://www.biccamera.com/bc/item/8359006/" target="_blank" rel="noopener">ビックカメラ（仕様）</a></p>
           </article>
           <article class="gear" id="gear-chair">
             <p class="gear-kind">イス</p>
             <h3>ワークマン 汚れが落ちやすいローチェア</h3>
+            <figure class="gear-pic"><img src="image/budget/chair.webp" alt="テントの中に置かれた2脚のローチェア" width="882" height="588" loading="lazy" /><figcaption>ローチェアの例。写真は選んだ商品とは別の物です</figcaption></figure>
             <p class="gear-price">1人分 1,900円</p>
             <p class="gear-why">1脚1,900円。「90kg級でも安心して座れた」という声があります。</p>
             <dl class="gear-spec"><div><dt>耐荷重</dt><dd>最大100kg（静荷重）</dd></div><div><dt>重さ</dt><dd>約2.1kg</dd></div><div><dt>収納</dt><dd>袋つき</dd></div></dl>
@@ -255,6 +310,7 @@
           <article class="gear" id="gear-table">
             <p class="gear-kind">テーブル</p>
             <h3>MERMONT 折りたたみテーブル 120×60cm</h3>
+            <figure class="gear-pic"><img src="image/budget/table.webp" alt="芝生の上のアウトドアテーブルとイス" width="690" height="460" loading="lazy" /><figcaption>4人で囲めるテーブルの例。写真は選んだ商品とは別の物です</figcaption></figure>
             <p class="gear-price">3,680円</p>
             <p class="gear-why">4人で囲める120cm。低くすれば、ローチェアでも食べやすい高さになります。</p>
             <dl class="gear-spec"><div><dt>大きさ</dt><dd>120×60cm。高さは3段階</dd></div><div><dt>耐荷重</dt><dd>約20kg</dd></div><div><dt>重さ</dt><dd>約4.7kg</dd></div></dl>
@@ -267,6 +323,7 @@
           <article class="gear" id="gear-cooler">
             <p class="gear-kind">クーラーボックス</p>
             <h3>キャプテンスタッグ シエロクーラーボックス25</h3>
+            <figure class="gear-pic"><img src="image/budget/cooler.webp" alt="白いクーラーボックスを横に置いて食事をする家族" width="430" height="286" loading="lazy" /><figcaption>クーラーボックスを使う様子。写真は選んだ商品とは別の物です</figcaption></figure>
             <p class="gear-price">4,051円</p>
             <p class="gear-why">1泊分の肉と飲み物を入れる箱です。家に保冷バッグがあれば、最初はそれで足ります。</p>
             <dl class="gear-spec"><div><dt>容量</dt><dd>名前は25、実際は約22L</dd></div><div><dt>重さ</dt><dd>約2.2kg</dd></div></dl>
@@ -282,22 +339,21 @@
         <h2>買わなくていい物</h2>
         <p class="lead">初心者向けの記事や体験談で、<mark>家の物で足りる</mark>とされていた物です。</p>
         <dl class="first-gear swap">
+          <div><dt>ペグ</dt><dd>最初は、テントに付いている物で十分です。打つのは家の金づちで。曲がったら、そのとき丈夫な物に替えます</dd></div>
           <div><dt>コンロ</dt><dd>家のカセットコンロ。ツーバーナーを買わずに済んだ、という体験談があります</dd></div>
           <div><dt>鍋・食器</dt><dd>家の鍋とフライパン。皿は紙皿か、割れない物を</dd></div>
           <div><dt>グランドシート</dt><dd>ブルーシート。テントの床より小さく折り込むと、雨水がたまりません</dd></div>
           <div><dt>イス・テーブル</dt><dd>レジャーシートと、持っていれば折りたたみのイス</dd></div>
           <div><dt>枕</dt><dd>着替えを入れた袋</dd></div>
-          <div><dt>焚き火台</dt><dd>貸してくれるキャンプ場もあります。買うのは、焚き火が好きになってから</dd></div>
         </dl>
         <h3 class="sub">100円ショップで足りる物</h3>
         <p>カトラリー、保存袋、調味料の入れ物、手元を照らす小さなLEDライト。</p>
         <h3 class="sub">100円ショップで買わないほうがいい物</h3>
         <ul class="plain">
-          <li><b>プラスチックのペグ。</b>硬い地面で割れ、やわらかい地面では抜けやすくなります。</li>
           <li><b>食卓用のランタン。</b>1台で照らすには暗く、現地で困りがちです。</li>
           <li><b>薄い焚き火シート。</b>地面を熱から守りきれません。</li>
         </ul>
-        <div class="fire"><b>カセットコンロは、必ずテントの外で</b>テントや車の中で使うと、一酸化炭素中毒や火事のおそれがあります。コンロを覆うほど大きい鍋や鉄板も、ボンベが熱くなって破裂する事故のもとです。風よけでコンロ全体を囲うのもやめましょう。</div>
+        <div class="fire"><b>カセットコンロは、必ずテントの外で</b>テントや車の中で使うと、一酸化炭素中毒や火事のおそれがあります。コンロを覆うほど大きい鍋や鉄板も、ボンベが熱くなって破裂する事故のもとです。風よけでコンロ全体を囲うのもやめましょう。焚き火も、テントから離れた場所で。地面で直接燃やすのを禁止しているキャンプ場が多いので、焚き火台を使います。</div>
         <p class="note" style="margin-top:10px">出典：<a href="https://www.tfd.metro.tokyo.lg.jp/lfe/kasai/kasetto.html" target="_blank" rel="noopener">東京消防庁</a>、<a href="https://www.jgka.or.jp/gasusekiyu_riyou/anzen/gasu_cassette/index.html" target="_blank" rel="noopener">日本ガス石油機器工業会</a>、<a href="https://www.nite.go.jp/data/000005046.pdf" target="_blank" rel="noopener">NITE</a></p>
       </section>
 
@@ -315,21 +371,13 @@
         <p class="note">出典：<a href="https://my-best.com/20537" target="_blank" rel="noopener">マイベスト 4人用テント</a>、<a href="https://camphack.nap-camp.com/10388" target="_blank" rel="noopener">CAMP HACK</a>、<a href="https://erabikata.net/entry/1256932" target="_blank" rel="noopener">ERABIKATA</a>、<a href="https://happycamper.jp/_ct/17491630/" target="_blank" rel="noopener">ハピキャン</a></p>
       </section>
 
-      <section class="sec" id="rent">
-        <h2>借りるか、買うか</h2>
-        <p class="lead">3回行くつもりなら買う。<mark>1回試したいだけなら借りる</mark>。</p>
-        <p>4人用の一式レンタルは、1泊2日で2万5,900円や3万1,900円からという例があります。3回借りると約7万8千円からなので、約6万1千円で全部買うほうが安くなります。</p>
-        <p>テント、寝袋、マット、ランタンだけなら、8,250円と送料で借りられる例もあります。続けるかわからないうちは、これがいちばん安い始め方です。</p>
-        <p class="note">出典：<a href="https://rentalde.com/articles/camp-silver-week-gear-rental" target="_blank" rel="noopener">rentalde</a>、<a href="https://hikaku-labo.jp/camp-rental" target="_blank" rel="noopener">比較LABO</a>。セットの中身や送料は、店によって違います。</p>
-      </section>
-
       <section class="sec" id="about">
         <h2>選び方と出典</h2>
         <p>公開されているレビュー記事、比較サイト、口コミ、メーカーの商品ページを調べ、次の3つを目安に、値段を抑えられる物を選びました。CAMP BASEが実際に使って確かめたものではありません。</p>
         <ul class="plain">
           <li>4人家族で使える大きさや数がある</li>
           <li>価格と主な仕様が、公開ページで確認できる</li>
-          <li>使った人の声か、検証した記事がある（ペグとテーブルは見つからず、仕様と価格で選びました）</li>
+          <li>使った人の声か、検証した記事がある（テーブルは見つからず、仕様と価格で選びました）</li>
         </ul>
         <h3 class="sub">予算の組み方で参考にした記事</h3>
         <p class="note"><a href="https://outdoor-memo.com/camp-beginner-gear-guide/" target="_blank" rel="noopener">アウトドアと暮らしのメモ帳</a>、<a href="https://panpeedrive3173.com/2026/05/31/family-camp-gear-budget/" target="_blank" rel="noopener">パンピードライブ</a>、<a href="https://ym3blog.com/camp-gear-set-budget/" target="_blank" rel="noopener">サバキャンBASE803</a>、<a href="https://2525-camp.com/archives/6160" target="_blank" rel="noopener">2525-camp</a>、<a href="https://camphack.nap-camp.com/13198" target="_blank" rel="noopener">CAMP HACK</a>、<a href="https://ngm-camplog.com/familycamp/firstcampitem" target="_blank" rel="noopener">NGMキャンプログ</a>、<a href="https://wakatacamp.com/entry/78789" target="_blank" rel="noopener">グランドシートの代用（わかったキャンプ）</a></p>
