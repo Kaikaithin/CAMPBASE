@@ -1827,6 +1827,13 @@
             <a href="tent-review.html" class="btn main" target="_blank" rel="noopener">おすすめテント10選を見る${NEW_TAB_ICON}</a>
           </div>`;
 
+    // 用品の一覧の下に置く、コスパ装備一式へのボタン
+    const BUDGET_LINK = `
+          <div class="tent-next">
+            <p>できるだけ安く始めたい人へ。4人分で約6万円からの一式を選びました。</p>
+            <a href="budget-gear.html" class="btn main" target="_blank" rel="noopener">コスパ装備一式を見る${NEW_TAB_ICON}</a>
+          </div>`;
+
     // 用品の一覧の下に置く、テント10選への入口。幕のすきまから灯りがもれ、触れると開いて中の家族が見える
     const TENT_DOOR = `
             <a href="tent-review.html" class="tent-door" target="_blank" rel="noopener">
@@ -2570,7 +2577,7 @@
                 )
                 .join("")}
             </div>
-            ${step.id === "step-2" ? TENT_DOOR : ""}
+            ${step.id === "step-2" ? TENT_DOOR + BUDGET_LINK : ""}
             ${renderVoicesHtml(step.id)}
           </section>
         `;
