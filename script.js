@@ -1827,11 +1827,11 @@
             <a href="tent-review.html" class="btn main" target="_blank" rel="noopener">おすすめテント10選を見る${NEW_TAB_ICON}</a>
           </div>`;
 
-    // 用品の一覧の下に置く、コスパ装備一式へのボタン
+    // 用品の一覧の下に置く、ファミリーキャンプセットへのボタン
     const BUDGET_LINK = `
           <div class="tent-next">
-            <p>できるだけ安く始めたい人へ。4人分で約7万3千円の一式と、初めての人向けのレンタルを紹介します。</p>
-            <a href="budget-gear.html" class="btn main" target="_blank" rel="noopener">コスパ装備一式を見る${NEW_TAB_ICON}</a>
+            <p>道具がまだない家族へ。4人分の一式を、予算別の3つのセットから選べます。</p>
+            <a href="budget-gear.html" class="btn main" target="_blank" rel="noopener">ファミリーキャンプセットを選ぶ${NEW_TAB_ICON}</a>
           </div>`;
 
     // 用品の一覧の下に置く、テント10選への入口。幕のすきまから灯りがもれ、触れると開いて中の家族が見える

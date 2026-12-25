@@ -9,79 +9,90 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4人で約7万3千円。コスパで選ぶファミリーキャンプ装備一式｜CAMP BASE</title>
-  <meta name="description" content="できるだけ安くキャンプを始めたい家族へ。初めての人向けのレンタル5社と、価格と使えるかどうかで選んだ道具8つを紹介します。4人分で約7万3千円、家にある物を使えば約5万3千円です。" />
+  <title>初心者向けファミリーキャンプセット｜4人分を予算で選ぶ3パック｜CAMP BASE</title>
+  <meta name="description" content="初めての家族キャンプに必要な道具を、4人分のセットにしました。5万円以下、5〜8万円、8〜12万円の3つから、予算に合わせて選べます。中身と合計金額、含まれない物もひと目でわかります。" />
+  <link rel="canonical" href="https://campbase-web.com/budget-gear.html" />
   <link rel="icon" type="image/png" href="image/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=20261224b" />
-  <link rel="stylesheet" href="first.css?v=20261223" />
   <style>
+    /* 色・文字・ボタン・見出しは style.css のまま。ここはパックだけの見た目 */
     html { scroll-padding-top: 76px; }
-    dl, dd { margin: 0; }
-    .hero img { object-position: 50% 60%; }
-    .hero::after { background: linear-gradient(to top, #20201e 28%, rgb(32 32 30 / .7) 62%, rgb(32 32 30 / 0) 92%); }
-    .hero .btn { margin: 0 8px 8px 0; }
-    .sub-btn { background: #fff; color: var(--text-main); }
+    .hero img { object-position: 60% 50%; }
     .crumb { font-size: .8125rem; color: var(--text-sub); padding-top: 4px; }
     .crumb a { display: inline-flex; align-items: center; min-height: 44px; }
-    .page .sec > h2 { margin-bottom: 10px; }
-    .sec + .sec { margin-top: 64px; }
-    .sec > p + p { margin-top: 10px; }
-    /* 計算表 */
-    .calc-set { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0 0 16px; }
-    .calc-set fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-    .calc-set legend { font-size: .8125rem; font-weight: 700; padding: 0; margin-bottom: 4px; }
-    .calc-set fieldset > div { display: flex; gap: 18px; }
-    .calc-set label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .9375rem; }
-    .calc input { accent-color: var(--brand-red); width: 20px; height: 20px; flex: none; margin: 0; }
-    .calc table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--text-main); font-size: .9375rem; line-height: 1.5; }
-    .calc th, .calc td { padding: 6px 0; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: middle; font-weight: 700; }
-    .calc th label { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
-    .calc th small { display: block; font-size: .75rem; font-weight: 400; color: var(--text-sub); }
-    .calc .qty { padding: 0 10px; color: var(--text-sub); font-weight: 500; white-space: nowrap; }
-    .calc .num { font-family: var(--en); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .calc .off .num { text-decoration: line-through; color: var(--text-sub); font-weight: 500; }
-    .calc-total { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; background: #fff; border-bottom: 2px solid var(--text-main); font-weight: 700; }
-    .calc-total output { font-family: var(--en); font-size: 1.75rem; font-weight: 800; line-height: 1.3; color: var(--brand-red); }
-    .calc + .note { margin-top: 12px; }
-    .rent-pic { width: 100%; height: auto; max-height: 380px; object-fit: cover; border-radius: 8px; margin: 8px 0 16px; }
-    .shops { border-top: 2px solid var(--text-main); }
-    .shop { padding: 18px 0 10px; border-bottom: 1px solid var(--border-line); }
-    .shop h4 { font-size: 1.125rem; font-weight: 800; }
-    .shop-price { font-family: var(--en); font-weight: 800; color: var(--brand-red); }
-    .shop > p:last-of-type { font-size: .9375rem; max-width: 42em; }
-    .shop > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 700; color: var(--accent-green); text-underline-offset: 4px; }
-    /* 商品 */
-    .gear { padding: 32px 0; border-top: 1px solid var(--border-line); scroll-margin-top: 76px; }
-    .gear:first-of-type { margin-top: 24px; border-top: 2px solid var(--text-main); }
-    .gear-kind { font-size: .875rem; font-weight: 700; color: var(--accent-green); }
-    .gear h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.5; }
-    .gear-price { font-family: var(--en); font-size: 1.375rem; font-weight: 800; color: var(--brand-red); }
-    .gear-pic { margin: 16px auto; max-width: 560px; text-align: center; }
-    .gear-pic :is(img, svg) { width: 100%; height: auto; border-radius: 8px; }
-    .gear-pic figcaption { margin-top: 6px; font-size: .75rem; color: var(--text-sub); }
-    .gear-why { margin: 8px 0 14px; max-width: 42em; }
-    .gear-spec { display: grid; gap: 0 28px; font-size: .9375rem; margin-bottom: 18px; }
-    .gear-spec > div { padding: 8px 0; border-bottom: 1px solid var(--border-line); }
-    .gear-spec dt { font-size: .8125rem; font-weight: 700; color: var(--text-sub); }
-    .gear-cols { display: grid; gap: 16px 32px; margin-bottom: 14px; }
-    .gear-cols h4 { font-size: .9375rem; margin-bottom: 4px; }
-    .good h4 { color: var(--accent-green); } .bad h4 { color: var(--amber); }
-    .gear-cols li, .plain li { position: relative; padding-left: 1em; font-size: .9375rem; line-height: 1.75; }
-    .gear-cols li::before, .plain li::before { content: "・"; position: absolute; left: 0; }
-    .plain li + li { margin-top: 6px; }
-    .swap > div { grid-template-columns: 8.5em minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--border-line); }
-    .fire { background: var(--caution); border-radius: 12px; padding: 16px 18px; margin-top: 24px; font-size: .9375rem; }
-    .fire b { display: block; color: var(--amber); }
-    .sec h3.sub { font-size: 1.0625rem; font-weight: 800; margin: 24px 0 6px; }
-    .next { margin-top: 24px; }
+    .block { padding-top: 40px; }
+    .block h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.45; margin-bottom: 6px; }
+    .block .lead { color: var(--text-sub); margin-bottom: 20px; }
+    .en { font-family: var(--en); font-weight: 800; }
+
+    .packs { display: grid; gap: 20px; }
+    .pack { position: relative; display: flex; flex-direction: column; border: 1px solid var(--border-line); border-radius: 12px; overflow: hidden; }
+    .pack.pick { border: 2px solid var(--brand-red); }
+    .pack > img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+    .pack-badge { position: absolute; left: 12px; top: 12px; padding: 4px 12px; border-radius: 999px; background: var(--brand-red); color: #fff; font-size: .8125rem; font-weight: 700; }
+    .pack-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+    .pack-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .pack h3 { font-family: var(--en); font-size: 1.375rem; font-weight: 800; line-height: 1.4; }
+    .pack h3 small { display: block; font-size: .75rem; color: var(--text-sub); line-height: 1.4; }
+    .pack-budget { font-size: .8125rem; font-weight: 700; color: var(--accent-green); }
+    .pack-copy { font-weight: 700; line-height: 1.6; margin-bottom: 10px; }
+    .pack li { position: relative; padding-left: 1.4em; font-size: .9375rem; line-height: 1.7; }
+    .pack li::before { content: ""; position: absolute; left: .2em; top: .5em; width: .75em; height: .4em; border: solid var(--accent-green); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+    .pack-for { margin: 10px 0 14px; font-size: .8125rem; color: var(--text-sub); line-height: 1.7; }
+    .pack-total { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-line); font-size: .8125rem; font-weight: 700; }
+    .pack-total b { font-family: var(--en); font-size: 1.75rem; font-weight: 800; line-height: 1.4; margin-left: 8px; }
+    .pack .btn { margin-top: 10px; }
+    .btn.line { border: 1px solid var(--accent-green); color: var(--accent-green); background: #fff; }
+    .btn.line:hover { background: var(--accent-green-soft); }
+
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border-line); position: sticky; top: 60px; z-index: 5; background: #fff; }
+    .tabs button { min-height: 52px; padding: 6px 2px; border: 0; border-bottom: 3px solid transparent; background: none; font-family: var(--en); font-size: .875rem; font-weight: 700; color: var(--text-sub); }
+    .tabs [aria-selected="true"] { color: var(--brand-red); border-bottom-color: var(--brand-red); }
+    .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding: 16px 0 4px; }
+    .sum b { font-family: var(--en); font-size: 2rem; font-weight: 800; line-height: 1.3; }
+    .sum span { font-size: .875rem; font-weight: 700; color: var(--text-sub); }
+    .change { max-width: 44em; }
+    .cat { margin-top: 22px; }
+    .cat h3 { font-size: 1rem; font-weight: 800; padding-bottom: 6px; border-bottom: 1px solid var(--border-line); }
+    .cat > p { margin-top: 10px; font-size: .875rem; color: var(--text-sub); }
+    .item { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 14px; padding: 14px 0; }
+    .item + .item { border-top: 1px solid var(--border-line); }
+    .thumb { position: relative; width: 92px; height: 92px; border-radius: 8px; overflow: hidden; background: #f5f5f4; }
+    .thumb :is(img, svg) { width: 100%; height: 100%; object-fit: cover; margin: 0 !important; }
+    .thumb a img { object-fit: contain; background: #fff; }
+    .thumb i { position: absolute; left: 0; bottom: 0; right: 0; background: rgb(32 32 30 / .72); color: #fff; font-size: .6875rem; font-style: normal; line-height: 1.7; text-align: center; }
+    .item h4 { font-size: .9375rem; font-weight: 700; line-height: 1.5; }
+    .item .price { font-family: var(--en); font-weight: 800; }
+    .item .price small { font-size: .75rem; font-weight: 600; color: var(--text-sub); margin-left: 6px; }
+    .item .from { font-size: .75rem; font-weight: 700; color: var(--amber); }
+    .item .why { font-size: .875rem; line-height: 1.65; }
+    .item .go { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .item .go a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; font-weight: 700; color: var(--accent-green); text-underline-offset: 4px; }
+    .without { margin-top: 20px; padding: 16px 18px; border-radius: 12px; background: var(--caution); font-size: .875rem; line-height: 1.75; }
+    .without b { color: var(--amber); }
+    .without + .note { margin-top: 12px; }
+
+    .next { margin: 56px 0 64px; padding-top: 32px; border-top: 2px solid var(--text-main); }
+    .next h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.5; margin-bottom: 14px; word-break: auto-phrase; }
+    .next .btn { margin: 0 8px 10px 0; }
+    .rent { margin-top: 14px; border-top: 1px solid var(--border-line); border-bottom: 1px solid var(--border-line); }
+    .rent summary { min-height: 52px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+    .rent summary::marker { content: ""; }
+    .rent summary::after { content: "＋"; margin-left: auto; color: var(--brand-red); }
+    .rent[open] summary::after { content: "−"; }
+    .rent li { padding: 8px 0; font-size: .9375rem; line-height: 1.7; }
+    .rent a { font-weight: 700; color: var(--accent-green); text-underline-offset: 4px; }
+    .rent .note { padding: 6px 0 16px; }
     @media (min-width: 768px) {
-      .sec + .sec { margin-top: 80px; }
-      .gear-spec { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-      .gear-cols { grid-template-columns: 1fr 1fr; }
-      .gear h3 { font-size: 1.5rem; }
+      .block { padding-top: 56px; }
+      .block h2, .next h2 { font-size: 1.75rem; }
+      .packs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+      .items { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+      .item + .item { border-top: 0; }
+      .tabs button { font-size: 1rem; }
     }
   </style>
 </head>
@@ -89,338 +100,179 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="index.html" class="brand-logo">CAMP BASE <span class="brand-sub">GEAR</span></a>
-      <nav class="header-nav" aria-label="ページ内の移動"><a href="#first">まずこれだけ</a><a href="#rent">初めてなら借りる</a><a href="#calc">いくらかかる</a><a href="#gears">選んだ8つ</a><a href="#home">買わなくていい物</a><a href="#dont">ケチらない所</a></nav>
-      <button type="button" class="toc-open" id="tocOpen" aria-haspopup="dialog"><i aria-hidden="true"></i>目次</button>
+      <nav class="header-nav" aria-label="ページ内の移動"><a href="#packs">3つのパック</a><a href="#detail">セットの中身</a><a href="#next">次の準備</a></nav>
     </div>
   </header>
-  <dialog class="toc-sheet" id="tocSheet" aria-label="目次">
-    <div class="toc-sheet-head">目次<button type="button" id="tocClose" aria-label="目次を閉じる">&times;</button></div>
-    <nav class="toc"><a class="toc-link" href="#first">まずこれだけ</a><a class="toc-link" href="#rent">初めてなら借りる</a><a class="toc-link" href="#calc">いくらかかる</a><a class="toc-link" href="#gears">選んだ8つ</a><a class="toc-link" href="#home">買わなくていい物</a><a class="toc-link" href="#dont">ケチらない所</a><a class="toc-link" href="#about">選び方と出典</a></nav>
-  </dialog>
 
   <div class="hero" id="top">
-    <img src="image/tent-guide/meadow.jpg" alt="青空の下、草原のキャンプ場に張られたテント" fetchpriority="high" />
+    <img src="image/tent-guide/meadow.jpg" alt="青空の下、草原のキャンプ場に張られたテント" width="1800" height="1148" fetchpriority="high" />
     <div class="wrap">
-      <h1>4人で約7万3千円。<br />安くても使える、キャンプ装備一式</h1>
-      <p>有名メーカーにはこだわらず、値段と「ちゃんと使えるか」で8つに絞りました。初めての人には、まず1万円台で借りる方法もすすめています。</p>
-      <a href="#rent" class="btn main">初めての人はこちら</a> <a href="#calc" class="btn sub-btn">買うといくら？</a>
+      <h1>家族ではじめる、<br />最初のキャンプ。</h1>
+      <p>何を買えばいいか分からない。そんな家族のために、予算に合わせたキャンプ用品をセットにしました。</p>
+      <a href="#packs" class="btn main">セットを比較する</a>
     </div>
   </div>
 
-  <div class="wrap">
-    <nav class="crumb" aria-label="現在の位置"><a href="index.html">CAMP BASE</a> › コスパ装備一式</nav>
-  </div>
-  <div class="wrap page">
-    <aside class="side"><nav class="toc" aria-label="目次"><a class="toc-link" href="#first">まずこれだけ</a><a class="toc-link" href="#rent">初めてなら借りる</a><a class="toc-link" href="#calc">いくらかかる</a><a class="toc-link" href="#gears">選んだ8つ</a><a class="toc-link" href="#home">買わなくていい物</a><a class="toc-link" href="#dont">ケチらない所</a><a class="toc-link" href="#about">選び方と出典</a></nav></aside>
-    <main>
-      <section class="sec first" id="first">
-        <h2>安くそろえるコツは、まずこれだけ</h2>
-        <p class="lead">全部を安くするのではなく、<mark>寝る道具にお金を回して、残りは家の物で済ませます</mark>。</p>
-        <div class="first-row">
-          <h3>初めてなら</h3>
-          <div>
-            <p class="first-key">1回目は、買わずに借りる</p>
-            <p>続けるかどうかは、行ってみないとわかりません。寝る道具だけなら、4人分を送料込みで1万円ほどから借りられます。</p>
-            <a href="#rent">借りられる会社を見る</a>
-          </div>
-        </div>
-        <div class="first-row">
-          <h3>全部買うと</h3>
-          <div>
-            <p class="first-price">約7万3千円<span>4人分・夏に使う場合</span></p>
-            <p>テント、寝袋、マット、ランタン、焚き火台、イス、テーブル、クーラーボックスの合計です。春や秋も行くなら、寝袋を替えて約8万1千円です。</p>
-          </div>
-        </div>
-        <div class="first-row">
-          <h3>しぼって買うと</h3>
-          <div>
-            <p class="first-price">約5万3千円<span>寝る道具・ランタン・焚き火台</span></p>
-            <p>イスやテーブルは後回しにします。食事はレジャーシートに座り、家のカセットコンロと鍋で作ります。</p>
-          </div>
-        </div>
-        <div class="first-row">
-          <h3>行く季節</h3>
-          <div>
-            <p class="first-key">夜の最低気温が、15℃より高い日に</p>
-            <p>安い寝袋がいちばん困るのは寒さです。夏の平地から始めれば、高い寝袋はいりません。高原は夏でも冷えるので、キャンプ場の夜の気温を調べてから予約しましょう。</p>
-          </div>
-        </div>
-      </section>
+  <main class="wrap">
+    <nav class="crumb" aria-label="現在の位置"><a href="index.html">CAMP BASE</a> › ファミリーキャンプセット</nav>
+    <p class="note">このページはアフィリエイト広告を利用しています。</p>
 
-      <section class="sec" id="rent">
-        <h2>初めての人は、まず借りよう</h2>
-        <img class="rent-pic" src="image/web/step2-rentalset-4-605f8863.webp" alt="大きなテントの下にイスとテーブルが並ぶキャンプ道具一式" width="893" height="530" loading="lazy" />
-        <p class="lead">ネットで申し込むと、道具が家やキャンプ場に届きます。<mark>1回借りてみて、楽しかったら買う</mark>のが、失敗の少ない始め方です。</p>
-        <ul class="plain">
-          <li>合わない道具を買ってしまう心配がない</li>
-          <li>しまう場所がいらない</li>
-          <li>使ってみてから、自分に必要な物だけ買える</li>
+    <section class="block" id="packs">
+      <h2>予算で選べる、3つのパック</h2>
+      <p class="lead">どれも大人2人と子ども2人の4人分です。</p>
+      <div class="packs" id="packList"></div>
+      <noscript><p>パックの表示にはJavaScriptが必要です。</p></noscript>
+    </section>
+
+    <section class="block" id="detail">
+      <h2>セットの中身</h2>
+      <div class="tabs" id="tabs" role="tablist" aria-label="パックを選ぶ"></div>
+      <div id="panel" role="tabpanel" tabindex="-1"></div>
+      <p class="without"><b>合計に含まれない物：</b>送料、食材、薪、ランタンの単一電池、焼き網、焚き火シート、テントの下に敷くブルーシート、キャンプ場の利用料。カセットコンロ、鍋、食器は家の物を使う前提です。</p>
+      <p class="note">価格は2026年12月に検索で確認した掲載価格で、日によって変わります。在庫まで確認できたのはタフドームエアーだけです。買う前に、リンク先で価格と在庫を確かめてください。口コミや販売ページをもとに選んだもので、CAMP BASEが実際に使って確かめたものではありません。</p>
+    </section>
+
+    <section class="next" id="next">
+      <h2>道具が決まったら、次はキャンプの準備をしよう。</h2>
+      <a href="index.html#step-1-topic-1" class="btn main">子どもの年齢別 持ち物リスト</a>
+      <a href="index.html#first-camp" class="btn line">はじめての1回の流れ</a>
+      <details class="rent">
+        <summary>まだ迷うなら、まず1回借りてみる</summary>
+        <ul>
+          <li><a href="https://www.darling.co.jp/item/camp-tent-furniture-set-4person" target="_blank" rel="noopener">ダーリング</a>　8,250円〜。テント、マット、寝袋、ランタンだけを安く</li>
+          <li><a href="https://www.soranoshita.net/_item/0683/" target="_blank" rel="noopener">そらのした</a>　20,878円〜。テントを選べる</li>
+          <li><a href="https://rental.hinata.me/items/set/01FB3FDNJH10435PCFC0R78B1X" target="_blank" rel="noopener">hinataレンタル</a>　25,900円〜。イスとテーブル付き</li>
+          <li><a href="https://newleaves.shop/view/item/000000000001" target="_blank" rel="noopener">New LEAVES</a>　27,800円〜。送料無料</li>
+          <li><a href="https://outdoorlife.camp/" target="_blank" rel="noopener">OUTDOOR LIFE</a>　キャンプ場への直送に対応。料金は公式サイトで</li>
         </ul>
-        <h3 class="sub">4人分を借りられる5社</h3>
-        <div class="shops">
-          <div class="shop"><p class="gear-kind">いちばん安く試したい</p><h4>ダーリング</h4><p class="shop-price">8,250円〜（2日間）</p><p>テント、マット、寝袋4つ、ランタン2つ。イスやテーブルは付きません。関東・東北は往復送料2,420円。ランタン用の単三電池4本は自分で用意します。</p><a href="https://www.darling.co.jp/item/camp-tent-furniture-set-4person" target="_blank" rel="noopener">ダーリングの公式サイト</a></div>
-          <div class="shop"><p class="gear-kind">テントを選んで借りたい</p><h4>そらのした</h4><p class="shop-price">20,878円〜（1泊2日・夏）</p><p>4人用の夏キャンプセット。関東・中部は往復送料2,800円。ほかに保険料1,500円と保証金5,000円がかかります。</p><a href="https://www.soranoshita.net/_item/0683/" target="_blank" rel="noopener">そらのしたの公式サイト</a></div>
-          <div class="shop"><p class="gear-kind">有名メーカーの道具を試したい</p><h4>hinataレンタル</h4><p class="shop-price">25,900円〜（夏）</p><p>スノーピークのテントや、コールマンの寝袋が入った4人用スターターセット。イス、テーブル、ランタン付き。焚き火台は追加で借ります。送料は別です。</p><a href="https://rental.hinata.me/items/set/01FB3FDNJH10435PCFC0R78B1X" target="_blank" rel="noopener">hinataレンタルの公式サイト</a></div>
-          <div class="shop"><p class="gear-kind">送料込みで、日数に余裕がほしい</p><h4>New LEAVES</h4><p class="shop-price">27,800円〜（送料無料）</p><p>4人用のプレミアムセット。2泊3日の料金で3泊4日まで使えるキャンペーンが出ていました。</p><a href="https://newleaves.shop/view/item/000000000001" target="_blank" rel="noopener">New LEAVESの公式サイト</a></div>
-          <div class="shop"><p class="gear-kind">キャンプ場に直接届けてほしい</p><h4>OUTDOOR LIFE</h4><p class="shop-price">料金は公式サイトで確認</p><p>人数と季節に合わせたセットがそろい、キャンプ場への直送にも対応しています。</p><a href="https://outdoorlife.camp/" target="_blank" rel="noopener">OUTDOOR LIFEの公式サイト</a></div>
-        </div>
-        <h3 class="sub">申し込む前に確かめること</h3>
-        <ul class="plain">
-          <li><b>送料と補償を足した合計。</b>表示の料金に含まれないことがあります。</li>
-          <li><b>届く日と返す日。</b>前日に受け取って、家で一度広げておくと安心です。</li>
-          <li><b>キャンプ場のレンタル。</b>予約するときに「一式借りられますか」と聞いてみましょう。運ぶ手間もありません。</li>
-        </ul>
-        <h3 class="sub">3回行くなら、買ったほうが安い</h3>
-        <p>そらのしたを例にすると、送料と保険料を足して1回約2万5千円。3回で約7万6千円になり、全部買う約7万3千円を超えます。</p>
-        <p class="note">料金は2026年12月に調べた掲載価格で、季節や地域によって変わります。出典：各社の公式サイト、<a href="https://hikaku-labo.jp/camp-rental" target="_blank" rel="noopener">比較LABO（送料）</a>、<a href="https://outdoorlife.camp/blog/camp-rental-ranking/" target="_blank" rel="noopener">OUTDOOR LIFEの比較記事</a></p>
-      </section>
-
-      <section class="sec" id="calc">
-        <h2>うちはいくらかかる？</h2>
-        <p class="lead">家にある物のチェックを外すと、合計が変わります。</p>
-        <form class="calc" id="calcForm" autocomplete="off">
-          <div class="calc-set" id="calcSet" hidden>
-            <fieldset><legend>何人で行く？</legend><div>
-              <label><input type="radio" name="n" value="2" />2人</label><label><input type="radio" name="n" value="3" />3人</label><label><input type="radio" name="n" value="4" checked />4人</label>
-            </div></fieldset>
-            <fieldset><legend>いつ行く？</legend><div>
-              <label><input type="radio" name="s" value="summer" checked />夏だけ</label><label><input type="radio" name="s" value="autumn" />春や秋も</label>
-            </div></fieldset>
-          </div>
-          <table><caption hidden>8つの道具と価格</caption><tbody>
-                <tr data-id="tent" data-price="21999">
-                  <th scope="row"><label><input type="checkbox" checked /><span>テント<small>FIELDOOR フィールドキャンプドーム300</small></span></label></th>
-                  <td class="qty">×1</td><td class="num">21,999円</td>
-                </tr>
-                <tr data-id="bag" data-price="2549" data-per>
-                  <th scope="row"><label><input type="checkbox" checked /><span>寝袋<small>LEEPWEI 封筒型</small></span></label></th>
-                  <td class="qty">×4</td><td class="num">10,196円</td>
-                </tr>
-                <tr data-id="mat" data-price="2220" data-per>
-                  <th scope="row"><label><input type="checkbox" checked /><span>マット<small>キャプテンスタッグ EVAフォームマット M-3318</small></span></label></th>
-                  <td class="qty">×4</td><td class="num">8,880円</td>
-                </tr>
-                <tr data-id="light" data-price="2180">
-                  <th scope="row"><label><input type="checkbox" checked /><span>ランタン<small>Lepro LEDランタン 1000ルーメン（乾電池式）</small></span></label></th>
-                  <td class="qty">×1</td><td class="num">2,180円</td>
-                </tr>
-                <tr data-id="fire" data-price="10020">
-                  <th scope="row"><label><input type="checkbox" checked /><span>焚き火台<small>ロゴス the ピラミッドTAKIBI L</small></span></label></th>
-                  <td class="qty">×1</td><td class="num">10,020円</td>
-                </tr>
-                <tr data-id="chair" data-price="2999" data-per>
-                  <th scope="row"><label><input type="checkbox" checked /><span>イス<small>MOON LENCE アウトドアチェア</small></span></label></th>
-                  <td class="qty">×4</td><td class="num">11,996円</td>
-                </tr>
-                <tr data-id="table" data-price="3680">
-                  <th scope="row"><label><input type="checkbox" checked /><span>テーブル<small>MERMONT 折りたたみテーブル 120×60cm</small></span></label></th>
-                  <td class="qty">×1</td><td class="num">3,680円</td>
-                </tr>
-                <tr data-id="cooler" data-price="4051">
-                  <th scope="row"><label><input type="checkbox" checked /><span>クーラーボックス<small>キャプテンスタッグ シエロクーラーボックス25</small></span></label></th>
-                  <td class="qty">×1</td><td class="num">4,051円</td>
-                </tr>
-          </tbody></table>
-          <p class="calc-total"><span>合計</span><output id="calcTotal">73,002円</output></p>
-        </form>
-        <p class="note">価格は2026年12月に調べた、記事や販売ページの掲載価格です。掲載された時期はページごとに違い、送料やランタンの電池代は含みません。買う前に、今の価格を確かめてください。</p>
-      </section>
-
-      <section class="sec" id="gears">
-        <h2>選んだ8つ</h2>
-        <p class="lead">上から順に、先に買いたい物です。安い物には理由があるので、弱いところも並べて書きました。</p>
-          <article class="gear" id="gear-tent">
-            <p class="gear-kind">テント</p>
-            <h3>FIELDOOR フィールドキャンプドーム300</h3>
-            <figure class="gear-pic"><img src="image/budget/tent.webp" alt="林の中に張られたドーム型テント" width="500" height="333" loading="lazy" /><figcaption>ドーム型テントの例。写真は選んだ商品とは別の物です</figcaption></figure>
-            <p class="gear-price">21,999円</p>
-            <p class="gear-why">寝室が3m×3m。幅56cmのマットを4枚並べても、まだ荷物を置けます。</p>
-            <dl class="gear-spec"><div><dt>寝室</dt><dd>300×300cm、高さ175cm</dd></div><div><dt>雨への強さ</dt><dd>耐水圧1,500mm以上</dd></div><div><dt>重さ</dt><dd>約7.5kg</dd></div></dl>
-            <div class="gear-cols">
-              <div class="good"><h4>安くても選んだ理由</h4><ul><li>マイベストの検証で、ドームテント10商品中1位</li><li>前室があり、靴や荷物を寝室の外に置ける</li></ul></div>
-              <div class="bad"><h4>わかって買うこと</h4><ul><li>「生地が薄くて破れそう」という声がある</li><li>大人4人では狭いという声もある。大人2人と子ども2人くらいが目安</li><li>長時間の強い雨では、浸水の可能性を指摘する記事もある。最初は晴れの予報の日に使う</li></ul></div>
-            </div>
-            <p class="note">出典：<a href="https://fieldoor.com/camptent/fieldcampdome300/" target="_blank" rel="noopener">FIELDOOR公式</a>、<a href="https://my-best.com/products/30561950" target="_blank" rel="noopener">マイベスト（価格）</a>、<a href="https://shopstaff.jp/items/B08KH9776B" target="_blank" rel="noopener">SHOPSTAFF</a></p>
-          </article>
-          <article class="gear" id="gear-bag">
-            <p class="gear-kind">寝袋</p>
-            <h3>LEEPWEI 封筒型 ／ Bears Rock MX-604</h3>
-            <figure class="gear-pic"><img src="image/budget/bag.webp" alt="収納袋が付いた封筒型の寝袋" width="900" height="600" loading="lazy" /><figcaption>封筒型寝袋の例。写真は選んだ商品とは別の物です</figcaption></figure>
-            <p class="gear-price">1人分 2,549円〜</p>
-            <p class="gear-why">夏だけならLEEPWEI、春や秋も行くならBears Rock MX-604。4人分の差は約7,700円です。</p>
-            <dl class="gear-spec"><div><dt>LEEPWEI</dt><dd>2,549円。快適温度10〜25℃、約1kg</dd></div><div><dt>MX-604</dt><dd>4,480円。快適温度8〜28℃、約1.35kg</dd></div></dl>
-            <div class="gear-cols">
-              <div class="good"><h4>安くても選んだ理由</h4><ul><li>どちらも封筒型で、足もとが広い</li><li>どちらも洗濯機で丸洗いできるとされている</li></ul></div>
-              <div class="bad"><h4>わかって買うこと</h4><ul><li>「−6℃」「−15℃」といった表示は、ぐっすり眠れる温度ではない。快適温度のほうで選ぶ</li><li>どちらも真冬には向かない。LEEPWEIは快適温度の表記がページによって違うので、高いほうの10℃を目安にする</li></ul></div>
-            </div>
-            <p class="note">出典：<a href="https://my-best.com/27574" target="_blank" rel="noopener">マイベスト（LEEPWEIの価格）</a>、<a href="https://shop.bears-rock.co.jp/view/item/000000000002" target="_blank" rel="noopener">Bears Rock公式（MX-604の価格）</a>、<a href="https://note.com/calm_tucan2717/n/nc95aa150bc31" target="_blank" rel="noopener">LEEPWEIの口コミまとめ</a></p>
-          </article>
-          <article class="gear" id="gear-mat">
-            <p class="gear-kind">マット</p>
-            <h3>キャプテンスタッグ EVAフォームマット M-3318</h3>
-            <figure class="gear-pic"><svg viewBox="0 0 750 380" role="img" aria-label="じゃばらに折りたたむマットの絵"><rect width="750" height="380" fill="#eef5f0"/><g stroke="#1c3b29" stroke-width="3" stroke-linejoin="round"><path fill="#3d7353" d="M150 170l50 80 150-60-50 -80z"/><path fill="#2d5a3f" d="M200 250l50 -80 150-60-50 80z"/><path fill="#3d7353" d="M250 170l50 80 150-60-50 -80z"/><path fill="#2d5a3f" d="M300 250l50 -80 150-60-50 80z"/><path fill="#3d7353" d="M350 170l50 80 150-60-50 -80z"/><path fill="#2d5a3f" d="M400 250l50 -80 150-60-50 80z"/><path fill="#3d7353" d="M450 170l50 80 150-60-50 -80z"/><path fill="#2d5a3f" d="M500 250l50 -80 150-60-50 80z"/></g></svg><figcaption>じゃばらに折りたたむマットのイラスト</figcaption></figure>
-            <p class="gear-price">1人分 2,220円</p>
-            <p class="gear-why">寝袋より先に買いたい道具です。マットなしで寝て、翌朝体が痛くなったという体験談があります。</p>
-            <dl class="gear-spec"><div><dt>大きさ</dt><dd>56×182cm、厚さ2cm</dd></div><div><dt>重さ</dt><dd>約270g</dd></div><div><dt>空気入れ</dt><dd>いらない。広げるだけ</dd></div></dl>
-            <div class="gear-cols">
-              <div class="good"><h4>安くても選んだ理由</h4><ul><li>空気を入れないので、パンクの心配がない</li><li>「地面のゴツゴツが気にならない」という声がある</li></ul></div>
-              <div class="bad"><h4>わかって買うこと</h4><ul><li>「直に寝るのは少しきつい」という声もある。家の毛布を1枚重ねる</li><li>公式ストアは6,050円。通販のほうがずっと安い</li></ul></div>
-            </div>
-            <p class="note">出典：<a href="https://store.captainstag.net/products/detail/6793" target="_blank" rel="noopener">キャプテンスタッグ公式（仕様）</a>、<a href="https://shopping.yahoo.co.jp/review/item/list?store_id=kurashiichibankan&amp;page_key=4976790733182" target="_blank" rel="noopener">Yahoo!ショッピングの口コミ</a>、<a href="https://review.kakaku.com/review/K0001076661/" target="_blank" rel="noopener">価格.comの口コミ</a></p>
-          </article>
-          <article class="gear" id="gear-light">
-            <p class="gear-kind">ランタン</p>
-            <h3>Lepro LEDランタン 1000ルーメン（乾電池式）</h3>
-            <figure class="gear-pic"><img src="image/budget/light.webp" alt="夜の森でランタンを持つ子どもたち" width="900" height="600" loading="lazy" /><figcaption>ランタンを使う様子。写真は選んだ商品とは別の物です</figcaption></figure>
-            <p class="gear-price">2,180円</p>
-            <p class="gear-why">食卓を照らす1台だけは、明るいものを買います。寝室やトイレ用は、家の懐中電灯で足ります。</p>
-            <dl class="gear-spec"><div><dt>明るさ</dt><dd>最大1,000ルーメン。調光できる</dd></div><div><dt>電源</dt><dd>単一乾電池3本（別売り）</dd></div><div><dt>雨</dt><dd>IPX4の防滴</dd></div></dl>
-            <div class="gear-cols">
-              <div class="good"><h4>安くても選んだ理由</h4><ul><li>火を使わないので、テントの中でも使える</li><li>停電したときの備えにもなる</li></ul></div>
-              <div class="bad"><h4>わかって買うこと</h4><ul><li>単一電池は家にないことが多い。出発前に買っておく</li></ul></div>
-            </div>
-            <p class="note">出典：<a href="https://jp.lepro.com/products/3300002-og" target="_blank" rel="noopener">Lepro公式（仕様）</a>、<a href="https://search.kakaku.com/lepro%20led%E3%83%A9%E3%83%B3%E3%82%BF%E3%83%B3/" target="_blank" rel="noopener">価格.com（価格）</a></p>
-          </article>
-          <article class="gear" id="gear-fire">
-            <p class="gear-kind">焚き火台</p>
-            <h3>ロゴス LOGOS the ピラミッドTAKIBI L</h3>
-            <figure class="gear-pic"><img src="image/budget/fire.webp" alt="薪の火の上で料理をする鉄鍋" width="900" height="600" loading="lazy" /><figcaption>焚き火で料理する様子。写真は選んだ商品とは別の物です</figcaption></figure>
-            <p class="gear-price">10,020円</p>
-            <p class="gear-why">組み立てが簡単で、たためば薄くなるステンレスの焚き火台。串焼き用のプレートも付いてきます。4人家族ならLサイズを選びましょう。</p>
-            <dl class="gear-spec"><div><dt>大きさ</dt><dd>約39×38.5cm、高さ28cm</dd></div><div><dt>しまうと</dt><dd>約42×26.5cm、厚さ7.5cm。袋つき</dd></div><div><dt>重さ</dt><dd>約3.1kg</dd></div></dl>
-            <div class="gear-cols">
-              <div class="good"><h4>この焚き火台を選んだ理由</h4><ul><li>鍋を置けるゴトクが標準で付く。耐荷重の目安は約10kg</li><li>「家族でちょうどいい大きさ」という声がある</li></ul></div>
-              <div class="bad"><h4>わかって買うこと</h4><ul><li>焼き網は付かない。バーベキューをするなら別に買う</li><li>長い薪は寝かせて置きにくい、という声がある。短めの薪を選ぶ</li><li>灰受けが浅く、風で灰が飛びやすい。下に敷く焚き火シートも用意する</li><li>小さいMサイズは1〜2人向け。値段だけで選ばない</li></ul></div>
-            </div>
-            <p class="note">出典：<a href="https://store.shopping.yahoo.co.jp/logosshop/lgs82550.html" target="_blank" rel="noopener">ロゴスショップ公式 Yahoo!店（商品）</a>、<a href="https://shopping.yahoo.co.jp/search/logos+the+%E3%83%94%E3%83%A9%E3%83%9F%E3%83%83%E3%83%89takibi+l/0/" target="_blank" rel="noopener">Yahoo!ショッピング（価格）</a>、<a href="https://review.kakaku.com/review/K0001041645/" target="_blank" rel="noopener">価格.com（口コミ）</a>、<a href="https://camphack.nap-camp.com/8564" target="_blank" rel="noopener">CAMP HACK（Mの使用レビュー）</a></p>
-          </article>
-          <article class="gear" id="gear-chair">
-            <p class="gear-kind">イス</p>
-            <h3>MOON LENCE アウトドアチェア</h3>
-            <figure class="gear-pic"><img src="image/budget/chair.webp" alt="テントの中に置かれた2脚のローチェア" width="882" height="588" loading="lazy" /><figcaption>ローチェアの例。写真は選んだ商品とは別の物です</figcaption></figure>
-            <p class="gear-price">1人分 2,999円</p>
-            <p class="gear-why">1脚約900gと軽く、水筒くらいの大きさにたためます。4脚まとめて持っても4kgほどなので、駐車場から歩くキャンプ場でも楽です。</p>
-            <dl class="gear-spec"><div><dt>耐荷重</dt><dd>150kg</dd></div><div><dt>重さ</dt><dd>約907g</dd></div><div><dt>大きさ</dt><dd>約54×54×66cm。しまうと約36×13×9cm</dd></div></dl>
-            <div class="gear-cols">
-              <div class="good"><h4>安くても選んだ理由</h4><ul><li>体を包むような座り心地をほめる声が多い</li><li>骨組みはアルミ合金。収納袋も付く</li></ul></div>
-              <div class="bad"><h4>わかって買うこと</h4><ul><li>1年ほどで生地が破れた、という声がある。使う前に縫い目を確かめる</li><li>前かがみに座ると不安定。小さい子は大人のそばで</li><li>やわらかい地面では脚が沈む。初めて組むときは、生地をはめるのに力がいる</li><li>似た型が多く、店で値段がかなり違う。1脚か2脚セットかも確かめる</li></ul></div>
-            </div>
-            <p class="note">出典：<a href="https://www.amazon.co.jp/dp/B0C3QN6G8S" target="_blank" rel="noopener">Amazon（商品）</a>、<a href="https://www.amazon.co.jp/dp/B08868DWCG" target="_blank" rel="noopener">Amazon（同じ907gの型の価格）</a>、<a href="https://www.camp.ronburi.com/moon-lence-outdoor-chair-review/" target="_blank" rel="noopener">ronburi（1年使ったレビュー）</a>、<a href="https://miko-blog.com/moonlence-lowchair-review/" target="_blank" rel="noopener">miko-blog（使用レビュー）</a></p>
-          </article>
-          <article class="gear" id="gear-table">
-            <p class="gear-kind">テーブル</p>
-            <h3>MERMONT 折りたたみテーブル 120×60cm</h3>
-            <figure class="gear-pic"><img src="image/budget/table.webp" alt="芝生の上のアウトドアテーブルとイス" width="690" height="460" loading="lazy" /><figcaption>4人で囲めるテーブルの例。写真は選んだ商品とは別の物です</figcaption></figure>
-            <p class="gear-price">3,680円</p>
-            <p class="gear-why">4人で囲める120cm。低くすれば、ローチェアでも食べやすい高さになります。</p>
-            <dl class="gear-spec"><div><dt>大きさ</dt><dd>120×60cm。高さは3段階</dd></div><div><dt>耐荷重</dt><dd>約20kg</dd></div><div><dt>重さ</dt><dd>約4.7kg</dd></div></dl>
-            <div class="gear-cols">
-              <div class="good"><h4>安くても選んだ理由</h4><ul><li>有名メーカーの同じ大きさは、7,000〜1万円ほど</li><li>天板は防水加工で、拭くだけ</li></ul></div>
-              <div class="bad"><h4>わかって買うこと</h4><ul><li>20kgまでなので、手をついて立ち上がらない。重い鉄鍋も置かない</li></ul></div>
-            </div>
-            <p class="note">出典：<a href="https://shopping.yahoo.co.jp/category/2513/2522/2635/2637/52746/brand/" target="_blank" rel="noopener">Yahoo!ショッピング（価格）</a>、<a href="https://store.shopping.yahoo.co.jp/weimall/a61b-a.html" target="_blank" rel="noopener">WEIMALL（仕様）</a></p>
-          </article>
-          <article class="gear" id="gear-cooler">
-            <p class="gear-kind">クーラーボックス</p>
-            <h3>キャプテンスタッグ シエロクーラーボックス25</h3>
-            <figure class="gear-pic"><img src="image/budget/cooler.webp" alt="白いクーラーボックスを横に置いて食事をする家族" width="430" height="286" loading="lazy" /><figcaption>クーラーボックスを使う様子。写真は選んだ商品とは別の物です</figcaption></figure>
-            <p class="gear-price">4,051円</p>
-            <p class="gear-why">1泊分の肉と飲み物を入れる箱です。家に保冷バッグがあれば、最初はそれで足ります。</p>
-            <dl class="gear-spec"><div><dt>容量</dt><dd>名前は25、実際は約22L</dd></div><div><dt>重さ</dt><dd>約2.2kg</dd></div></dl>
-            <div class="gear-cols">
-              <div class="good"><h4>安くても選んだ理由</h4><ul><li>軽いので、食材を入れても運びやすい</li></ul></div>
-              <div class="bad"><h4>わかって買うこと</h4><ul><li>断熱材は発泡スチロール。真夏は保冷剤を多めに入れ、日かげに置く</li><li>4人分の飲み物まで入れると足りない。飲み物は現地で買う</li></ul></div>
-            </div>
-            <p class="note">出典：<a href="https://store.shopping.yahoo.co.jp/hcvalor/vh-4560464293159.html" target="_blank" rel="noopener">Yahoo!ショッピング ホームセンターバロー（価格）</a>、<a href="https://hinata.me/article/1535805791364402009" target="_blank" rel="noopener">hinata（特徴）</a></p>
-          </article>
-      </section>
-
-      <section class="sec" id="home">
-        <h2>買わなくていい物</h2>
-        <p class="lead">初心者向けの記事や体験談で、<mark>家の物で足りる</mark>とされていた物です。</p>
-        <dl class="first-gear swap">
-          <div><dt>ペグ</dt><dd>最初は、テントに付いている物で十分です。打つのは家の金づちで。曲がったら、そのとき丈夫な物に替えます</dd></div>
-          <div><dt>コンロ</dt><dd>家のカセットコンロ。ツーバーナーを買わずに済んだ、という体験談があります</dd></div>
-          <div><dt>鍋・食器</dt><dd>家の鍋とフライパン。皿は紙皿か、割れない物を</dd></div>
-          <div><dt>グランドシート</dt><dd>ブルーシート。テントの床より小さく折り込むと、雨水がたまりません</dd></div>
-          <div><dt>イス・テーブル</dt><dd>レジャーシートと、持っていれば折りたたみのイス</dd></div>
-          <div><dt>枕</dt><dd>着替えを入れた袋</dd></div>
-        </dl>
-        <h3 class="sub">100円ショップで足りる物</h3>
-        <p>カトラリー、保存袋、調味料の入れ物、手元を照らす小さなLEDライト。</p>
-        <h3 class="sub">100円ショップで買わないほうがいい物</h3>
-        <ul class="plain">
-          <li><b>食卓用のランタン。</b>1台で照らすには暗く、現地で困りがちです。</li>
-          <li><b>薄い焚き火シート。</b>地面を熱から守りきれません。</li>
-        </ul>
-        <div class="fire"><b>カセットコンロは、必ずテントの外で</b>テントや車の中で使うと、一酸化炭素中毒や火事のおそれがあります。コンロを覆うほど大きい鍋や鉄板も、ボンベが熱くなって破裂する事故のもとです。風よけでコンロ全体を囲うのもやめましょう。焚き火も、テントから離れた場所で。地面で直接燃やすのを禁止しているキャンプ場が多いので、焚き火台を使います。</div>
-        <p class="note" style="margin-top:10px">出典：<a href="https://www.tfd.metro.tokyo.lg.jp/lfe/kasai/kasetto.html" target="_blank" rel="noopener">東京消防庁</a>、<a href="https://www.jgka.or.jp/gasusekiyu_riyou/anzen/gasu_cassette/index.html" target="_blank" rel="noopener">日本ガス石油機器工業会</a>、<a href="https://www.nite.go.jp/data/000005046.pdf" target="_blank" rel="noopener">NITE</a></p>
-      </section>
-
-      <section class="sec" id="dont">
-        <h2>ここだけはケチらない</h2>
-        <p class="lead">調べた記事の多くが、<mark>テント・寝袋・マット</mark>は安さだけで選ばないほうがいいと書いていました。</p>
-        <ul class="plain">
-          <li><b>テントは耐水圧1,500mm以上。</b>これより低いと、強い雨が不安です。</li>
-          <li><b>寝袋は「快適温度」で選ぶ。</b>安い寝袋は、表示ほど暖かくないことがよくあります。</li>
-          <li><b>マットは人数分。</b>地面の硬さと冷たさは、寝袋では防げません。</li>
-        </ul>
-        <h3 class="sub">もっと安いテントを選ばなかった理由</h3>
-        <p>4人用は6,000円台からあります。ただ、今回調べた範囲では寝室の広さと雨への強さを確かめられませんでした。1万7,800円で人気だったワークマンの4人用も、今も買えるか確認できず、外しています。</p>
-        <p>荷物を軽くしたいなら、クイックキャンプのダブルウォール ドームテント ラージも候補です。約1万8千円、約5.7kg、耐水圧2,000mm。寝室は270×220cm、高さ140cmと小さめです。</p>
-        <p class="note">出典：<a href="https://my-best.com/20537" target="_blank" rel="noopener">マイベスト 4人用テント</a>、<a href="https://camphack.nap-camp.com/10388" target="_blank" rel="noopener">CAMP HACK</a>、<a href="https://erabikata.net/entry/1256932" target="_blank" rel="noopener">ERABIKATA</a>、<a href="https://happycamper.jp/_ct/17491630/" target="_blank" rel="noopener">ハピキャン</a></p>
-      </section>
-
-      <section class="sec" id="about">
-        <h2>選び方と出典</h2>
-        <p>公開されているレビュー記事、比較サイト、口コミ、メーカーの商品ページを調べ、次の3つを目安に、値段を抑えられる物を選びました。CAMP BASEが実際に使って確かめたものではありません。</p>
-        <ul class="plain">
-          <li>4人家族で使える大きさや数がある</li>
-          <li>価格と主な仕様が、公開ページで確認できる</li>
-          <li>使った人の声か、検証した記事がある（テーブルは見つからず、仕様と価格で選びました）</li>
-        </ul>
-        <h3 class="sub">予算の組み方で参考にした記事</h3>
-        <p class="note"><a href="https://outdoor-memo.com/camp-beginner-gear-guide/" target="_blank" rel="noopener">アウトドアと暮らしのメモ帳</a>、<a href="https://panpeedrive3173.com/2026/05/31/family-camp-gear-budget/" target="_blank" rel="noopener">パンピードライブ</a>、<a href="https://ym3blog.com/camp-gear-set-budget/" target="_blank" rel="noopener">サバキャンBASE803</a>、<a href="https://2525-camp.com/archives/6160" target="_blank" rel="noopener">2525-camp</a>、<a href="https://camphack.nap-camp.com/13198" target="_blank" rel="noopener">CAMP HACK</a>、<a href="https://ngm-camplog.com/familycamp/firstcampitem" target="_blank" rel="noopener">NGMキャンプログ</a>、<a href="https://wakatacamp.com/entry/78789" target="_blank" rel="noopener">グランドシートの代用（わかったキャンプ）</a></p>
-        <p class="next"><a href="tent-review.html" class="btn main">テントをもっと比べる</a></p>
-      </section>
-    </main>
-  </div>
+        <p class="note">4人分の料金です。送料や保険料が別にかかる会社があります。</p>
+      </details>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p class="footer-brand">CAMP BASE</p>
-      <p>ファミリーキャンプの道具選びガイド。使った人の声は公開されているレビューや記事を要約し、出典を載せています。</p>
+      <p>ファミリーキャンプの道具選びガイド。使った人の声は公開されているレビューや記事を要約しています。</p>
       <p><a href="index.html">家族キャンプの準備ガイドへ</a></p>
     </div>
   </footer>
 
   <script>
-    // 目次
-    const sheet = document.getElementById("tocSheet");
-    document.getElementById("tocOpen").onclick = () => sheet.showModal();
-    document.getElementById("tocClose").onclick = () => sheet.close();
-    sheet.onclick = (e) => { if (e.target === sheet || e.target.closest("a")) sheet.close(); };
-
-    // 合計の計算。単価は表の data-price、寝袋だけ季節で商品が変わる
-    const BAGS = { summer: ["LEEPWEI 封筒型", 2549], autumn: ["Bears Rock MX-604", 4480] };
-    const form = document.getElementById("calcForm");
-    document.getElementById("calcSet").hidden = false;
-    const calc = () => {
-      const n = +form.elements.n.value;
-      let sum = 0;
-      form.querySelectorAll("tr").forEach((tr) => {
-        if (tr.dataset.id === "bag") [tr.querySelector("small").textContent, tr.dataset.price] = BAGS[form.elements.s.value];
-        const count = "per" in tr.dataset ? n : 1, price = tr.dataset.price * count, on = tr.querySelector("input").checked;
-        tr.querySelector(".qty").textContent = "×" + count;
-        tr.querySelector(".num").textContent = price.toLocaleString("ja-JP") + "円";
-        tr.classList.toggle("off", !on);
-        if (on) sum += price;
-      });
-      document.getElementById("calcTotal").textContent = sum.toLocaleString("ja-JP") + "円";
+    /* =========================================================
+       商品データ。価格を直すと、カードと詳細の合計は自動で変わる
+       ・price … 1個の税込価格、url … 商品詳細のリンク先、guide … サイト内の関連ガイド [文字, URL]
+       ・from … 価格の出どころが公式と違うときの一言
+       ・img … 写真のパス。選んだ商品とは別の写真なので「イメージ」と表示する
+       ・photo … 選んだ商品そのものの写真のパス。入れると「イメージ」の表示が消える
+       ・affiliate … 楽天アフィリエイトの「画像リンクのHTML」をそのまま貼る欄（書き方は tent-review.html と同じ）。いちばん優先
+    ========================================================= */
+    const MAT = (d) => `<svg viewBox="0 0 92 92" aria-hidden="true"><rect width="92" height="92" fill="#eef5f0"/>${d}</svg>`;
+    const ITEMS = {
+      fieldoor: { cat: "tent", name: "FIELDOOR フィールドキャンプドーム300", price: 21999, img: "image/budget/tent.webp", url: "https://fieldoor.com/camptent/fieldcampdome300/", guide: ["テントの選び方", "tent-review.html#sec-select"],
+        why: "寝室が3m四方で、4人分のマットが並びます。床から水がしみたという声があるので、下にブルーシートを敷きましょう。" },
+      toughdome: { cat: "tent", name: "コールマン タフドームエアー/3025+", price: 50827, affiliate: "<a href=\"https://hb.afl.rakuten.co.jp/ichiba/5b61ae69.f7dffc9b.5b61ae6a.4a1f9a7b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum%2F9946265%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\"><img src=\"https://hbb.afl.rakuten.co.jp/hgb/5b61ae69.f7dffc9b.5b61ae6a.4a1f9a7b/?me_id=1196403&item_id=18699395&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fnaturum%2Fcabinet%2Fgoods%2F099462%2F65_1.jpg%3F_ex%3D300x300&s=300x300&t=pict\" border=\"0\" style=\"margin:2px\" alt=\"\" title=\"\"></a>", url: "https://www.naturum.co.jp/product/?itemcd=9946265", guide: ["3Dで中を歩く", "tent-walk.html?tent=toughdome"],
+        why: "日光をさえぎる生地と大きなメッシュで、夏の朝も暑くなりにくいテントです。雨を防ぐ力も、ほかのパックの約2倍（耐水圧3,000mm）。" },
+      leepwei: { cat: "sleep", name: "LEEPWEI 封筒型寝袋", price: 2549, img: "image/budget/bag.webp", url: "https://my-best.com/27574",
+        why: "夏の平地なら足りる、洗える寝袋です。快適に眠れる目安は10℃まで。高原や春秋には向きません。" },
+      mx604: { cat: "sleep", name: "Bears Rock 封筒型寝袋 MX-604", price: 4480, img: "image/budget/bag.webp", url: "https://shop.bears-rock.co.jp/view/item/000000000002",
+        why: "幅80cmで寝返りが打ちやすく、洗濯機で洗えます。快適に眠れる目安は8℃まで。「−6℃」の表示は限界の温度です。" },
+      eva: { cat: "sleep", name: "キャプテンスタッグ EVAフォームマット（厚さ2cm）", price: 2220, from: "通販の最安値。公式は6,050円", svg: MAT('<path d="M10 58l12-24 12 24 12-24 12 24 12-24 12 24" fill="none" stroke="#2d5a3f" stroke-width="7" stroke-linejoin="round"/>'), url: "https://shopping.yahoo.co.jp/search/4976790733182/0/",
+        why: "広げるだけで使え、パンクしません。「少し硬い」という声もあるので、家の毛布を重ねると安心です。" },
+      mat5: { cat: "sleep", name: "Bears Rock マット MT-105F（厚さ5cm）", price: 4980, svg: MAT('<rect x="10" y="44" width="72" height="20" rx="9" fill="#2d5a3f"/><rect x="12" y="34" width="20" height="14" rx="6" fill="#3d7353"/><path d="M40 54h34" stroke="#eef5f0" stroke-width="2" stroke-dasharray="4 5"/>'), url: "https://store.shopping.yahoo.co.jp/kurayashiki/201-306-1313.html",
+        why: "厚さ5cmで、地面の硬さが伝わりにくいマットです。栓を開けるとふくらみ、足りない分だけ息で足します。" },
+      lepro: { cat: "light", name: "Lepro LEDランタン 1000ルーメン", price: 2180, img: "image/budget/light.webp", url: "https://jp.lepro.com/products/3300002-og",
+        why: "火を使わないので、テントの中でも安心です。単一電池3本で動くので、出発前に買っておきましょう。" },
+      onoe: { cat: "cook", name: "尾上製作所 フォールディングファイアグリル35", price: 5880, img: "image/budget/fire.webp", url: "https://store.shopping.yahoo.co.jp/observations/4907797040362-a.html",
+        why: "脚を広げて押し下げるだけで組み立てられます。「灰受けが外れやすい」という声があるので、片付けは灰が冷めてから。" },
+      logos: { cat: "cook", name: "ロゴス the ピラミッドTAKIBI L", price: 10020, from: "通販の最安値。公式は12,870円", img: "image/budget/fire.webp", url: "https://store.shopping.yahoo.co.jp/logosshop/lgs82550.html",
+        why: "鍋を置けるゴトクと串焼きプレートが付き、焚き火も料理もできます。長い薪は置きにくいので、短めの薪を選びましょう。" },
+      cooler: { cat: "cook", name: "キャプテンスタッグ シエロクーラーボックス25", price: 4051, img: "image/budget/cooler.webp", url: "https://store.shopping.yahoo.co.jp/hcvalor/vh-4560464293159.html",
+        why: "約2.2kgと軽く、1泊分の食材が入ります。中身は約22Lなので、飲み物は現地で買うのがおすすめです。" },
+      moon: { cat: "seat", name: "MOON LENCE アウトドアチェア（大人用）", price: 2999, img: "image/budget/chair.webp", url: "https://www.amazon.co.jp/dp/B0C3QN6G8S",
+        why: "1脚約900gで、小さくたためます。「1年ほどで破れた」という声もあるので、使う前に縫い目を見ておきましょう。" },
+      kids: { cat: "seat", name: "キャプテンスタッグ ラウンジチェア ミニ M-3865（子ども用）", price: 1849, img: "image/budget/kids-chair.webp", url: "https://www.naturum.co.jp/product/?itemcd=807672",
+        why: "座面の高さが24cmで、小さい子でも足がつきやすいイスです。大人には小さいので、子ども専用と考えましょう。" },
+      table: { cat: "seat", name: "MERMONT 折りたたみテーブル 120×60cm", price: 3680, img: "image/budget/table.webp", url: "https://store.shopping.yahoo.co.jp/weimall/a61b-a.html", guide: ["テーブルとイスの選び方", "index.html#step-2-topic-3"],
+        why: "4人で囲める大きさで、低いイスに合わせて高さを変えられます。耐荷重は約20kg。手をついて立たないように。" }
     };
-    form.addEventListener("change", calc);
-    form.addEventListener("submit", (e) => e.preventDefault());
-    calc();
+    const CATS = { tent: "テント", sleep: "寝袋・マット", seat: "テーブル・チェア", light: "ランタン", cook: "調理用品・焚き火" };
+    // items は [商品, 個数]。none は、そのパックに入っていない分類に出す一言
+    const PACKS = [
+      { id: "starter", name: "STARTER", budget: "5万円以下", img: "image/budget/pack-starter.webp", alt: "林の中のキャンプ場に張られたドーム型テント",
+        copy: "まずは家族キャンプを始めてみたい", points: ["寝る道具とランタン、焚き火台にしぼった", "食事はレジャーシートに座って", "夏の平地で使える寝袋"], target: "道具を最小限にして、夏に1回行ってみたい家族",
+        change: "眠る場所と明かり、焚き火だけを買い、あとは家の物で済ませるセットです。",
+        items: [["fieldoor", 1], ["leepwei", 4], ["eva", 4], ["lepro", 1], ["onoe", 1]],
+        none: { seat: "このパックには入っていません。家のレジャーシートで代用します。" }, cookNote: "クーラーボックスは入っていません。家の保冷バッグで代用します。" },
+      { id: "balance", name: "BALANCE", budget: "5〜8万円", pick: true, img: "image/budget/pack-balance.webp", alt: "テントの前でテーブルを囲んで食事をする4人家族",
+        copy: "価格も快適性も妥協したくない", points: ["4人ともイスに座って食べられる", "子ども用の低いイスが2脚付く", "寝袋が少し暖かくなり、クーラーも付く"], target: "年に2〜4回、車で行く家族",
+        change: "STARTERとの違いは食事の時間です。イスとテーブルがそろうので、小さい子の食事を見守りやすく、大人の腰も楽になります。",
+        items: [["fieldoor", 1], ["mx604", 4], ["eva", 4], ["moon", 2], ["kids", 2], ["table", 1], ["lepro", 1], ["logos", 1], ["cooler", 1]] },
+      { id: "comfort", name: "COMFORT", budget: "8〜12万円", img: "image/budget/pack-comfort.webp", alt: "広いテントの中でくつろぐ家族",
+        copy: "初めてでも快適なキャンプを楽しみたい", points: ["マットの厚さが2cmから5cmに", "夏の朝も暑くなりにくいテント", "ほかの道具はBALANCEと同じ"], target: "子どもがよく眠れるか心配な家族",
+        change: "BALANCEとの違いは眠りです。厚いマットで背中が痛くなりにくく、暗いテントで朝日に起こされにくくなります。",
+        items: [["toughdome", 1], ["mx604", 4], ["mat5", 4], ["moon", 2], ["kids", 2], ["table", 1], ["lepro", 1], ["logos", 1], ["cooler", 1]] }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const yen = (n) => n.toLocaleString("ja-JP") + "円";
+    const total = (p) => p.items.reduce((sum, [id, n]) => sum + ITEMS[id].price * n, 0);
+    const link = ([text, url]) => `<a href="${url}"${url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;
+
+    $("packList").innerHTML = PACKS.map((p, i) => `
+      <article class="pack${p.pick ? " pick" : ""}">
+        <img src="${p.img}" alt="${p.alt}" width="720" height="480"${i ? ' loading="lazy"' : ""} />
+        ${p.pick ? '<span class="pack-badge">おすすめ</span>' : ""}
+        <div class="pack-body">
+          <div class="pack-head"><h3><small>PACK 0${i + 1}</small>${p.name}</h3><span class="pack-budget">予算 ${p.budget}</span></div>
+          <p class="pack-copy">${p.copy}</p>
+          <ul>${p.points.map((t) => `<li>${t}</li>`).join("")}</ul>
+          <p class="pack-for">こんな家族に：${p.target}</p>
+          <p class="pack-total">4人分の合計<b>${yen(total(p))}</b></p>
+          <a href="#${p.id}" class="btn ${p.pick ? "main" : "line"}" aria-label="${p.name}の詳細を見る">詳細を見る</a>
+        </div>
+      </article>`).join("");
+
+    const thumb = (it) => it.affiliate ? it.affiliate : it.photo ? `<img src="${it.photo}" alt="" loading="lazy" />`
+      : `${it.svg || `<img src="${it.img}" alt="" loading="lazy" />`}<i>イメージ</i>`;
+    const card = ([id, n]) => {
+      const it = ITEMS[id];
+      return `<article class="item"><div class="thumb">${thumb(it)}</div><div>
+        <h4>${it.name}</h4>
+        <p class="price">${yen(it.price * n)}${n > 1 ? `<small>${yen(it.price)}×${n}</small>` : ""}</p>${it.from ? `
+        <p class="from">${it.from}</p>` : ""}
+        <p class="why">${it.why}</p>
+        <p class="go">${link(["商品の詳細", it.url])}${it.guide ? link(it.guide) : ""}</p></div></article>`;
+    };
+
+    $("tabs").innerHTML = PACKS.map((p) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="panel" data-id="${p.id}">${p.name}</button>`).join("");
+    const show = (id) => {
+      const p = PACKS.find((x) => x.id === id);
+      document.querySelectorAll("#tabs button").forEach((b) => { const on = b.dataset.id === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+      $("panel").setAttribute("aria-labelledby", "tab-" + id);
+      $("panel").innerHTML = `<p class="sum"><b>${yen(total(p))}</b><span>${p.name}・4人分・税込</span></p><p class="change">${p.change}</p>` +
+        Object.entries(CATS).map(([cat, label]) => {
+          const list = p.items.filter(([i]) => ITEMS[i].cat === cat);
+          return `<section class="cat"><h3>${label}</h3>${list.length ? `<div class="items">${list.map(card).join("")}</div>` : `<p>${p.none[cat]}</p>`}${cat === "cook" && p.cookNote ? `<p>${p.cookNote}</p>` : ""}</section>`;
+        }).join("");
+    };
+    $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.id); });
+    $("tabs").addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const i = PACKS.findIndex((p) => p.id === document.activeElement.dataset.id);
+      const next = PACKS[(i + step + PACKS.length) % PACKS.length].id;
+      show(next); $("tab-" + next).focus();
+    });
+    // #starter などのURLで、そのパックを開く
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      if (!PACKS.some((p) => p.id === id)) return false;
+      show(id); $("detail").scrollIntoView(); return true;
+    };
+    $("packList").addEventListener("click", (e) => { const a = e.target.closest("a"); if (a && a.hash === location.hash) { e.preventDefault(); fromHash(); } });
+    addEventListener("hashchange", fromHash);
+    show("balance"); fromHash();
   </script>
 </body>
 </html>
