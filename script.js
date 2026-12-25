@@ -1830,7 +1830,7 @@
     // 用品の一覧の下に置く、コスパ装備一式へのボタン
     const BUDGET_LINK = `
           <div class="tent-next">
-            <p>できるだけ安く始めたい人へ。4人分で約6万4千円の一式と、初めての人向けのレンタルを紹介します。</p>
+            <p>できるだけ安く始めたい人へ。4人分で約6万9千円の一式と、初めての人向けのレンタルを紹介します。</p>
             <a href="budget-gear.html" class="btn main" target="_blank" rel="noopener">コスパ装備一式を見る${NEW_TAB_ICON}</a>
           </div>`;
 
