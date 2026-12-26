@@ -410,7 +410,7 @@
     .axis { position: relative; height: 26px; background: none; font-family: var(--en); font-size: .75rem; font-weight: 700; color: var(--text-sub); }
     .axis span { position: absolute; top: 4px; transform: translateX(-50%); white-space: nowrap; }
 
-    /* 棒が生えてくる動き：緑 → 黄 → 判定。気温の赤い線は最初から出しておく。--d は同時に見えた行をずらす時間 */
+    /* 棒が生えてくる動き：緑 → 黄 → 判定。気温の赤い線は最初から出しておく。--d は上の行から順にずらす時間 */
     .scale.is-anim .track .c, .scale.is-anim .track .l { transform-origin: 0 50%; }
     .scale.is-anim .track .c { transition: transform .8s calc(var(--d, 0s)) cubic-bezier(.3, .75, .3, 1), opacity .3s; }
     .scale.is-anim .track .l { transition: transform .4s calc(var(--d, 0s) + .65s) cubic-bezier(.3, .75, .3, 1), opacity .3s; }
@@ -1131,17 +1131,18 @@
       draw();
     }
 
-    /* 温度の図：画面に入った行から、棒が左から生えてくる。一度だけ。動きを減らす設定なら最初から出しておく */
+    /* 温度の図：表が画面に入ったら、上の行から順に全部の棒が生えてくる。一度だけ。動きを減らす設定なら最初から出しておく */
     function initGrow() {
       if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const rows = $$(".scale-row[data-id]");
       rows.forEach((r) => r.classList.add("is-seed"));
       $("#scale").classList.add("is-anim");
-      const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => {
-        e.target.style.setProperty("--d", `${i * .09}s`);
-        e.target.classList.remove("is-seed");
-        io.unobserve(e.target);
-      }), { rootMargin: "-96px 0px -12% 0px", threshold: .5 });
+      rows.forEach((r, i) => r.style.setProperty("--d", `${(i * .12).toFixed(2)}s`));
+      const io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        rows.forEach((r) => r.classList.remove("is-seed"));
+      }, { rootMargin: "-96px 0px -12% 0px", threshold: .5 });
       rows.forEach((r) => io.observe(r));
     }
 
