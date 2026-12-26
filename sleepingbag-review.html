@@ -422,6 +422,38 @@
     @keyframes pop { from { transform: scale(.6); } }
     @media print { .scale-row.is-seed :is(.c, .l, .fit) { transform: none; opacity: 1; } }
 
+    /* もっとさがす：人数・形・季節で絞り、価格帯ごとに並べる */
+    .more-pick { display: grid; gap: 16px; margin-bottom: 24px; }
+    .pick.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pick.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .more-count { padding: 14px 0; border-top: 2px solid var(--text-main); font-size: 1.0625rem; font-weight: 800; line-height: 1.6; }
+    .more-count b { font-family: var(--en); font-size: 1.75rem; color: var(--brand-red); margin: 0 2px; }
+    .more-say { margin-bottom: 16px; padding: 14px 16px; border-radius: 8px; background: var(--voice); font-size: .9375rem; line-height: 1.75; }
+    .band-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 8px 14px; border-radius: 8px; background: var(--accent-green-soft); font-size: 1rem; font-weight: 800; color: var(--accent-green); }
+    .band-head small { font-size: .8125rem; font-weight: 700; }
+    .more-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid var(--border-line); }
+    .more-item > svg { width: 40px; height: 56px; }
+    .more-item h4 { font-size: 1.0625rem; font-weight: 800; line-height: 1.5; }
+    .more-item .maker { font-size: .8125rem; color: var(--text-sub); line-height: 1.5; }
+    .more-tags { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+    .more-tags span { padding: 1px 8px; border-radius: 4px; background: var(--bg-soft); font-size: .75rem; font-weight: 700; line-height: 1.7; }
+    .more-tags .hot { background: var(--brand-red-soft); color: var(--brand-red-dark); }
+    .more-body, .more-buy { grid-column: 1 / -1; }
+    .more-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+    .more-nums dt { font-size: .75rem; color: var(--text-sub); line-height: 1.5; }
+    .more-nums dd { margin: 0; font-family: var(--en); font-size: 1.125rem; font-weight: 800; line-height: 1.4; }
+    .more-nums small { display: block; font-family: "Noto Sans JP", sans-serif; font-size: .75rem; font-weight: 400; line-height: 1.5; color: var(--text-sub); }
+    .more-body p { font-size: .9375rem; line-height: 1.75; }
+    .more-body .src { margin-top: 4px; font-size: .8125rem; }
+    .more-buy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .more-buy .btn { min-height: 44px; font-size: .875rem; }
+    .more-each { margin-top: 28px; }
+    @media (min-width: 768px) {
+      .more-pick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; }
+      .more-pick > :last-child { grid-column: 1 / -1; }
+      .more-buy { max-width: 420px; }
+    }
+
     /* 季節のタブ：スクロールしても上に残る */
     .season-title { margin-top: 40px; font-size: 1.375rem; font-weight: 800; line-height: 1.5; }
     .season-help { margin-bottom: 10px; font-size: .9375rem; color: var(--text-sub); }
@@ -475,7 +507,7 @@
       <nav class="header-nav" aria-label="ページ内の移動">
         <a href="#sec-first">まずこれだけ</a>
         <a href="#sec-find">気温でさがす</a>
-        <a href="#sec-recommend">季節別おすすめ</a>
+        <a href="#sec-recommend">季節別おすすめ</a><a href="#sec-more">もっとさがす</a>
         <a href="#sec-compare">比較表</a>
         <a href="#sec-guides">選び方</a>
         <a href="#sec-faq">よくある質問</a>
@@ -574,9 +606,23 @@
           <div id="panels"></div>
         </section>
 
+        <section class="sec step" id="sec-more">
+          <img class="step-img" src="image/tent-guide/hero-night.jpg" alt="" loading="lazy" />
+          <div class="step-head"><span class="rank" aria-hidden="true">3</span><h2>まだまだある。わが家に合う寝袋さがし</h2></div>
+          <p class="lead">11選のほかにも、通販でよく見かける寝袋を集めました。人数・形・季節を押すと、合うものが価格帯ごとに並びます。</p>
+          <div class="more-pick">
+            <div><span class="finder-label" id="lbNum">何人で使う？</span><div class="pick c4" id="moreNum" role="group" aria-labelledby="lbNum"></div></div>
+            <div><span class="finder-label" id="lbShape">形</span><div class="pick c3" id="moreShape" role="group" aria-labelledby="lbShape"></div></div>
+            <div><span class="finder-label" id="lbSeason">季節</span><div class="pick c3" id="moreSeason" role="group" aria-labelledby="lbSeason"></div></div>
+          </div>
+          <p class="more-count" id="moreCount" aria-live="polite"></p>
+          <div id="moreList"></div>
+          <p class="note" style="margin-top:20px;">数字は、ショップの商品ページと紹介記事を2026年12月に検索して集めたものです。<mark>価格と温度は、買う前に商品ページで確かめてください</mark>。「売れ筋」は、過去のAmazonのランキングを伝える記事か、価格.comのランキングで上位だったものです。今の順位は<a id="amazonRank" href="https://www.amazon.co.jp/gp/bestsellers/sports/14916951" target="_blank" rel="nofollow sponsored noopener">Amazonの寝袋の売れ筋ランキング</a>で見られます。</p>
+        </section>
+
         <section class="sec step" id="sec-compare">
           <img class="step-img" src="image/tent-guide/scene-gear.jpg" alt="" loading="lazy" />
-          <div class="step-head"><span class="rank" aria-hidden="true">3</span><h2>11点を同じ項目で比べる</h2></div>
+          <div class="step-head"><span class="rank" aria-hidden="true">4</span><h2>11点を同じ項目で比べる</h2></div>
           <p class="lead">家族の人数分になると、効いてくるのは「しまうサイズ」です。車の荷室に入るかを先に考えましょう。</p>
           <p class="hint">横にスクロールできます →</p>
           <div class="scroll cmp" tabindex="0" role="region" aria-label="寝袋11点の比較表">
@@ -594,7 +640,7 @@
 
         <section class="sec step" id="sec-guides">
           <img class="step-img" src="image/web/step4-step4-11.webp" alt="" loading="lazy" style="object-position:50% 40%" />
-          <div class="step-head"><span class="rank" aria-hidden="true">4</span><h2>買う前に知っておきたいこと</h2></div>
+          <div class="step-head"><span class="rank" aria-hidden="true">5</span><h2>買う前に知っておきたいこと</h2></div>
           <p class="lead">気になる項目だけ開いて読めます。1つだけ読むなら、1の「温度の読み方」です。</p>
           <div class="topics">
             <details class="topic" id="sec-temp">
@@ -711,7 +757,7 @@
 
         <section class="sec step" id="sec-faq">
           <img class="step-img" src="image/tent-guide/scene-bubbles.jpg" alt="" loading="lazy" />
-          <div class="step-head"><span class="rank" aria-hidden="true">5</span><h2>よくある質問</h2></div>
+          <div class="step-head"><span class="rank" aria-hidden="true">6</span><h2>よくある質問</h2></div>
           <div class="topics" id="faq"></div>
         </section>
       </main>
@@ -965,6 +1011,43 @@
       { title: "小学生が2人。1人ずつ寝たい", items: [["burrow-3", 2], ["kids-mummy-c4", 2]], text: "大人も子どもも、快適温度がほぼ同じです。ばらばらに使えるので、成長しても無駄になりません。" },
       { title: "まず夏だけ。平地で試したい", items: [["performer-c15", 4]], text: "いちばん軽くて安い組み合わせです。高原へ行くなら、4つともC10にします。" }
     ];
+    /* もっとさがす用の寝袋。n：何人で使えるか（{人数: 必要な個数}）、s：使う季節、hot：売れ筋の根拠 */
+    const ONE = { 1: 1 };
+    const MORE = [
+      { name: "封筒型 900g", maker: "LEEPWEI", shape: "env", n: ONE, s: ["summer"], comfort: 10, limit: 5, yen: 2549, kg: "900g", pack: "17×35cm", hot: "Amazonで1位の記録", text: "とにかく安く、夏に1つ欲しい人に。売り場によって温度の表記が違うので、夏用と考えると安心です。", src: ["Amazonの過去の順位", "https://nlab.itmedia.co.jp/research/articles/253759/"], q: "LEEPWEI 寝袋 封筒型 900g" },
+      { name: "封筒型 1400g", maker: "LEEPWEI", shape: "env", n: ONE, s: ["mid"], comfort: 5, limit: null, yen: 3999, kg: "1.4kg", pack: "17×35cm", text: "同じブランドの900gより、綿の多い型です。温度は5℃と10℃の表記があり、冷える夜は毛布も持っていきましょう。", src: ["紹介記事", "https://picky-s.jp/sleeping-bag/"], q: "LEEPWEI 寝袋 封筒型 1400g" },
+      { name: "プレーリー 封筒型シュラフ600", maker: "キャプテンスタッグ", shape: "env", n: ONE, s: ["summer"], comfort: 15, limit: null, basis: "使用温度の目安", yen: 4180, priceNote: "1,300円台の店もあり", kg: "600g", pack: "—", hot: "Amazonで2位の記録", text: "昔からある夏の定番です。薄いので、平地の夏だけと割り切って使います。", src: ["公式ストア", "https://store.captainstag.net/products/detail/6826"], q: "キャプテンスタッグ プレーリー 封筒型シュラフ 600" },
+      { name: "LW180", maker: "ネイチャーハイク", shape: "env", n: ONE, s: ["summer"], comfort: 22, limit: 15, yen: 3990, kg: "680g", pack: "12×29cm", text: "水筒くらいに小さくなります。暑い夜の掛け布団代わりや、荷物を減らしたい人に。", src: ["公式ストア", "https://jp.naturehike.com/products/lw180-sleepbag"], q: "Naturehike 寝袋 LW180" },
+      { name: "封筒型寝袋 MX-604", maker: "ベアーズロック", shape: "env", n: ONE, s: ["summer", "mid"], comfort: 8, limit: -6, yen: 4480, kg: "1.35kg", pack: "39×23cm", text: "5千円以下で、家の洗濯機で洗えます。「-6℃」は厚着で耐える温度で、眠れるのは8℃までです。", src: ["公式ストア", "https://shop.bears-rock.co.jp/view/item/000000000002"], q: "Bears Rock 寝袋 MX-604" },
+      { name: "パフォーマーIII/C10", maker: "コールマン", shape: "env", n: ONE, s: ["summer"], comfort: 10, limit: null, yen: 4950, kg: "1.1kg", pack: "20×40cm", hot: "価格.comで6位", text: "夏の高原まで行くなら、C15よりこちら。4人分そろえても2万円以内です。", src: ["C15・C10・C5の比較", "https://nebukuro.net/colman-performer3/"], q: "コールマン パフォーマーIII C10" },
+      { name: "パフォーマーIII/C5", maker: "コールマン", shape: "env", n: ONE, s: ["mid"], comfort: 5, limit: null, yen: 6380, kg: "1.4kg", pack: "24×41cm", hot: "価格.comの封筒型で1位", text: "春から秋まで使える、いちばん無難な1つ。同じ型どうしをつなげられます。", src: ["価格.comのランキング", "https://kakaku.com/outdoor/sleeping-bag/ranking_6583/spec=101-2/"], q: "コールマン パフォーマーIII C5" },
+      { name: "封筒型寝袋 FX-403", maker: "ベアーズロック", shape: "env", n: ONE, s: ["mid", "winter"], comfort: 0, limit: -15, yen: 8900, kg: "2.2kg", pack: "40×30cm", text: "布団のように厚い封筒型です。丸洗いでき、春秋の高原から平地の冬まで使えます。", src: ["3年使ったレビュー", "https://fukuandfuku.com/bears-rock-fx-403-review/"], q: "Bears Rock 寝袋 FX-403" },
+      { name: "マルチレイヤースリーピングバッグ", maker: "コールマン", shape: "env", n: ONE, s: ["summer", "mid", "winter"], comfort: -5, limit: -11, yen: 15950, kg: "4.9kg", pack: "52×29×38cm", text: "3枚の重ね方で、快適温度が12℃・5℃・-5℃に変わります。1年中使える代わりに、大きく重めです。", src: ["使ったレビュー", "https://camphack.nap-camp.com/11141"], q: "コールマン マルチレイヤースリーピングバッグ" },
+      { name: "封筒型寝袋 FX-503W", maker: "ベアーズロック", shape: "env", n: ONE, s: ["winter"], comfort: -10, limit: -30, yen: 16950, kg: "3.4kg", pack: "—", text: "幅90cmの広い冬用です。マミー型の窮屈さが苦手で、冬に行く人に。", src: ["公式ページの紹介", "https://shop.bears-rock.co.jp/view/item/000000000005?category_page_id=futo"], q: "Bears Rock 寝袋 FX-503W" },
+      { name: "マミー型シュラフ", maker: "ホークギア", shape: "mummy", n: ONE, s: ["mid"], comfort: 5, limit: -15, yen: 4990, kg: "約1.7kg", pack: "23×37cm", hot: "Amazonで1位と紹介", text: "「-15℃」と書かれていますが、使った人は5℃くらいまでと話しています。春と秋用に選びましょう。", src: ["BE-PALの検証", "https://www.bepal.net/archives/201391"], q: "HAWK GEAR 寝袋 マミー型" },
+      { name: "MJ300", maker: "ネイチャーハイク", shape: "mummy", n: ONE, s: ["mid"], comfort: 4, limit: -1, yen: 5990, priceNote: "セールで下がることも", kg: "1.1kg", pack: "23×35cm", text: "5千円台で1.1kgと軽めです。春と秋に1人ずつ寝たい家族に。", src: ["公式ストア", "https://naturehike.co.jp/products/cnk2300sd014"], q: "Naturehike 寝袋 マミー型 MJ300" },
+      { name: "MJ600", maker: "ネイチャーハイク", shape: "mummy", n: ONE, s: ["winter"], comfort: -5, limit: -12, yen: 5990, priceNote: "MJ300と同じページの価格。選ぶ型で変わることも", kg: "2.1kg", pack: "30×42cm", text: "冬用では、かなり安い1つです。そのぶん、しまっても大きめです。", src: ["公式ストア", "https://naturehike.co.jp/products/cnk2300sd014"], q: "Naturehike 寝袋 マミー型 MJ600" },
+      { name: "トロピカルマミー", maker: "スナグパック", shape: "mummy", n: ONE, s: ["summer", "mid"], comfort: 7, limit: null, yen: 7700, kg: "760g", pack: "14×29cm", text: "夏に使えるマミー型です。小さく軽く、家の洗濯機で洗えます。", src: ["紹介記事", "https://www.roomie.jp/2019/07/541442/"], q: "スナグパック トロピカルマミー" },
+      { name: "マリナー マミー", maker: "スナグパック", shape: "mummy", n: ONE, s: ["mid", "winter"], comfort: -2, limit: -7, yen: 9900, kg: "1.75kg", pack: "—", text: "1万円以下で、4月や11月の高原まで使えます。冬は平地で、重ね着をして。", src: ["販売店のページ", "https://toppin.jp/snug-sp11752ol"], q: "スナグパック マリナー マミー" },
+      { name: "コルネットストレッチII/L-5", maker: "コールマン", shape: "mummy", n: ONE, s: ["winter"], comfort: -5, limit: null, yen: 13300, priceNote: "価格.comの最安", kg: "1.6kg", pack: "—", text: "生地が伸びるので、マミー型でも足を動かせます。腕や足を出すこともできます。", src: ["価格.com", "https://kakaku.com/item/K0000940880/"], q: "コールマン コルネットストレッチII L-5" },
+      { name: "シームレス バロウバッグ #5", maker: "モンベル", shape: "mummy", n: ONE, s: ["summer", "mid"], comfort: 7, limit: 3, yen: 14300, kg: "786g", pack: "—", text: "11選で紹介した#3の、夏向けの型です。登山にも使うなら、この軽さが生きます。", src: ["公式ストア", "https://webshop.montbell.jp/goods/disp.php?product_id=1121427"], q: "モンベル シームレス バロウバッグ #5" },
+      { name: "マミー型寝袋 FX-402D", maker: "ベアーズロック", shape: "mummy", n: ONE, s: ["winter"], comfort: -12, limit: -32, yen: 15600, kg: "2.75kg", pack: "—", text: "1万円台で、高原の真冬にも備えられます。車で行く人向けの重さです。", src: ["公式ストア", "https://shop.bears-rock.co.jp/view/item/000000000012"], q: "Bears Rock 寝袋 FX-402D" },
+      { name: "アルファライト 700X", maker: "イスカ", shape: "mummy", n: ONE, s: ["mid", "winter"], comfort: 0, limit: -6, yen: 19800, kg: "1.3kg", pack: "—", text: "寝袋専門メーカーの化繊です。快適な温度の公式な数字は見つからず、レビューの目安0℃を載せています。", src: ["特徴の解説", "https://nebukuro.net/isuka-alphalight700/"], q: "イスカ アルファライト 700X" },
+      { name: "シームレス バロウバッグ #1", maker: "モンベル", shape: "mummy", n: ONE, s: ["winter"], comfort: -5, limit: -12, yen: 21450, kg: "1.69kg", pack: "—", text: "伸びる生地で、冬用でも寝返りが打てます。化繊なので、ぬれても扱いやすい素材です。", src: ["公式ストア", "https://webshop.montbell.jp/goods/list.php?category=223900"], q: "モンベル シームレス バロウバッグ #1" },
+      { name: "ダウンハガー650 #5", maker: "モンベル", shape: "mummy", n: ONE, s: ["summer", "mid"], comfort: 8, limit: 3, yen: 22550, kg: "575g", pack: "—", text: "羽毛で575gと、とても軽い1つ。家族の荷物を少しでも減らしたいときに。", src: ["公式ストア", "https://webshop.montbell.jp/goods/disp.php?product_id=1121383"], q: "モンベル ダウンハガー650 #5" },
+      { name: "ダウンハガー650 #1", maker: "モンベル", shape: "mummy", n: ONE, s: ["winter"], comfort: -5, limit: -12, yen: 37400, kg: "1.19kg", pack: "—", text: "化繊の#1と同じ温度で、約500g軽い羽毛の型です。長く使うつもりなら。", src: ["公式ストア", "https://webshop.montbell.jp/goods/disp.php?product_id=1121380"], q: "モンベル ダウンハガー650 #1" },
+      { name: "封筒型 ワイド 200×115cm", use: [115, 200], maker: "ネイチャーハイク", shape: "env", n: { 2: 1, 3: 2, 4: 2 }, s: ["summer", "mid"], comfort: 7, limit: -12, yen: 7990, kg: "2.4kg", pack: "—", text: "1つなら親子2人、2つつなげると4人まで。子どもが増えても買い足せます。", src: ["公式ストア", "https://naturehike.co.jp/products/cnk2300019"], q: "Naturehike 寝袋 封筒型 200x115cm 連結" },
+      { name: "2人用 枕つき", use: [145, 215], maker: "ネイチャーハイク", shape: "env", n: { 2: 1 }, s: ["summer"], comfort: 15, limit: null, yen: 9990, kg: "3.5kg", pack: "—", text: "幅145cmで、枕が2つ付いてきます。温度の表記は15℃なので、夏に使いましょう。", src: ["Amazonの商品ページ", "https://www.amazon.co.jp/dp/B0D2ZRZSN8"], q: "Naturehike 寝袋 2人用 枕付き" },
+      { name: "ハドソンダブル", use: [150, 235], maker: "コールマン", shape: "env", n: { 2: 1 }, s: ["summer", "mid"], comfort: 7, limit: -13, yen: 10480, priceNote: "コストコの価格。通販は1万5千円前後も", kg: "4.1kg", pack: "55×33×34cm", text: "幅150cmの大きな2人用です。7℃では寒かったという声があり、10℃以上の夜が目安です。", src: ["2人で使ったレビュー", "https://bokuwatashi-100.com/coleman_hudson_double_review/"], q: "コールマン ハドソンダブル 寝袋" },
+      { name: "ミニバンぴったり寝袋・-2 BD", use: [142, 190], maker: "ロゴス", shape: "env", n: { 2: 1 }, s: ["mid"], comfort: -2, limit: null, basis: "適正温度", yen: 15950, kg: "3.6kg", pack: "49×24×36cm", text: "車中泊にちょうどいい幅142cm。1人用2つに分けられ、しまうとクッションになります。温度は防寒着を着て寝る前提です。", src: ["公式ページ", "https://www.logos.ne.jp/products/info/10719"], q: "ロゴス ミニバンぴったり寝袋 -2 BD" },
+      { name: "ラバイマ バッグ ダブル 1000", use: [230, 200], maker: "ナンガ", shape: "env", n: { 2: 1 }, s: ["mid"], comfort: 5, limit: null, yen: 99000, kg: "4.8kg", pack: "—", text: "羽毛を1kg入れた、幅230cmのぜいたくな2人用です。家の布団のように使いたい人に。", src: ["公式ストア", "https://store.nanga.jp/products/rabaima-bag-1000"], q: "ナンガ ラバイマバッグ ダブル" },
+      { name: "ファミリー2 IN 1/C10", use: [168, 190], maker: "コールマン", shape: "env", n: { 2: 1, 3: 1 }, s: ["summer"], comfort: 10, limit: 5, yen: 6999, priceNote: "1万2千円台の店もあり", kg: "3kg", pack: "30×42cm", text: "幅168cmで、大人2人と小さい子1人まで。夏の家族用では手が届きやすい値段です。", src: ["価格.com", "https://kakaku.com/item/K0000861378/"], q: "コールマン ファミリー2 IN 1 C10" },
+      { name: "DD SLEEPINGBAG ファミリー用", use: [230, 200], maker: "WAQ", shape: "env", n: { 2: 1, 3: 1, 4: 1 }, s: ["mid", "winter"], comfort: 0, limit: -5, yen: 12980, kg: "5.2kg", pack: "77×38cm", text: "幅230cmで、家族4人まで1つに入ります。両側から開くので、夜中のトイレも楽です。売り切れの店もあります。", src: ["公式ストア", "https://waq-online.com/products/waq-dsbf1"], q: "WAQ DD SLEEPINGBAG ファミリー" }
+    ];
+    /* 11選の大人用も、同じ一覧に入れる */
+    const PICKED = [["ss-single", ONE, ["summer"]], ["performer-c15", ONE, ["summer"]], ["wagaya", { 3: 1, 4: 1 }, ["summer", "mid"]], ["family-2in1", { 2: 1, 3: 1 }, ["mid"]], ["burrow-3", ONE, ["mid"]], ["logos-m2", ONE, ["mid"]], ["tasman-l15", ONE, ["winter"]], ["wagaya-rich", { 3: 1, 4: 1 }, ["winter"]], ["aurora-600dx", ONE, ["winter"]]];
+    const BANDS = [[5000, "5,000円まで"], [10000, "5,000円〜1万円"], [20000, "1万円〜2万円"], [Infinity, "2万円より上"]];
+
     /* 日最低気温の平年値（1991〜2020年、気象庁）1月〜12月 */
     const PLACES = [
       { name: "平地", sub: "東京の気温", t: [1.2, 2.1, 5.0, 9.8, 14.6, 18.5, 22.4, 23.5, 20.3, 14.8, 8.8, 3.8] },
@@ -1146,6 +1229,59 @@
       rows.forEach((r) => io.observe(r));
     }
 
+    /* もっとさがす：人数・形・季節で絞り、1つの値段で区切って並べる */
+    function initMore() {
+      const all = [...MORE, ...PICKED.map(([id, n, s]) => { const b = bagOf(id); return { ...b, id, n, s, pack: b.packText, text: b.tagline + "。", q: b.search }; })];
+      const F = {
+        num: { box: $("#moreNum"), v: 1, list: [1, 2, 3, 4].map((n) => [n, `${n}人`]) },
+        shape: { box: $("#moreShape"), v: "all", list: [["all", "どちらでも"], ["env", "封筒型", "筒型・広がる"], ["mummy", "マミー型", "体に沿って暖かい"]] },
+        season: { box: $("#moreSeason"), v: "mid", list: [["summer", "夏", "6〜9月"], ["mid", "春・秋", "3シーズン用"], ["winter", "冬", "12〜3月"]] }
+      };
+      const yen = (n) => `${n.toLocaleString("ja-JP")}円`;
+      const item = (b, count) => {
+        const rel = AMAZON_TAG ? "nofollow sponsored noopener" : "noopener noreferrer";
+        const tags = [b.hot ? `<span class="hot">売れ筋：${b.hot}</span>` : "", b.id ? "<span>11選で紹介</span>" : "", F.season.v === "winter" && b.comfort > -5 ? "<span>平地の冬まで。重ね着で</span>" : ""].join("");
+        return `<article class="more-item">${thumbSvg(b)}
+          <div><p class="maker">${b.maker}・${b.shape === "env" ? "封筒型" : "マミー型"}</p><h4>${b.name}</h4>${tags ? `<p class="more-tags">${tags}</p>` : ""}</div>
+          <div class="more-body">
+            <dl class="more-nums">
+              <div><dt>${b.basis || "快適温度"}</dt><dd>${deg(b.comfort)}${b.limit != null ? `<small>下限 ${deg(b.limit)}</small>` : ""}</dd></div>
+              <div><dt>${count > 1 ? `${count}つの値段` : "価格の目安"}</dt><dd>${yen(b.yen * count)}<small>${count > 1 ? `1つ${yen(b.yen)}${b.priceNote ? `。${b.priceNote}` : ""}` : b.priceNote || ""}</small></dd></div>
+              <div><dt>重さ</dt><dd>${b.kg}${count > 1 ? "<small>1つの重さ</small>" : ""}${b.pack !== "—" ? `<small>しまうと ${b.pack}</small>` : ""}</dd></div>
+            </dl>
+            <p>${b.text}</p>
+            ${b.src ? `<p class="src">参考：<a href="${b.src[1]}" target="_blank" rel="noopener noreferrer">${b.src[0]}</a></p>` : ""}
+          </div>
+          <div class="more-buy"><a class="btn" href="${amazonHref(amazon(b.q))}" target="_blank" rel="${rel}">Amazonで見る</a>${b.id ? `<a class="btn" href="#bag-${b.id}">くわしい説明へ</a>` : `<a class="btn" href="${rakuten(b.q)}" target="_blank" rel="noopener noreferrer">楽天市場で見る</a>`}</div>
+        </article>`;
+      };
+      const bands = (rows) => BANDS.map(([max, label], i) => {
+        const min = i ? BANDS[i - 1][0] : 0;
+        const r = rows.filter(([b]) => b.yen > min && b.yen <= max).sort(([a], [b]) => !!b.hot - !!a.hot || a.yen - b.yen);
+        return r.length ? `<h3 class="band-head">1つ ${label}<small>${r.length}点</small></h3>${r.map(([b, c]) => item(b, c)).join("")}` : "";
+      }).join("");
+      const draw = () => {
+        const num = F.num.v, shape = F.shape.v, season = F.season.v;
+        const hit = all.filter((b) => b.s.includes(season) && (shape === "all" || b.shape === shape));
+        const share = hit.filter((b) => b.n[num]).map((b) => [b, b.n[num]]);
+        const each = num > 1 ? hit.filter((b) => b.n[1]).map((b) => [b, num]) : [];
+        const label = (k) => F[k].list.find((x) => x[0] === F[k].v)[1];
+        const cond = `${num}人・${shape === "all" ? "形はどちらでも" : label("shape")}・${label("season")}`;
+        const only = num > 1 && !share.length;
+        $("#moreCount").innerHTML = only ? `${cond}：1人用を${num}つそろえる<b>${each.length}</b>点` : `${cond}：${num > 1 ? "いっしょに入れる" : ""}<b>${share.length}</b>点`;
+        $("#moreList").innerHTML = (only ? `<p class="more-say">${shape === "mummy" ? "マミー型は体に沿う形なので、ここで紹介しているのは1人用だけです。" : "この条件で、いっしょに入れる寝袋は見つかりませんでした。"}1人用を${num}つそろえた値段で並べます。</p>${bands(each)}` : bands(share))
+          + (!only && each.length ? `<details class="topic more-each"><summary><span class="no">＋</span><span><span class="t">1人用を${num}つそろえるなら（${each.length}点）</span></span></summary><div class="topic-body">${bands(each)}</div></details>` : "");
+      };
+      Object.values(F).forEach((f) => {
+        f.box.innerHTML = f.list.map(([, t, sub]) => `<button type="button">${t}${sub ? `<small>${sub}</small>` : ""}</button>`).join("");
+        const paint = () => setActive($$("button", f.box), f.box.children[f.list.findIndex((x) => x[0] === f.v)]);
+        f.box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; f.v = f.list[[...f.box.children].indexOf(b)][0]; paint(); draw(); });
+        paint();
+      });
+      $("#amazonRank").href = amazonHref($("#amazonRank").href);
+      draw();
+    }
+
     function initCompare() {
       $("#cmpBody").innerHTML = SEASONS.flatMap((s) => BAGS.filter((b) => b.season === s.id)).map((b) => `<tr>
         <th scope="row"><div class="bag-cell">${thumbSvg(b)}<a href="#bag-${b.id}"><span><span class="nm">${b.name}</span><small>${b.maker}</small></span></a></div></th>
@@ -1176,7 +1312,7 @@
     }
 
     function initToc() {
-      const items = [["sec-first", "まずこれだけ"], ["sec-find", "1. 月と場所からさがす"], ["sec-recommend", "2. 季節別おすすめ11選"], ...SEASONS.map((s) => [`season-${s.id}`, s.tab, 1]), ["sec-compare", "3. 比較表とそろえ方"], ["sec-guides", "4. 寝袋の基礎知識"], ["sec-faq", "5. よくある質問"]];
+      const items = [["sec-first", "まずこれだけ"], ["sec-find", "1. 月と場所からさがす"], ["sec-recommend", "2. 季節別おすすめ11選"], ...SEASONS.map((s) => [`season-${s.id}`, s.tab, 1]), ["sec-more", "3. 人数と形でもっとさがす"], ["sec-compare", "4. 比較表とそろえ方"], ["sec-guides", "5. 寝袋の基礎知識"], ["sec-faq", "6. よくある質問"]];
       $$("[data-toc]").forEach((n) => { n.innerHTML = items.map(([id, l, sub]) => `<a href="#${id}"${sub ? ' class="sub"' : ""}>${l}</a>`).join(""); });
       const mark = () => {
         let cur = "";
@@ -1200,7 +1336,7 @@
       $$("mark").forEach((m) => { m.classList.add("wait"); io.observe(m); });
     }
 
-    initSeasons(); initFinder(); initGrow(); initCompare(); initGuides(); initToc(); initMarks();
+    initSeasons(); initFinder(); initGrow(); initMore(); initCompare(); initGuides(); initToc(); initMarks();
     /* 読み込めない写真は、壊れた画像の印を出さずに隠す */
     document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") (e.target.closest(".aff") || e.target).hidden = true; }, true);
   </script>
