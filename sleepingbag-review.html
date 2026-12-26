@@ -410,6 +410,8 @@
     .axis span { position: absolute; top: 4px; transform: translateX(-50%); white-space: nowrap; }
 
     /* 季節のタブ：スクロールしても上に残る */
+    .season-title { margin-top: 40px; font-size: 1.375rem; font-weight: 800; line-height: 1.5; }
+    .season-help { margin-bottom: 10px; font-size: .9375rem; color: var(--text-sub); }
     .season-tabs { position: sticky; top: 96px; z-index: 30; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 -16px; padding: 0 16px; background: #fff; border-bottom: 2px solid var(--text-main); }
     .season-tabs button { position: relative; min-height: 56px; padding: 6px 2px; border: 0; background: none; font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--text-sub); transition: color .2s; }
     .season-tabs button small { display: block; font-family: var(--en); font-size: .75rem; font-weight: 600; }
@@ -551,9 +553,11 @@
         <section class="sec step" id="sec-recommend">
           <img class="step-img" src="image/tent-guide/forest-tents.jpg" alt="" loading="lazy" />
           <div class="step-head"><span class="rank" aria-hidden="true">2</span><h2>季節別おすすめの寝袋11選</h2></div>
-          <p class="lead">行く季節のタブを押してください。レビュー記事、ショップの口コミ、使った家族のブログを見比べて選びました。</p>
+          <p class="lead">レビュー記事、ショップの口コミ、使った家族のブログを見比べて選びました。</p>
           <p class="note" style="margin-bottom:20px;">並び順は「家族の1つ目として失敗しにくいか」で、編集部がつけたものです。<mark>11点を実際に使って比べたものではありません</mark>。</p>
-          <div class="season-tabs" id="seasonTabs" role="tablist" aria-label="季節を選ぶ"></div>
+          <h3 class="season-title" id="seasonTitle">季節で寝袋を選ぶ</h3>
+          <p class="season-help">行く季節を押すと、下のおすすめが切り替わります。</p>
+          <div class="season-tabs" id="seasonTabs" role="tablist" aria-labelledby="seasonTitle"></div>
           <div id="panels"></div>
         </section>
 
