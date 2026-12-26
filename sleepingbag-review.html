@@ -397,6 +397,7 @@
     .scale { border-top: 2px solid var(--text-main); }
     .scale-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border-line); }
     .scale-row a { font-size: .9375rem; font-weight: 700; line-height: 1.5; min-height: 32px; display: flex; align-items: center; text-decoration-color: var(--border-line); text-underline-offset: 4px; }
+    .scale-row small { display: block; margin-bottom: 6px; font-size: .75rem; line-height: 1.5; color: var(--text-sub); }
     .scale-row a:hover { color: var(--brand-red); }
     .fit { font-size: .8125rem; font-weight: 700; white-space: nowrap; }
     .fit.ok { color: var(--accent-green); } .fit.mid { color: #a34f04; } .fit.ng { color: var(--text-sub); font-weight: 500; }
@@ -560,7 +561,7 @@
           </div>
           <p class="legend"><span><i></i>快適に眠れる目安</span><span><i class="lim"></i>なんとか耐えられる範囲</span><span><i class="now"></i>夜明け前の気温</span></p>
           <div class="scale" id="scale"></div>
-          <p class="note" style="margin-top:12px;">気温は<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662" target="_blank" rel="noopener">東京</a>と<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=49&block_no=47640" target="_blank" rel="noopener">河口湖</a>の日最低気温の平年値（1991〜2020年）です。平均なので、<mark>もっと冷える夜もあります</mark>。出発前に、キャンプ場の天気予報で最低気温を確かめてください。標高が100m上がると、気温は約0.6℃下がります。<br />寝袋の温度はメーカーごとに測り方が違うため、横の比較は目安です。ロゴスの「適正温度」は防寒着を着て寝る前提なので、「余裕あり」にはしていません。</p>
+          <p class="note" style="margin-top:12px;">気温は<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662" target="_blank" rel="noopener">東京</a>と<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=49&block_no=47640" target="_blank" rel="noopener">河口湖</a>の日最低気温の平年値（1991〜2020年）です。平均なので、<mark>もっと冷える夜もあります</mark>。出発前に、キャンプ場の天気予報で最低気温を確かめてください。標高が100m上がると、気温は約0.6℃下がります。<br />寝袋の温度はメーカーごとに測り方が違うため、横の比較は目安です。ロゴスの「適正温度」は防寒着を着て寝る前提の数字です。薄着で寝るなら、判定より寒く感じます。</p>
         </section>
 
         <section class="sec step" id="sec-recommend">
@@ -1097,7 +1098,7 @@
     function initFinder() {
       const HI = 25, LO = -20, pos = (t) => Math.min(100, Math.max(0, (HI - t) / (HI - LO) * 100));
       const list = [...BAGS].sort((a, b) => b.comfort - a.comfort);
-      $("#scale").innerHTML = list.map((b) => `<div class="scale-row" data-id="${b.id}"><a href="#bag-${b.id}">${b.name}</a><span class="fit"></span>
+      $("#scale").innerHTML = list.map((b) => `<div class="scale-row" data-id="${b.id}"><div><a href="#bag-${b.id}">${b.name}</a>${b.basis === "適正温度" ? "<small>防寒着を着て寝る前提の温度</small>" : ""}</div><span class="fit"></span>
         <div class="track" aria-hidden="true"><i class="c" style="width:${pos(b.comfort)}%"></i>${b.limit !== null ? `<i class="l" style="left:${pos(b.comfort)}%;width:${pos(b.limit) - pos(b.comfort)}%"></i>` : ""}<i class="n"></i></div></div>`).join("")
         + `<div class="scale-row" aria-hidden="true"><div class="track axis">${[20, 10, 0, -10].map((t) => `<span style="left:${pos(t)}%">${deg(t)}</span>`).join("")}</div></div>`;
       const pl = $("#places"), mo = $("#months");
@@ -1116,7 +1117,7 @@
         $("#night").innerHTML = `<p class="night-temp">${PLACES[place].name}の${month + 1}月、夜明け前は平均<b>${deg(t)}</b></p>
           <dl><div><dt>安心な寝袋</dt><dd>快適温度 ${want >= 15 ? "15℃" : deg(want)}${want >= 15 ? "くらいで十分" : "以下"}</dd></div><div><dt>合わせるマット</dt><dd>${mat}</dd></div></dl><p class="night-tip">${tip}</p>`;
         $$(".scale-row[data-id]").forEach((r) => {
-          const b = bagOf(r.dataset.id), ok = b.comfort <= t - 5 && (b.basis !== "適正温度" || t >= 20), mid = b.comfort <= t;
+          const b = bagOf(r.dataset.id), ok = b.comfort <= t - 5, mid = b.comfort <= t;
           const [c, l] = t >= 15 && b.comfort < 0 ? ["mid", "暑い"] : t >= 20 && b.comfort <= 5 ? ["ok", "開いて使う"] : ok ? ["ok", "余裕あり"] : mid ? ["mid", "重ね着で"] : ["ng", "寒い"];
           const f = $(".fit", r); const changed = f.textContent && f.textContent !== l;
           f.className = `fit ${c}`; f.textContent = l;
