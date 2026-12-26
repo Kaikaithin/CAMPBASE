@@ -429,8 +429,13 @@
     .more-count { padding: 14px 0; border-top: 2px solid var(--text-main); font-size: 1.0625rem; font-weight: 800; line-height: 1.6; }
     .more-count b { font-family: var(--en); font-size: 1.75rem; color: var(--brand-red); margin: 0 2px; }
     .more-say { margin-bottom: 16px; padding: 14px 16px; border-radius: 8px; background: var(--voice); font-size: .9375rem; line-height: 1.75; }
-    .band-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 8px 14px; border-radius: 8px; background: var(--accent-green-soft); font-size: 1rem; font-weight: 800; color: var(--accent-green); }
-    .band-head small { font-size: .8125rem; font-weight: 700; }
+    .band-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--text-main); }
+    .band-tabs button { min-height: 56px; padding: 6px 2px; border: 0; border-bottom: 5px solid transparent; background: none; white-space: nowrap; font-size: .875rem; font-weight: 800; line-height: 1.4; color: var(--text-sub); transition: color .2s; }
+    .band-tabs small { display: block; font-size: .75rem; font-weight: 700; }
+    .band-tabs button:hover:enabled { color: var(--brand-red); }
+    .band-tabs button.is-active { color: var(--brand-red); border-bottom-color: var(--brand-red); }
+    .band-tabs button:disabled { opacity: .45; cursor: default; }
+    .band-label { margin-bottom: 4px; font-size: .8125rem; font-weight: 700; }
     .more-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid var(--border-line); }
     .more-item > svg { width: 40px; height: 56px; }
     .more-item h4 { font-size: 1.0625rem; font-weight: 800; line-height: 1.5; }
@@ -609,7 +614,7 @@
         <section class="sec step" id="sec-more">
           <img class="step-img" src="image/tent-guide/hero-night.jpg" alt="" loading="lazy" />
           <div class="step-head"><span class="rank" aria-hidden="true">3</span><h2>まだまだある。わが家に合う寝袋さがし</h2></div>
-          <p class="lead">11選のほかにも、通販でよく見かける寝袋を集めました。人数・形・季節を押すと、合うものが価格帯ごとに並びます。</p>
+          <p class="lead">11選のほかにも、通販でよく見かける寝袋を集めました。人数・形・季節を押すと、合うものが値段別のタブに分かれて出ます。</p>
           <div class="more-pick">
             <div><span class="finder-label" id="lbNum">何人で使う？</span><div class="pick c4" id="moreNum" role="group" aria-labelledby="lbNum"></div></div>
             <div><span class="finder-label" id="lbShape">形</span><div class="pick c3" id="moreShape" role="group" aria-labelledby="lbShape"></div></div>
@@ -1046,7 +1051,7 @@
     ];
     /* 11選の大人用も、同じ一覧に入れる */
     const PICKED = [["ss-single", ONE, ["summer"]], ["performer-c15", ONE, ["summer"]], ["wagaya", { 3: 1, 4: 1 }, ["summer", "mid"]], ["family-2in1", { 2: 1, 3: 1 }, ["mid"]], ["burrow-3", ONE, ["mid"]], ["logos-m2", ONE, ["mid"]], ["tasman-l15", ONE, ["winter"]], ["wagaya-rich", { 3: 1, 4: 1 }, ["winter"]], ["aurora-600dx", ONE, ["winter"]]];
-    const BANDS = [[5000, "5,000円まで"], [10000, "5,000円〜1万円"], [20000, "1万円〜2万円"], [Infinity, "2万円より上"]];
+    const BANDS = [[5000, "〜5千円"], [10000, "5千〜1万円"], [20000, "1〜2万円"], [Infinity, "2万円〜"]];
 
     /* 日最低気温の平年値（1991〜2020年、気象庁）1月〜12月 */
     const PLACES = [
@@ -1255,11 +1260,33 @@
           <div class="more-buy"><a class="btn" href="${amazonHref(amazon(b.q))}" target="_blank" rel="${rel}">Amazonで見る</a>${b.id ? `<a class="btn" href="#bag-${b.id}">くわしい説明へ</a>` : `<a class="btn" href="${rakuten(b.q)}" target="_blank" rel="noopener noreferrer">楽天市場で見る</a>`}</div>
         </article>`;
       };
-      const bands = (rows) => BANDS.map(([max, label], i) => {
-        const min = i ? BANDS[i - 1][0] : 0;
-        const r = rows.filter(([b]) => b.yen > min && b.yen <= max).sort(([a], [b]) => !!b.hot - !!a.hot || a.yen - b.yen);
-        return r.length ? `<h3 class="band-head">1つ ${label}<small>${r.length}点</small></h3>${r.map(([b, c]) => item(b, c)).join("")}` : "";
-      }).join("");
+      /* 値段のタブ。選んだ値段は、条件を変えても覚えておく。その値段に1点もなければ、いちばん安いタブを開く */
+      const picked = { share: 0, each: 0 }, lists = {};
+      const inBand = (rows, i) => rows.filter(([b]) => b.yen > (i ? BANDS[i - 1][0] : 0) && b.yen <= BANDS[i][0]);
+      const bands = (rows, key) => {
+        lists[key] = rows;
+        const count = BANDS.map((_, i) => inBand(rows, i).length);
+        const now = count[picked[key]] ? picked[key] : count.findIndex((c) => c);
+        const tabs = BANDS.map(([, label], i) => `<button type="button" role="tab" id="band-${key}-${i}" aria-controls="bandPanel-${key}" aria-selected="${i === now}" tabindex="${i === now ? 0 : -1}"${i === now ? ' class="is-active"' : ""}${count[i] ? "" : " disabled"}>${label}<small>${count[i]}点</small></button>`).join("");
+        const items = inBand(rows, now).sort(([a], [b]) => !!b.hot - !!a.hot || a.yen - b.yen).map(([b, c]) => item(b, c)).join("");
+        return `<div data-bands="${key}"><p class="band-label" id="lbBand-${key}">1つの値段</p>
+          <div class="band-tabs" role="tablist" aria-labelledby="lbBand-${key}">${tabs}</div>
+          <div role="tabpanel" id="bandPanel-${key}" aria-labelledby="band-${key}-${now}">${items}</div></div>`;
+      };
+      const openBand = (tab) => {
+        const [, key, i] = tab.id.split("-");
+        picked[key] = +i;
+        tab.closest("[data-bands]").outerHTML = bands(lists[key], key);
+        $(`#band-${key}-${i}`).focus({ preventScroll: true });
+      };
+      $("#moreList").addEventListener("click", (e) => { const t = e.target.closest('[role="tab"]'); if (t) openBand(t); });
+      $("#moreList").addEventListener("keydown", (e) => {
+        const t = e.target.closest('[role="tab"]'), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!t || !d) return;
+        e.preventDefault();
+        const tabs = $$("button:enabled", t.parentElement);
+        openBand(tabs[(tabs.indexOf(t) + d + tabs.length) % tabs.length]);
+      });
       const draw = () => {
         const num = F.num.v, shape = F.shape.v, season = F.season.v;
         const hit = all.filter((b) => b.s.includes(season) && (shape === "all" || b.shape === shape));
@@ -1269,8 +1296,8 @@
         const cond = `${num}人・${shape === "all" ? "形はどちらでも" : label("shape")}・${label("season")}`;
         const only = num > 1 && !share.length;
         $("#moreCount").innerHTML = only ? `${cond}：1人用を${num}つそろえる<b>${each.length}</b>点` : `${cond}：${num > 1 ? "いっしょに入れる" : ""}<b>${share.length}</b>点`;
-        $("#moreList").innerHTML = (only ? `<p class="more-say">${shape === "mummy" ? "マミー型は体に沿う形なので、ここで紹介しているのは1人用だけです。" : "この条件で、いっしょに入れる寝袋は見つかりませんでした。"}1人用を${num}つそろえた値段で並べます。</p>${bands(each)}` : bands(share))
-          + (!only && each.length ? `<details class="topic more-each"><summary><span class="no">＋</span><span><span class="t">1人用を${num}つそろえるなら（${each.length}点）</span></span></summary><div class="topic-body">${bands(each)}</div></details>` : "");
+        $("#moreList").innerHTML = (only ? `<p class="more-say">${shape === "mummy" ? "マミー型は体に沿う形なので、ここで紹介しているのは1人用だけです。" : "この条件で、いっしょに入れる寝袋は見つかりませんでした。"}1人用を${num}つそろえた値段で並べます。</p>${bands(each, "each")}` : bands(share, "share"))
+          + (!only && each.length ? `<details class="topic more-each"><summary><span class="no">＋</span><span><span class="t">1人用を${num}つそろえるなら（${each.length}点）</span></span></summary><div class="topic-body">${bands(each, "each")}</div></details>` : "");
       };
       Object.values(F).forEach((f) => {
         f.box.innerHTML = f.list.map(([, t, sub]) => `<button type="button">${t}${sub ? `<small>${sub}</small>` : ""}</button>`).join("");
