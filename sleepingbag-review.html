@@ -436,35 +436,38 @@
     .band-tabs button.is-active { color: var(--brand-red); border-bottom-color: var(--brand-red); }
     .band-tabs button:disabled { opacity: .45; cursor: default; }
     .band-label { margin-bottom: 4px; font-size: .8125rem; font-weight: 700; }
-    /* 1点ずつのカード：左に写真（なければ絵）、右に説明 */
-    .more-list { display: grid; gap: 12px; margin-top: 16px; }
-    .more-item { display: grid; grid-template-columns: 38% minmax(0, 1fr); border: 1px solid var(--border-line); border-radius: 8px; overflow: hidden; background: #fff; }
-    .more-pic { display: grid; place-items: center; align-content: center; padding: 12px 8px; background: var(--bg-soft); }
-    .more-pic svg { width: 100%; max-width: 190px; height: auto; }
-    .more-pic img { width: 100%; height: auto; mix-blend-mode: multiply; }
-    .more-body { padding: 14px 14px 16px; }
-    .more-body h4 { font-size: 1rem; font-weight: 700; line-height: 1.5; }
-    .more-body .maker { font-size: .8125rem; color: var(--text-sub); line-height: 1.5; }
-    .more-price { margin-top: 4px; font-family: var(--en); font-size: 1.75rem; font-weight: 700; line-height: 1.3; color: #b12704; }
-    .more-price i { margin-right: 1px; font-size: .875rem; font-style: normal; vertical-align: .55em; }
-    .more-body .more-sub { font-size: .8125rem; line-height: 1.6; color: var(--text-sub); }
-    .more-nums { margin: 6px 0; font-size: .875rem; line-height: 1.6; }
-    .more-nums div { display: flex; flex-wrap: wrap; gap: 0 8px; }
-    .more-nums dt { color: var(--text-sub); }
-    .more-nums dd { margin: 0; font-weight: 700; }
-    .more-nums small { font-size: .8125rem; font-weight: 400; color: var(--text-sub); }
+    /* 1点ずつのタイル：上に写真（なければ絵）、下に温度・値段・名前 */
+    .more-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; margin-top: 16px; }
+    .more-item { display: flex; flex-direction: column; align-items: flex-start; }
+    .more-pic { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; margin-bottom: 8px; border-radius: 6px; background: var(--bg-soft); overflow: hidden; }
+    .more-pic svg.bag-art { width: 86%; height: auto; transform: scaleX(-1); }
+    .more-pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .more-go { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #ffd814; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); transition: background .2s; }
+    .more-go:hover { background: #f7ca00; }
+    .more-go svg { width: 20px; height: 20px; fill: none; stroke: #0f1111; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .more-temp { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: .8125rem; line-height: 1.5; }
+    .more-temp b { padding: 3px 8px; border-radius: 4px; color: #fff; font-size: .875rem; white-space: nowrap; }
+    .more-temp .hot { background: #2f6f94; }
+    .more-temp .mid { background: var(--accent-green); }
+    .more-temp .cold { background: #20304a; }
+    .more-temp span { color: var(--text-sub); }
+    .more-price { margin-top: 2px; font-family: var(--en); font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
+    .more-price i { margin-right: 1px; font-size: .75rem; font-style: normal; vertical-align: .55em; }
+    .more-sub { font-size: .8125rem; line-height: 1.5; color: var(--text-sub); }
+    .more-item h4 { font-size: .9375rem; font-weight: 700; line-height: 1.5; }
     .more-tag { font-size: .8125rem; font-weight: 700; line-height: 1.6; color: var(--accent-green); }
-    .more-text { font-size: .875rem; line-height: 1.7; }
-    .more-cart { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: #ffd814; color: #0f1111; font-size: .9375rem; font-weight: 700; text-decoration: none; transition: background .2s; }
-    .more-cart:hover { background: #f7ca00; }
-    .more-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
-    .more-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .8125rem; text-underline-offset: 3px; }
+    .more-text { margin-top: 4px; font-size: .8125rem; line-height: 1.65; }
+    .more-links { display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; padding-top: 4px; }
+    .more-links a { display: inline-flex; align-items: center; min-height: 36px; font-size: .8125rem; line-height: 1.4; color: #1f6391; text-decoration: none; }
+    .more-links a:hover { text-decoration: underline; }
+    .more-links a:first-child { font-size: .875rem; font-weight: 700; }
     .more-each { margin-top: 28px; }
     @media (min-width: 768px) {
       .more-pick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; }
       .more-pick > :last-child { grid-column: 1 / -1; }
-      .more-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .more-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 20px; }
     }
+    @media (min-width: 1024px) { .more-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     /* 季節のタブ：スクロールしても上に残る */
     .season-title { margin-top: 40px; font-size: 1.375rem; font-weight: 800; line-height: 1.5; }
@@ -629,7 +632,7 @@
           </div>
           <p class="more-count" id="moreCount" aria-live="polite"></p>
           <div id="moreList"></div>
-          <p class="note" style="margin-top:20px;">数字は、ショップの商品ページと紹介記事を2026年12月に検索して集めたものです。<mark>価格と温度は、買う前に商品ページで確かめてください</mark>。過去のAmazonか価格.comのランキングで上位だったものを、先に並べています。左の絵は形の目安で、実物の写真ではありません。今の順位は<a id="amazonRank" href="https://www.amazon.co.jp/gp/bestsellers/sports/14916951" target="_blank" rel="nofollow sponsored noopener">Amazonの寝袋の売れ筋ランキング</a>で見られます。</p>
+          <p class="note" style="margin-top:20px;">数字は、ショップの商品ページと紹介記事を2026年12月に検索して集めたものです。<mark>価格と温度は、買う前に商品ページで確かめてください</mark>。過去のAmazonか価格.comのランキングで上位だったものを、先に並べています。絵は形の目安で、実物の写真ではありません。今の順位は<a id="amazonRank" href="https://www.amazon.co.jp/gp/bestsellers/sports/14916951" target="_blank" rel="nofollow sponsored noopener">Amazonの寝袋の売れ筋ランキング</a>で見られます。</p>
         </section>
 
         <section class="sec step" id="sec-compare">
@@ -1259,7 +1262,7 @@
           : `<path d="M${x} 58C${x} 30 ${x + 12} 14 80 14S${x + w} 30 ${x + w} 58C${x + w} 96 ${x + w - 9} 130 ${x + w - 11} 160Q80 184 ${x + 11} 160C${x + 9} 130 ${x} 96 ${x} 58Z"/>`;
         const mouth = b.shape === "env" ? `<path d="M${x + 5} 21h${w - 10}v22q-${(w - 10) / 2} 9-${w - 10} 0z" fill="${dark}"/>` : `<ellipse cx="80" cy="38" rx="19" ry="15" fill="${dark}"/>`;
         const clip = `art${artId++}`;
-        return `<svg viewBox="0 0 180 200" aria-hidden="true"><clipPath id="${clip}">${body}</clipPath>
+        return `<svg class="bag-art" viewBox="0 0 180 200" aria-hidden="true"><clipPath id="${clip}">${body}</clipPath>
           <ellipse cx="82" cy="188" rx="66" ry="6" fill="#1f1f1e" opacity=".1"/>
           <g transform="rotate(14 80 100)"><g fill="${main}">${body}</g><g clip-path="url(#${clip})"><g fill="none" stroke="${line}" stroke-width="2">${quilt}</g>${mouth}<path d="M${x + w - 12} 0h14v200h-14z" fill="${dark}" opacity=".28"/></g></g>
           <g><rect x="134" y="140" width="34" height="48" rx="8" fill="${main}"/><path d="M158 140h2q8 0 8 8v32q0 8-8 8h-2z" fill="${dark}" opacity=".35"/><path d="M134 152h34M134 176h34" stroke="${line}" stroke-width="2"/><path d="M144 140q7-9 14 0" fill="none" stroke="${dark}" stroke-width="3"/></g></svg>`;
@@ -1267,22 +1270,19 @@
       let artId = 0;
       const item = (b, count) => {
         const rel = AMAZON_TAG ? "nofollow sponsored noopener" : "noopener noreferrer";
+        const go = `href="${amazonHref(amazon(b.q))}" target="_blank" rel="${rel}"`;
         const sub = [count > 1 ? `${count}つ分。1つ${yen(b.yen)}` : "", b.priceNote || ""].filter(Boolean).join("。");
         const pic = b.affiliate || (b.photo ? `<img src="${b.photo}" alt="${b.maker} ${b.name}" loading="lazy" />` : art(b));
-        return `<article class="more-item"><div class="more-pic">${pic}</div>
-          <div class="more-body">
-            <p class="maker">${b.maker}・${b.shape === "env" ? "封筒型" : "マミー型"}</p><h4>${b.name}</h4>
-            <p class="more-price"><i>¥</i>${(b.yen * count).toLocaleString("ja-JP")}</p>${sub ? `<p class="more-sub">${sub}</p>` : ""}
-            <dl class="more-nums">
-              <div><dt>${b.basis || "快適温度"}</dt><dd>${deg(b.comfort)}${b.limit != null ? ` <small>下限${deg(b.limit)}</small>` : ""}</dd></div>
-              <div><dt>重さ</dt><dd>${b.kg}${count > 1 ? " <small>1つ分</small>" : ""}</dd></div>
-              ${b.pack !== "—" ? `<div><dt>収納</dt><dd>${b.pack}</dd></div>` : ""}
-            </dl>
-            ${F.season.v === "winter" && b.comfort > -5 ? '<p class="more-tag">平地の冬まで。重ね着で</p>' : ""}
-            <p class="more-text">${b.text}</p>
-            <a class="more-cart" href="${amazonHref(amazon(b.q))}" target="_blank" rel="${rel}">Amazonで見る</a>
-            <p class="more-links"><a href="${rakuten(b.q)}" target="_blank" rel="noopener noreferrer">楽天市場で見る</a>${b.id ? `<a href="#bag-${b.id}">くわしい説明</a>` : `<a href="${b.src[1]}" target="_blank" rel="noopener noreferrer">参考：${b.src[0]}</a>`}</p>
-          </div>
+        const warm = b.comfort >= 10 ? "hot" : b.comfort > -5 ? "mid" : "cold";
+        return `<article class="more-item">
+          <div class="more-pic">${pic}<a class="more-go" ${go} aria-label="${b.maker} ${b.name}をAmazonで見る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          <p class="more-temp"><b class="${warm}">${b.basis === "適正温度" ? "適正" : b.basis ? "目安" : "快適"} ${deg(b.comfort)}</b>${b.limit != null ? `<span>下限${deg(b.limit)}</span>` : ""}</p>
+          <p class="more-price"><i>¥</i>${(b.yen * count).toLocaleString("ja-JP")}</p>${sub ? `<p class="more-sub">${sub}</p>` : ""}
+          <h4>${b.maker} ${b.name}</h4>
+          <p class="more-sub">${b.shape === "env" ? "封筒型" : "マミー型"}・${b.kg}${b.pack !== "—" ? `<br />収納 ${b.pack}` : ""}</p>
+          ${F.season.v === "winter" && b.comfort > -5 ? '<p class="more-tag">平地の冬まで。重ね着で</p>' : ""}
+          <p class="more-text">${b.text}</p>
+          <p class="more-links"><a ${go}>Amazonで見る</a><a href="${rakuten(b.q)}" target="_blank" rel="noopener noreferrer">楽天市場で見る</a>${b.id ? `<a href="#bag-${b.id}">くわしい説明</a>` : `<a href="${b.src[1]}" target="_blank" rel="noopener noreferrer">参考：${b.src[0]}</a>`}</p>
         </article>`;
       };
       /* 値段のタブ。選んだ値段は、条件を変えても覚えておく。その値段に1点もなければ、いちばん安いタブを開く */
